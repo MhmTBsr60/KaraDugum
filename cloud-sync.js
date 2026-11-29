@@ -188,6 +188,7 @@ function recoverAccountLogin(){
 
 // Both account and guest paths use the same local calendar high-water mark.
 // Settle a prepared claim before computing the next day's streak or reward.
+const loginRewardForDay=day=>Number.isInteger(day)&&day>=1&&day<=7?{coins:[5,10,0,15,20,0,50][day-1],hints:[0,0,1,0,0,1,0][day-1]}:null;
 function claimLoginReward(date,yesterday){
  try{
   if(model)recoverAccountLogin();else recoverGuest();
@@ -196,7 +197,7 @@ function claimLoginReward(date,yesterday){
     (/^\d{4}-\d{2}-\d{2}$/.test(receipt||'')&&date<=receipt))return false;
   const streakCount=previous===yesterday?M.num(get('streak',0))+1:1;
   const day=(streakCount-1)%7+1;
-  const reward={date,day,coins:[5,10,0,15,20,0,40][day-1],hints:[0,0,1,0,0,1,0][day-1]};
+  const reward={date,day,...loginRewardForDay(day)};
   if(model){
    put(loginJournalKey(uid),reward);
    recoverAccountLogin();
@@ -226,7 +227,7 @@ if(event==='error'&&status.includes('eşitleniyor')){status='Eşitleme bekliyor;
 function dayStat(date,k){if(!model)return 0;let n=M.num((model.root||model.proposal)?.dailyBase?.[date]?.[k]);for(const c of Object.values(model.counters))n+=M.num(c.days?.[date]?.[k]);return n;}
 function requestAd(kind){if(!['coins','hint'].includes(kind))return false;const native=window.KaraNative;if(typeof native?.rewardedAccountRequest==='function'){native.rewardedAccountRequest(kind,id(),uid||'');return true;}const legacy=kind==='hint'?'rewardedHint':'rewardedAd';if(typeof native?.[legacy]!=='function')return false;native[legacy]();return true;}
 window.kdSafeUpload=points=>{const n=window.KaraNative;if(n?.uploadForAccount&&uid)n.uploadForAccount(uid,points);else if(!n?.uploadForAccount&&n?.upload)n.upload(points);};
-window.kdEconomy={device:()=>actor,dayStat,active:()=>!!model,owner:()=>uid,ready:()=>ready,transact,addStat,newId:prefix=>prefix+':'+id(),creditFor,requestAd,shopDailyAvailable,claimShopDaily,claimLoginReward,themeQuote,purchaseTheme};window.kdCloud={activate,receive,exportFull,bind,statusCard,canSync,requestSync:()=>reconnectNeeded?reconnect():window.kdCloudSync?.(),changed:schedule,project:()=>projection,model:()=>model};
+window.kdEconomy={device:()=>actor,dayStat,active:()=>!!model,owner:()=>uid,ready:()=>ready,transact,addStat,newId:prefix=>prefix+':'+id(),creditFor,requestAd,shopDailyAvailable,claimShopDaily,claimLoginReward,loginRewardForDay,themeQuote,purchaseTheme};window.kdCloud={activate,receive,exportFull,bind,statusCard,canSync,requestSync:()=>reconnectNeeded?reconnect():window.kdCloudSync?.(),changed:schedule,project:()=>projection,model:()=>model};
 Storage.prototype.getItem=function(key){if(this===store)settleGuestWallet(String(key));return rawGet.call(this,key);};
 Storage.prototype.setItem=function(key,value){if(this===store)settleGuestWallet(String(key));const before=store.getItem(key);rawSet.call(this,key,value);if(this===store&&!muted&&model&&before!==String(value)){if(['kd64_activeGame','kd64_dailyActiveGame'].includes(key)){if(Date.now()-lastBoardSchedule>=30000){lastBoardSchedule=Date.now();schedule();}}else if(M.stateKeys.some(k=>key===stateRaw(k))||['kd64_completed','kd64_best','kd64_level'].includes(key))schedule();}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&model){window.kdSetPaused?.(true);checkpoint();if(window.kdSignedIn)window.kdCloudSync?.();}else if(reconnectNeeded)reconnect();});window.addEventListener('pagehide',()=>{if(model){window.kdSetPaused?.(true);checkpoint();}});

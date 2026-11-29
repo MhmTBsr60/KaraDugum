@@ -39,3 +39,43 @@
 @media(max-height:580px){.kdTreasureHero{height:155px}.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{min-height:48px;font-size:15px;padding-block:8px}.kdTreasureBody{padding:10px}.kdTreasureOverlay .kdDailyCard p.kdTreasureIntro{margin-bottom:8px}.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{padding:9px 6px;margin-bottom:10px}.kdTreasureAmount{font-size:30px}.kdTreasureDays .kdTreasureDay{min-height:60px}.kdTreasureDayStatus{font-size:17px;height:18px}.kdTreasureDay>strong{font-size:12px}.kdTreasureDays .kdTreasureDayUnit{font-size:9px}.kdTreasureOverlay .kdDailyDays.kdTreasureDays{margin-bottom:11px}.kdTreasureOverlay .kdDailyClose.kdTreasureConfirm{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.kdTreasureOverlay .kdTreasureHero::before,.kdTreasureOverlay .kdTreasurePrize::after,.kdTreasureOverlay .kdTreasureDay.today::after{animation:none!important}}
 html[data-kd-gold-low-motion] .kdTreasureOverlay .kdTreasureHero::before,html[data-kd-gold-low-motion] .kdTreasureOverlay .kdTreasurePrize::after,html[data-kd-gold-low-motion] .kdTreasureOverlay .kdTreasureDay.today::after{animation:none!important}
+
+/* Ancient Vault — the reward tiles mirror the economy's seven-day plan. */
+.kdTreasureOverlay .kdDailyCard.kdTreasureCard{width:min(100%,430px);border-radius:14px;background:radial-gradient(ellipse at 50% 12%,#51310c66,transparent 42%),repeating-linear-gradient(127deg,#171716 0 3px,#111211 3px 6px,#20201e 6px 7px);box-shadow:0 0 0 3px #100d09,0 0 0 4px #ba914f,0 15px 45px #000d}
+.kdTreasureHero{flex-shrink:0;height:clamp(150px,46vw,220px);margin:7px 7px 0}
+.kdTreasureHero img{object-fit:contain}
+.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{margin:0 10px;min-height:46px;padding:10px 18px;color:#ffdf95;background:linear-gradient(180deg,#e5bd72,#745127 5%,#16130e 8%,#0a0b0b 92%,#bd8e3d 96%,#f5ce79);clip-path:none;border:1px solid #b78d49;border-radius:5px;box-shadow:inset 0 0 10px #0009,0 2px 8px #0008;font-size:clamp(14px,4.6vw,21px)}
+.kdTreasureBody{margin:7px 10px 12px;padding:10px 8px 12px;border:0;border-radius:8px;background:transparent;box-shadow:none}
+.kdTreasureOverlay .kdDailyCard p.kdTreasureIntro{color:#f4dfaa;margin:0 0 9px}
+.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{margin:0 0 10px;padding:9px 7px;border-radius:7px;border-color:#d2a251;background:radial-gradient(ellipse at 30% 75%,#0b3c5d66,transparent 70%),linear-gradient(125deg,#101a22,#090a0c 70%,#1d160b)}
+.kdTreasureOverlay .kdDailyDays.kdTreasureDays{direction:inherit;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.kdTreasureDays .kdTreasureDay{position:relative;min-height:77px;gap:2px;padding:6px 4px;border-radius:6px;border-color:#8f713f;background:linear-gradient(145deg,#29231a,#0d1013 75%);color:#f8e6bb;box-shadow:inset 0 0 0 2px #9e723628}
+.kdTreasureDays .kdTreasureDay.future{background:linear-gradient(145deg,#1d1a14,#0c1013);border-color:#8a7047;color:#eedcb3}
+.kdTreasureDay.future .kdTreasureDayStatus{color:#c4a56c}
+.kdTreasureDayStatus{position:absolute;inset-block-start:3px;inset-inline-end:4px;height:15px;width:15px;font-size:13px}
+.kdTreasureDayStatus svg{width:15px;height:15px}
+.kdTreasureDayLabel{display:flex;align-items:center;justify-content:center;gap:3px;padding-inline:12px;min-width:0;width:100%;font-size:clamp(10px,3.1vw,13px);line-height:1.2}
+.kdTreasureDayLabel strong{flex-shrink:0}
+.kdTreasureDays .kdTreasureDayUnit,.kdTreasureDays .kdTreasureRewardUnit{padding:0;border:0;border-radius:0;background:none;overflow-wrap:anywhere;line-height:1.1;color:inherit;font-size:clamp(9px,2.8vw,11px);max-width:100%}
+.kdTreasureDayReward{display:flex;align-items:center;justify-content:center;gap:4px;font:700 clamp(18px,5vw,25px)/1 Georgia,serif;color:#ffe5a0}
+.kdTreasureDayReward i{width:24px;height:24px;color:#59d5ff}
+.kdTreasureDayReward i.kdTreasureIcon-hint{color:#ffda79}
+.kdTreasureDayReward svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.kdTreasureDays .kdTreasureDay.today{border-color:#f8d481;box-shadow:0 0 7px #e9af59,inset 0 0 14px #e6b74b50;background:radial-gradient(ellipse at 50% 10%,#b7752f88,transparent 90%),linear-gradient(145deg,#433017,#201805);color:#fff1ba}
+.kdTreasureDays .kdTreasureDay.claimed{border-color:#ba9a5e;color:#fff0be}
+.kdTreasureTodayCheck{inset-block-start:3px;inset-inline-end:4px;right:auto;top:auto;position:absolute}
+.kdTreasureDay.today .kdTreasureDayStatus{visibility:hidden}
+.kdTreasureDays .kdTreasureGrand{grid-column:1/-1;min-height:68px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;grid-template-rows:auto auto;gap:1px 8px;padding:8px 12px;background:radial-gradient(ellipse at 80% 50%,#8d561f66,transparent 70%),linear-gradient(135deg,#352510,#12110e);border-color:#c79a4c}
+.kdTreasureGrand .kdTreasureDayLabel{grid-row:1/3;padding:0;align-self:center}
+.kdTreasureGrand .kdTreasureDayReward{grid-column:2;grid-row:1}
+.kdTreasureGrand .kdTreasureRewardUnit{grid-column:2;grid-row:2;text-align:center}
+.kdTreasureGrandChest{display:block;grid-column:3;grid-row:1/3;width:48px;height:38px;align-self:center;color:#e8b859}
+.kdTreasureGrandChest svg{width:100%;height:100%;fill:#23180d;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
+.kdGrandGem{fill:#179bde;stroke:#8ce7ff}
+.kdTreasureWeekly{color:#edcf91;font-size:clamp(10px,3.05vw,13px);line-height:1.35;overflow-wrap:anywhere;margin:10px 0 11px}
+.kdTreasureOverlay .kdDailyClose.kdTreasureConfirm{min-height:48px;border-radius:5px;border-color:#d8a24d;box-shadow:inset 0 0 0 2px #ffe8ac55,0 4px 8px #000b}
+@media(max-height:700px){.kdTreasureHero{height:clamp(110px,36vw,154px)}.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{min-height:38px;padding-block:7px}.kdTreasureBody{margin:5px 8px 9px;padding:7px 5px 8px}.kdTreasureDays .kdTreasureDay{min-height:62px;padding-block:4px}.kdTreasureDays .kdTreasureGrand{min-height:56px}.kdTreasureWeekly{margin:7px 0}.kdTreasureOverlay .kdDailyClose.kdTreasureConfirm{min-height:44px;padding-block:8px}}
+@media(max-height:420px){.kdTreasureOverlay .kdDailyCard.kdTreasureCard{max-height:calc(100dvh - 24px)}.kdTreasureHero{height:110px}.kdTreasureDays .kdTreasureDayUnit,.kdTreasureDays .kdTreasureRewardUnit{padding:0}}
+.kdTreasureDays .kdTreasureDay.kdTreasureGrand.future{background:radial-gradient(ellipse at 80% 50%,#6e431e66,transparent 70%),linear-gradient(135deg,#2e2211,#11100d);border-color:#c79a4c}
+.kdTreasureTodayCheck{top:3px;right:4px;left:auto;inset-inline-start:auto;inset-inline-end:4px}
+@media(max-height:580px) and (min-height:421px){.kdTreasureHero{height:100px}.kdTreasureBody{margin-bottom:5px;padding-bottom:6px}.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{padding-block:7px;margin-bottom:8px}.kdTreasureOverlay .kdDailyDays.kdTreasureDays{gap:5px}.kdTreasureDays .kdTreasureDay{min-height:58px}.kdTreasureDays .kdTreasureGrand{min-height:53px}.kdTreasureWeekly{margin:5px 0}}
