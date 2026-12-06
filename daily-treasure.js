@@ -16,7 +16,7 @@
   prize.classList.add('kdTreasurePrize');prize.replaceChildren();
   for(const [value,label,kind] of [[reward.coins,'kristal','crystal'],[reward.hints,'ipucu kuponu','hint']]){
    if(!Number.isFinite(value)||value<=0)continue;
-   const item=document.createElement('div');item.className='kdTreasurePrizeItem';const icon=artwork(kind);const amount=document.createElement('strong');amount.className='kdTreasureAmount';amount.textContent='+'+value;const unit=document.createElement('span');unit.className='kdTreasureUnit';unit.textContent=t(label);item.append(icon,amount,unit);prize.append(item);
+   const item=document.createElement('div');item.className='kdTreasurePrizeItem';const icon=artwork(kind);const amount=document.createElement('strong');amount.className='kdTreasureAmount';amount.textContent='+'+value;const unit=document.createElement('span');unit.className='kdTreasureUnit';unit.textContent=t(label);const copy=document.createElement('div');copy.className='kdTreasurePrizeCopy';copy.append(amount,unit);item.append(icon,copy);prize.append(item);
   }
   days.classList.add('kdTreasureDays');days.replaceChildren();
   for(let day=1;day<=7;day++){
@@ -26,14 +26,16 @@
    const dayLabel=document.createElement('div');dayLabel.className='kdTreasureDayLabel';
    const number=document.createElement('strong');number.textContent=String(day)+'.';const unit=document.createElement('span');unit.className='kdTreasureDayUnit';unit.textContent=t('GÜN');dayLabel.append(number,unit);
    const item=document.createElement('div');item.className='kdTreasureDayReward';const kind=actual.hints?'hint':'crystal';const icon=artwork(kind);
-   const count=document.createElement('strong');count.textContent='+'+(actual.hints||actual.coins);item.append(icon,count);
+   const count=document.createElement('strong');count.textContent='+'+(actual.hints||actual.coins);item.append(icon);
    const rewardUnit=document.createElement('span');rewardUnit.className='kdTreasureRewardUnit';rewardUnit.textContent=t(actual.hints?'ipucu kuponu':'kristal');
    cell.dataset.coins=String(actual.coins||0);cell.dataset.hints=String(actual.hints||0);
    cell.dataset.rewardKind=kind;
    cell.setAttribute('role','group');
    cell.setAttribute('aria-label',dayLabel.textContent+' · '+count.textContent+' '+rewardUnit.textContent);
    if(actual.hints&&rewardUnit.textContent==='ipucu kuponu')rewardUnit.textContent='KUPON';
-   item.append(rewardUnit);cell.append(status,dayLabel,item);
+   if(actual.hints){const copy=document.createElement('div');copy.className='kdTreasureRewardCopy';copy.append(count,rewardUnit);item.append(copy);}
+   else item.append(count,rewardUnit);
+   cell.append(status,dayLabel,item);
    if(day===7){cell.classList.add('kdTreasureGrand');const chest=document.createElement('i');chest.className='kdTreasureGrandChest';chest.setAttribute('aria-hidden','true');cell.append(chest);}
    if(day===reward.day){cell.setAttribute('aria-current','date');const check=document.createElement('i');check.className='kdTreasureTodayCheck';check.textContent='✓';check.setAttribute('aria-hidden','true');cell.append(check);}days.append(cell);
   }

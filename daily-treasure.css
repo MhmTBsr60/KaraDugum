@@ -32,7 +32,11 @@
   position:relative;height:24%;min-height:0;flex:0 0 auto;margin:0;overflow:hidden;
 }
 .kdTreasureHero img{
-  position:relative;display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.14);z-index:1;
+  position:relative;display:block;width:auto;max-width:100%;height:100%;margin-inline:auto;
+  object-fit:contain;transform:scale(1.14);z-index:1;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
 }
 .kdTreasureHero::before{
   content:'';position:absolute;width:75%;height:74%;left:12.5%;top:12%;border-radius:50%;
@@ -75,17 +79,22 @@
   background:linear-gradient(110deg,transparent 25%,#ffe7a54a 48%,transparent 70%);transform:translateX(-130%);opacity:0;
 }
 .kdTreasurePrizeItem{
-  display:grid;grid-template-columns:minmax(34px,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto;
-  align-items:center;justify-content:center;column-gap:8px;width:100%;min-width:0;height:100%;
+  display:grid;grid-template-columns:minmax(34px,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  container-type:size;align-items:center;justify-content:center;column-gap:8px;
+  width:100%;min-width:0;height:100%;
 }
-.kdTreasurePrizeItem i{grid-column:1;grid-row:1/3;width:100%;height:100%;min-height:30px}
+.kdTreasurePrizeItem i{grid-column:1;grid-row:1;width:100%;height:100%;min-height:0}
+.kdTreasurePrizeCopy{
+  grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;min-width:0;min-height:0;height:100%;
+}
 .kdTreasureAmount{
-  align-self:end;font:700 clamp(20px,calc(var(--vault-u)*7.4),40px)/.95 Georgia,'Times New Roman',serif;
+  font:700 clamp(16px,min(calc(var(--vault-u)*7.4),48cqh),40px)/1 Georgia,'Times New Roman',serif;
   letter-spacing:.025em;text-shadow:0 1px 2px #000;white-space:nowrap;
 }
 .kdTreasureUnit{
-  align-self:start;display:block;min-width:0;color:#ffe9ba;
-  font:600 clamp(9px,calc(var(--vault-u)*3.3),17px)/1.05 Georgia,'Times New Roman',serif;
+  display:block;min-width:0;max-width:100%;color:#ffe9ba;text-align:center;
+  font:600 clamp(9px,min(calc(var(--vault-u)*3.3),28cqh),17px)/1.05 Georgia,'Times New Roman',serif;
   text-transform:uppercase;overflow-wrap:anywhere;
 }
 .kdTreasureIcon-crystal,.kdTreasureIcon-hint,.kdTreasureGrandChest{
@@ -126,6 +135,23 @@
 .kdTreasureDayReward strong{grid-column:2;grid-row:1;white-space:nowrap;text-align:center}
 .kdTreasureDayReward .kdTreasureRewardUnit{
   grid-column:2;grid-row:2;text-transform:uppercase;text-align:center;font-size:clamp(8px,calc(var(--vault-u)*2.35),12px);
+}
+/* Coupons share one bounded text column; the two lines are measured against the reward area's height. */
+.kdTreasureDay[data-reward-kind="hint"] .kdTreasureDayReward{
+  container-type:size;grid-template-rows:minmax(0,1fr);
+}
+.kdTreasureDay[data-reward-kind="hint"] .kdTreasureDayReward i{
+  grid-row:1;min-height:0;max-height:100%;
+}
+.kdTreasureRewardCopy{
+  grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;min-width:0;min-height:0;height:100%;
+}
+.kdTreasureRewardCopy strong{
+  font-size:clamp(11px,min(calc(var(--vault-u)*5.3),49cqh),28px);line-height:1;
+}
+.kdTreasureRewardCopy .kdTreasureRewardUnit{
+  font-size:clamp(8px,min(calc(var(--vault-u)*2.35),32cqh),12px);line-height:1;
 }
 .kdTreasureDay[data-reward-kind="crystal"] .kdTreasureRewardUnit{display:none}
 .kdTreasureDay[data-reward-kind="crystal"] .kdTreasureDayReward strong{grid-row:1/3;padding-inline-end:4px}
@@ -174,10 +200,13 @@
   .kdTreasureHero{height:19%}
 }
 @media(max-height:610px){
-  .kdTreasureHero{height:14%}
+  .kdTreasureHero{height:13%}
   .kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{padding-block:3px}
-  .kdTreasureBody{gap:3px;margin-top:3px}
-  .kdTreasureOverlay .kdDailyDays.kdTreasureDays{gap:3px;min-height:111px;grid-template-rows:repeat(3,minmax(35px,1fr))}
+  .kdTreasureBody{gap:2px;margin-top:3px}
+  .kdTreasureOverlay .kdDailyDays.kdTreasureDays{gap:3px;min-height:120px;grid-template-rows:repeat(3,minmax(38px,1fr))}
+}
+@media(max-height:420px){
+  .kdTreasureOverlay .kdTreasureDays .kdTreasureDayUnit,.kdTreasureOverlay .kdTreasureDays .kdTreasureRewardUnit{padding:0}
 }
 @media(max-height:430px) and (orientation:landscape){
   .kdTreasureOverlay .kdDailyCard.kdTreasureCard{width:min(80vw,480px)}
