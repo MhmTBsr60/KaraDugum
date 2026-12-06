@@ -29,7 +29,9 @@
    const count=document.createElement('strong');count.textContent='+'+(actual.hints||actual.coins);item.append(icon,count);
    const rewardUnit=document.createElement('span');rewardUnit.className='kdTreasureRewardUnit';rewardUnit.textContent=t(actual.hints?'ipucu kuponu':'kristal');
    cell.dataset.coins=String(actual.coins||0);cell.dataset.hints=String(actual.hints||0);
-   cell.append(status,dayLabel,item,rewardUnit);
+   cell.dataset.rewardKind=kind;
+   cell.setAttribute('aria-label',dayLabel.textContent+' · '+count.textContent+' '+rewardUnit.textContent);
+   item.append(rewardUnit);cell.append(status,dayLabel,item);
    if(day===7){cell.classList.add('kdTreasureGrand');const chest=document.createElement('i');chest.className='kdTreasureGrandChest';chest.setAttribute('aria-hidden','true');chest.innerHTML='<svg viewBox="0 0 64 48"><path d="M5 24V15Q5 5 18 5h28q13 0 13 10v9M5 24h54v18H5zM16 5v37M48 5v37M27 20h10v13H27z"/><path class="kdGrandGem" d="m32 9 6 7-6 7-6-7z"/></svg>';cell.append(chest);}
    if(day===reward.day){cell.setAttribute('aria-current','date');const check=document.createElement('i');check.className='kdTreasureTodayCheck';check.textContent='✓';check.setAttribute('aria-hidden','true');cell.append(check);}days.append(cell);
   }
