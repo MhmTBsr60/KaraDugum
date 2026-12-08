@@ -4,8 +4,8 @@
  const board=document.getElementById('board'),game=document.getElementById('kdGame');if(!board||!game||!window.kdConnectionModel)return;
  const canvas=document.createElement('canvas');canvas.className='kdPipeFlowCanvas';canvas.id='kdPipeFlowCanvas';canvas.setAttribute('aria-hidden','true');
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');if(!ctx)return;
- const palettes={gold:['#ffac24','#ffe09c'],ice:['#b9e4ff','#f3fcff'],fire:['#ffc568','#fff1c0'],shadow:['#d1a5ff','#f7e9ff'],emerald:['#78efb6','#e0ffe8'],ruby:['#ff9e71','#fff0ce']};
- const whites={gold:'#fffef5',ice:'#ffffff',fire:'#fffdf5',shadow:'#fffcff',emerald:'#fafffd',ruby:'#fffdf8'},NORMAL_MS=2200,WIN_MS=2200,TRAVEL_MS=1500;
+ const palettes={gold:['#ffac24','#ffe09c'],ice:['#b9e4ff','#f3fcff'],fire:['#ffc568','#fff1c0'],shadow:['#d1a5ff','#f7e9ff'],emerald:['#78efb6','#e0ffe8'],ruby:['#ff1d08','#ff4e15']};
+ const whites={gold:'#fffef5',ice:'#ffffff',fire:'#fffdf5',shadow:'#fffcff',emerald:'#fafffd',ruby:'#ffe99a'},NORMAL_MS=2200,WIN_MS=2200,TRAVEL_MS=1500;
  const slowDisplay=matchMedia('(update: slow)');
  const low=(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
  let values=[],net={edges:[],ports:[],ranks:[],maxRank:0},key='',theme='gold',rect=null,boxes=[],segments=[],frame=0,lastFrame=0,wave=null,lastRun='',revision=0,fading=[];
@@ -208,10 +208,10 @@
    // The narrow white core is inside a continuous saturated gold shoulder.
    // Many subpixel steps are baked here, outside the animation loop.
    for(let step=0;step<18;step++){
-    const t=step/17,hot=t<.42?mix(edge,shoulder,t/.42):mix(shoulder,center,Math.min(1,(t-.42)/.24));
+    const t=step/17,hot=theme==='ruby'?(t<.70?mix(edge,shoulder,t/.70):mix(shoulder,center,(t-.70)/.30)):(t<.42?mix(edge,shoulder,t/.42):mix(shoulder,center,Math.min(1,(t-.42)/.24)));
     painter.strokeStyle='rgb('+hot.join(',')+')';
     painter.globalAlpha=Math.min(1,.36+t*2.2);
-    painter.lineWidth=width*(1-t*.56);
+    painter.lineWidth=width*(1-t*(theme==='ruby'?.77:.56));
     painter.stroke();
    }
    if(channelTextures.size>=64)channelTextures.delete(channelTextures.keys().next().value);
@@ -228,7 +228,7 @@
    ctx.save();ctx.lineCap='butt';
    stroke(points,edge,width*.96,strength);
    stroke(points,core,width*.75,strength);
-   stroke(points,whites[theme]||whites.gold,width*.58,Math.min(1,strength+.22));
+   stroke(points,whites[theme]||whites.gold,width*(theme==='ruby'?.30:.58),Math.min(1,strength+.22));
    ctx.restore();effects.layers.channel++;
    return;
   }
@@ -433,9 +433,10 @@
   const [color,core]=palettes[theme]||palettes.gold,width=channelWidth(),strong=low||staticOnly();
   target.lineJoin='round';target.lineCap='butt';
   for(const s of segments){
-   stroke(s.points,color,width*.96*s.width,strong?.62:.36,target);
-   stroke(s.points,core,width*.61*s.width,strong?.74:.36,target);
-   if(strong)stroke(s.points,whites[theme]||whites.gold,width*.34*s.width,.55,target);
+   if(theme==='ruby')stroke(s.points,color,width*1.38*s.width,.23,target);
+   stroke(s.points,color,width*.96*s.width,theme==='ruby'?.92:strong?.62:.36,target);
+   stroke(s.points,core,width*.61*s.width,theme==='ruby'?.88:strong?.74:.36,target);
+   if(strong||theme==='ruby')stroke(s.points,whites[theme]||whites.gold,width*(theme==='ruby'?.23:.34)*s.width,theme==='ruby'?.95:.55,target);
   }
  }
  function drawSettled(now,color,flat){

@@ -41,3 +41,20 @@ html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffBevel{stroke:var(--kd-meta
 html[data-kd-theme] #board .kdSculptedPipe .kdPipeCollar > path:not(.kdPipeCuffBevel){display:none}
 html[data-kd-theme] #board .kdSculptedPipe .kdPipeJoint{fill:var(--kd-metal-hub)!important}
 html[data-kd-theme] #board .kdSculptedPipe .kdPipeJointLight{fill:var(--kd-metal-hub);stroke:#ffe1a1;stroke-opacity:.72}
+
+/* Ruby metal is dark, embossed bronze with narrow gold rims, not pink metal.
+   Preserve the engine's explicit two-colour mechanic stroke when present. */
+html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeCore:not([style]){
+ stroke:var(--kd-metal-shell);
+}
+html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeLustre{
+ opacity:.36;stroke-width:calc(var(--pipe-width) - 3);
+}
+html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeMetalSatin{stroke-opacity:.20}
+html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeMetalEdge{stroke-width:1.75;stroke-opacity:.92}
+
+/* On low-capability devices the identical metal artwork is cached per mask.
+   The invisible original SVG paths remain available for exact energy geometry;
+   the connection canvas, tile input and rotation logic remain unchanged. */
+.kdSculptedPipe.kdRubyRaster > :not(.kdRubyPipeBitmap){visibility:hidden}
+.kdRubyPipeBitmap{pointer-events:none;visibility:visible}
