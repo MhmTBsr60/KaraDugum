@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   const expected=await p.evaluate(code=>kdTranslate('Oyunu Değerlendir',code),code);
   const link=p.locator('[data-review-store]');assert.equal(await link.innerText(),expected);assert(expected&& (code==='tr'||expected!=='Oyunu Değerlendir'),code);
   assert.equal(await link.getAttribute('href'),'https://play.google.com/store/apps/details?id=com.orynexa.karadugum');
-  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:740,height:360}]){
+  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:740,height:360},{width:568,height:320}]){
    await p.setViewportSize(viewport);const r=await link.evaluate(e=>{const r=e.getBoundingClientRect(),q=document.createRange();q.selectNodeContents(e);const t=q.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom,winW:innerWidth,winH:innerHeight,textFits:t.left>=r.left-1&&t.right<=r.right+1&&t.top>=r.top-1&&t.bottom<=r.bottom+1}});
    assert(r.w>0&&r.h>=34&&r.x>=0&&r.y>=0&&r.right<=r.winW+1&&r.bottom<=r.winH+1&&r.textFits,JSON.stringify({code,viewport,r}));layouts++;
   }

@@ -148,3 +148,10 @@ html[data-kd-theme] body.kdNoGlow #kdGame #board>.tile.flash:after{display:none}
   #kdShell .kdSettingsScreen>.kdModernThemeLink {padding:8px 10px}
   .kdSettingsScreen .kdPrivacyLinks {gap:3px}
 }
+@media (orientation:landscape) and (max-height:360px) and (max-width:640px) {
+  #kdShell:has(.kdSettingsScreen) {padding-block:4px}
+  #kdShell:has(.kdSettingsScreen)>.kdTop {margin-bottom:2px}
+  #kdShell .kdSettingsScreen {gap:2px 6px}
+  #kdShell .kdPrivacyLinks>a,#kdShell .kdPrivacyLinks>button {flex:1 1 calc(33.333% - 4px);padding:2px 3px;line-height:1.1}
+  .kdSettingsScreen .kdPrivacyLinks {gap:3px}
+}
