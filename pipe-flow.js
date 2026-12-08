@@ -13,7 +13,7 @@
  const steady=document.createElement('canvas'),steadyContext=steady.getContext('2d');
  const stoneStencil=document.createElement('canvas'),stoneLight=document.createElement('canvas');
  const stencilContext=stoneStencil.getContext('2d'),stoneContext=stoneLight.getContext('2d');
- const stoneBrushes=new Map();
+ const stoneBrushes=new Map(),stonePaths=new Map();
  const stoneScale=.85;
  const layerNames=['settled','rings','channel','wave'];
  let previewLayer='all', pixelScale=1;
@@ -26,12 +26,25 @@
  const enabled=()=>!document.body.classList.contains('kdNoGlow');
  // Capability estimates choose a cheaper animation. Only reduced motion or a genuinely slow display requests still light.
  const staticOnly=()=>reduce.matches||slowDisplay.matches;
- const blocked=()=>game.hidden||document.hidden||!!window.kdOnboarding?.isOpen()||!!window.kdLearning?.isOpen()||!!window.kdStorage?.isOpen?.()||!!window.kdAdPrivacyBusy||!!document.querySelector('.kdRuleHelpOverlay,.kdDailyOverlay');
+ const blocked=()=>game.hidden||document.hidden||!!window.kdOnboarding?.isOpen()||!!window.kdLearning?.isOpen()||!!window.kdStorage?.isOpen?.()||!!window.kdAdPrivacyBusy||!!(document.getElementById('kdRuleHelpOverlay')||document.getElementsByClassName('kdRuleHelpOverlay').length||document.getElementsByClassName('kdDailyOverlay').length);
  const stop=()=>{effects=emptyEffects();bursts=[];wave=null;fading=[];cancelAnimationFrame(frame);frame=0;canvas.remove();if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');};
- function geometry(){const b=board.getBoundingClientRect();if(!b.width||!b.height)return false;rect={x:b.left,y:b.top,width:b.width,height:b.height};pixelScale=Math.min(1.5,devicePixelRatio||1);const scale=pixelScale,w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}Object.assign(canvas.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});ctx.setTransform(scale,0,0,scale,0,0);
-  boxes=[...board.querySelectorAll(':scope>.tile')].map(e=>{const r=e.getBoundingClientRect(),svg=e.querySelector('.kdSculptedPipe'),s=svg?.getBoundingClientRect();return {x:(s||r).left-b.left,y:(s||r).top-b.top,w:(s||r).width,h:(s||r).height,
-   tile:{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height},mask:Number(svg?.dataset.pipeMask),
-   shell:svg?.querySelector('.kdPipeShell')?.getAttribute('d')};});stats.geometryReads++;return boxes.length===values.length;}
+ // Board size and UI changes invalidate all boxes. Consecutive moves in one
+ // animation frame accumulate cell indices until geometry and stencil are current.
+ let fullGeometry=true,stoneStencilDirty=true;
+ const dirtyCells=new Set();
+ function geometry(){const b=board.getBoundingClientRect();if(!b.width||!b.height)return false;const measureAll=fullGeometry||boxes.length!==values.length||!rect||b.width!==rect.width||b.height!==rect.height;rect={x:b.left,y:b.top,width:b.width,height:b.height};pixelScale=Math.min(1.5,devicePixelRatio||1);const scale=pixelScale,w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}Object.assign(canvas.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});ctx.setTransform(scale,0,0,scale,0,0);
+  const cells=board.children;
+  if(measureAll){fullGeometry=true;boxes=[];}
+  const indices=measureAll?values.keys():dirtyCells;
+  for(const i of indices){
+   const cell=cells[i];if(!cell?.classList.contains('tile'))return false;
+   const r=cell.getBoundingClientRect(),svg=cell.querySelector('.kdSculptedPipe'),s=svg?.getBoundingClientRect()||r;
+   boxes[i]={x:s.left-b.left,y:s.top-b.top,w:s.width,h:s.height,tile:{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height},
+    mask:Number(svg?.dataset.pipeMask),shell:svg?.querySelector('.kdPipeShell')?.getAttribute('d')};
+  }
+  stats.geometryReads++;
+  return boxes.length===values.length;
+ }
  const elbowFirstPort={3:1,6:2,12:4,9:8};
  const portPoint={1:[50,0],2:[100,50],4:[50,100],8:[0,50]};
  function readSvgArm(mask,bit,path){
@@ -51,6 +64,7 @@
  }
  function cacheSvgArms(){
   for(const tile of board.querySelectorAll(':scope>.tile')){
+   if(svgArms.size===4)break;
    const svg=tile.querySelector('.kdSculptedPipe');
    const mask=Number(svg?.dataset.pipeMask);
    if(!elbowFirstPort[mask]||svgArms.has(mask))continue;
@@ -228,7 +242,8 @@
    painter.save();painter.translate(box.x,box.y);painter.scale(box.w/100,box.h/100);
    const tube=channelWidth();
    painter.lineWidth=tube+12;
-   painter.stroke(new Path2D(box.shell));
+   if(!stonePaths.has(box.shell))stonePaths.set(box.shell,new Path2D(box.shell));
+   painter.stroke(stonePaths.get(box.shell));
    if(!elbowFirstPort[box.mask]&&box.mask!==5&&box.mask!==10){
     painter.beginPath();painter.arc(50,50,tube/2+7.5,0,2*Math.PI);painter.fill();
    }
@@ -274,6 +289,7 @@
    if(stamps.length>=limit)break;
   }
   if(!stamps.length)return;
+  if(stoneStencilDirty){rebuildStoneStencil();stoneStencilDirty=false;}
   // Limit the mask and screen composite to the moving footprint. Dense boards
   // use at most one stamp, so the compositor touches only a small stone area.
   const left=Math.max(0,Math.floor(Math.min(...stamps.map(s=>s.center[0]-s.radius))*stoneScale));
@@ -449,13 +465,15 @@
  }
 
  function schedule(){if(frame||blocked()||!enabled())return;const interval=low?68:net.ports.length>=49?50:33;frame=requestAnimationFrame(now=>{if(now-lastFrame<interval){frame=0;schedule();return;}lastFrame=now;render(now);});}
- function update(host,masks){if(host!==board)return;const learning=window.kdLessonPreview?.(),state=window.kdGetLearningState?.();if(!learning||!state)return;const oldValues=values.slice(),oldSegments=segments.slice();values=Array.from(masks||learning.before);const nextKey=[state.level,state.daily?.date||'',window.kdExtra?.layer||0,values.length].join('|'),now=performance.now(),changed=nextKey!==key||state.moves===0&&lastMoves>0&&(state.undos||0)<=lastUndos;lastMoves=state.moves;lastUndos=state.undos||0;
-  if(changed){key=nextKey;joined.clear();wave=null;lastRun='';fading=[];bursts=[];}
+ function update(host,masks,changedCells){if(host!==board)return;
+  if(Array.isArray(changedCells)){for(const i of changedCells)dirtyCells.add(i);}else fullGeometry=true;
+  const learning=window.kdLessonPreview?.(),state=window.kdGetLearningState?.();if(!learning||!state)return;const oldValues=values.slice(),oldSegments=segments.slice();values=Array.from(masks||learning.before);const nextKey=[state.level,state.daily?.date||'',window.kdExtra?.layer||0,values.length].join('|'),now=performance.now(),changed=nextKey!==key||state.moves===0&&lastMoves>0&&(state.undos||0)<=lastUndos;lastMoves=state.moves;lastUndos=state.undos||0;
+  if(changed){fullGeometry=true;key=nextKey;joined.clear();wave=null;lastRun='';fading=[];bursts=[];}
   const next=kdConnectionModel.graph(values,learning.n,learning.flags.fog);if(!changed&&!staticOnly())for(const old of oldSegments)if(!next.edges.some(e=>e.id===old.id))for(const [cell,bit] of [[old.a,old.bit],[old.b,old.opp]])if(values[cell]===oldValues[cell]&&!learning.flags.fog[cell]&&boxes[cell])fading.push({points:line(cell,arm(values[cell],bit)),width:old.width,start:now});const newIds=changed?[]:next.edges.filter(e=>!joined.has(e.id)).map(e=>e.id);if(newIds.length&&!staticOnly()&&enabled()){bursts.push({id:++burstId,start:null,seedIds:newIds});bursts=bursts.slice(-3);}for(const e of next.edges)if(!joined.has(e.id))joined.set(e.id,changed?-1e9:now);for(const id of joined.keys())if(!next.edges.some(e=>e.id===id))joined.delete(id);net=next;theme=document.documentElement.dataset.kdTheme||'gold';revision++;stats.updates++;
   if(!enabled()||blocked()){stop();return;}
   // Completion is reported by the existing engine/reward flow, not inferred from lit ports.
   if(!state.locked&&lastRun){lastRun='';wave=null;if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');}const run=state.locked&&window.kdLastWin?.id;if(run&&run!==lastRun){lastRun=run;const duration=staticOnly()?0:WIN_MS;wave={start:null,duration};document.body.classList.add('kdFlowCelebrating');}
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();rebuildStoneStencil();rebuildSettled(...(palettes[theme]||palettes.gold));
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;fullGeometry=false;dirtyCells.clear();rebuildSettled(...(palettes[theme]||palettes.gold));
    for(const event of wave?[wave]:bursts){
     event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();

@@ -66,12 +66,18 @@ function render(){
  const stage=overlay.querySelector('.kdWheelStage');if(stage.dataset.multiplier!==String(multiplier)){stage.dataset.multiplier=String(multiplier);stage.querySelector('svg').outerHTML=drawWheel(multiplier);}
  const spin=overlay.querySelector('.kdWheelSpin'),ad=overlay.querySelector('.kdWheelAd'),status=overlay.querySelector('.kdWheelStatus');
  spin.disabled=!!pending||!(free||bonus);spin.textContent=pending?'ÇARK DÖNÜYOR…':free?'ÜCRETSİZ ÇEVİR':bonus?'2× ÖDÜLLE ÇEVİR':'BUGÜNLÜK HAKLARIN BİTTİ';
- ad.hidden=free||s.bonusUsed||s.adCount>=2;ad.disabled=!!pending||!!request;ad.textContent=request?'REKLAM BEKLENİYOR…':`▶ REKLAM İZLE · ${s.adCount}/2`;
+ ad.hidden=free||s.bonusUsed||s.adCount>=2;ad.disabled=!!pending||!!request;ad.textContent=request?'REKLAM BEKLENİYOR…':`REKLAM İZLE · ${s.adCount}/2`;
  const result=overlay.querySelector('.kdWheelResult');const resultLabel=s.lastResult?(validPrize(s.lastResult.prizeIndex)?prizeLabel(prizes[s.lastResult.prizeIndex],s.lastResult.multiplier===2?2:1):String(s.lastResult.label).replace(/jeton/gi,'kristal')):'';result.textContent=pending?'Ödülün belirleniyor…':s.lastResult?(resultLabel==='Boş'?'Boş dilim ödül vermez.':`Kazandın: ${resultLabel}!`):'';
  status.textContent=pending?'Ödülün belirleniyor…':free?'Günde 1 ücretsiz çevirme.':s.bonusUsed?'Bugün tamamlandı. Yarın tekrar gel.':s.adCount>=2?'Ek çevirmen hazır: 2× ödül.':'2 reklamla ek çevirme: 2× kristal ve ipucu.';
  if(!free&&!pending){const progress=document.createElement('span');progress.className='kdWheelAdCount';progress.textContent=' · '+s.adCount+'/2';status.appendChild(progress);}
  overlay.dataset.spinning=String(!!pending);overlay.dataset.result=pending?'pending':s.lastResult?(resultLabel==='Boş'?'blank':'won'):'none';
- if(!pending&&s.lastResult&&validPrize(s.lastResult.prizeIndex)){const disc=overlay.querySelector('.kdWheelDisc');disc.style.transition='none';const resting=360-(s.lastResult.prizeIndex+.5)*45;disc.style.transform=`rotate(${resting}deg)`;orientWheelLabels(disc,resting);}
+ if(!pending){
+  const disc=overlay.querySelector('.kdWheelDisc');
+  // The original PNG's neutral position has the 20-crystal sector at the top.
+  // drawWheel offsets its face by -67.5 degrees to map it to the payout indices.
+  const resting=s.lastResult&&validPrize(s.lastResult.prizeIndex)?360-(s.lastResult.prizeIndex+.5)*45:67.5;
+  disc.style.transition='none';disc.style.transform=`rotate(${resting}deg)`;orientWheelLabels(disc,resting);
+ }
  if(pending){const disc=overlay.querySelector('.kdWheelDisc');rotation=(window.kdWheelMotion?.baseRotation||1800)+(360-(pending.prizeIndex+.5)*45);disc.style.transition=`transform ${Math.max(0,pending.readyAt-Date.now())}ms ${window.kdWheelMotion?.easing||"ease-in-out"}`;requestAnimationFrame(()=>{if(disc.isConnected)disc.style.transform=`rotate(${rotation}deg)`});}
 }
 function spin(){

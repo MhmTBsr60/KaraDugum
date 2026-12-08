@@ -1,6 +1,6 @@
 {
   "source_commit": "d20e7c4",
-  "method": "Original PNG crops; local masked text removal with OpenCV Telea (no generative art); WebP storage; original proportions retained",
+  "method": "Approved PNG crops, locally masked lettering, adjacent source texture and edge mattes. Metadata records each crop and restoration; WebP storage.",
   "originals": {
     "daily": {
       "file": "kara-dugum-gunluk-odul-oneri.png",
@@ -58,28 +58,37 @@
         0,
         0,
         675,
-        134
+        238
       ],
       "clean_masks": [
         [
-          484,
-          100,
-          530,
-          129
+          480,
+          98,
+          531,
+          130,
+          "glyph"
         ],
         [
-          617,
+          613,
           99,
-          648,
-          129
+          651,
+          131,
+          "glyph"
+        ],
+        [
+          210,
+          153,
+          467,
+          204,
+          "glyph"
         ]
       ],
       "alpha": null,
       "size": [
         911,
-        181
+        321
       ],
-      "sha256": "f376cfb9ea0dbd50101b3dd1387b3be01d3ee3d04c0c4ace69690fc0413bfde9"
+      "sha256": "b024ade904d6361f663e49fb524eaa9da07c7c6737eea4e1d6c6ba5893cc0be8"
     },
     "shop-title": {
       "source": "shop",
@@ -91,11 +100,11 @@
       ],
       "clean_masks": [
         [
-          207,
-          151,
-          480,
-          205,
-          "all"
+          208,
+          149,
+          473,
+          208,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -103,7 +112,7 @@
         709,
         136
       ],
-      "sha256": "713ac873abcc853e3b1f9d7084ab92b1110dc647f7b43c10436b03c3413ee26c"
+      "sha256": "6db24537be4385e906a2cef4d9d8ad30b31550df0027f9091fff419d96c7fa6b"
     },
     "shop-tab-on": {
       "source": "shop",
@@ -115,10 +124,11 @@
       ],
       "clean_masks": [
         [
-          116,
+          123,
           251,
-          269,
-          285
+          274,
+          282,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -126,7 +136,7 @@
         411,
         90
       ],
-      "sha256": "6f33179b8e5c398db187d560625244a8f686a5c5bd40a0f297fa8cffa1a6cb58"
+      "sha256": "2444e963d972cf9ae1e8f98b93982b3df5113351a6b921388a6e1b71c7258925"
     },
     "shop-tab-off": {
       "source": "shop",
@@ -139,9 +149,10 @@
       "clean_masks": [
         [
           400,
-          250,
-          561,
-          285
+          251,
+          558,
+          282,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -149,7 +160,7 @@
         383,
         90
       ],
-      "sha256": "45ce5f432874b849057705103c856c97aa36438159b4d668359fcef262258b21"
+      "sha256": "3907d096003c82366f45b21c57b6ae2734eb81e201b924d89fd3bed79a2ed780"
     },
     "shop-hero": {
       "source": "shop",
@@ -161,16 +172,18 @@
       ],
       "clean_masks": [
         [
-          393,
-          330,
-          608,
-          435
+          391,
+          328,
+          571,
+          434,
+          "glyph"
         ],
         [
-          362,
-          460,
-          632,
-          513
+          364,
+          456,
+          623,
+          514,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -178,7 +191,7 @@
         888,
         314
       ],
-      "sha256": "c10046e9a470b6f88de82f0bc989950c6f4cd0695753c5c605ebdc27dfc25e91"
+      "sha256": "eab653e6ccc330f864de9f2c44a7a8a2b684ed38e7c8a113f26424f767c50522"
     },
     "shop-pack": {
       "source": "shop",
@@ -190,16 +203,18 @@
       ],
       "clean_masks": [
         [
-          202,
-          569,
-          368,
-          619
+          201,
+          565,
+          369,
+          620,
+          "glyph"
         ],
         [
-          526,
+          522,
           580,
-          598,
-          620
+          597,
+          617,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -207,7 +222,7 @@
         848,
         143
       ],
-      "sha256": "dbb41b0c3b55668625d2eb2f9fea5453345f24d3074b2bb9f217532b6fdc8823"
+      "sha256": "a77a769436dad2d4be27d5342e13012adf5e1ce25001dadbaabe9cbd516d7cff"
     },
     "shop-free": {
       "source": "shop",
@@ -219,16 +234,18 @@
       ],
       "clean_masks": [
         [
-          65,
-          911,
-          196,
-          966
+          64,
+          910,
+          197,
+          971,
+          "glyph"
         ],
         [
-          82,
-          1086,
-          150,
-          1121
+          84,
+          1091,
+          145,
+          1121,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -236,7 +253,7 @@
         277,
         356
       ],
-      "sha256": "3892d13cedf951aac5743323a71ac4614f5d98590697a5a7cd3c0dc0f0c854fd"
+      "sha256": "4826e8042897d4f6a5de2061c8fa3f4fa6c227f7960ba8ed8d9a2949b1fd4851"
     },
     "shop-wheel-teaser": {
       "source": "shop",
@@ -251,7 +268,8 @@
           275,
           910,
           404,
-          967
+          969,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -259,7 +277,7 @@
         267,
         356
       ],
-      "sha256": "68e3198c7d727b1a069c6cac7f72c7b7c713e71289a33de8d743283825e4bdc4"
+      "sha256": "51eb3f6027bd1d7e590afa39d4d06df0b493c9b1b8a7df09f37ccfd087c5e3ad"
     },
     "shop-ad": {
       "source": "shop",
@@ -274,13 +292,15 @@
           478,
           910,
           616,
-          967
+          966,
+          "glyph"
         ],
         [
           496,
-          1086,
-          560,
-          1121
+          1091,
+          553,
+          1121,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -288,7 +308,7 @@
         275,
         356
       ],
-      "sha256": "d339dbfcdd578ef1c9e2d2d1df200111782dc48ecea268f96d5df0768163a6b1"
+      "sha256": "2be14335b6c2e34bf473b734ea0a9cb6e7134962d6da6f8095734999e265748f"
     },
     "shop-footer": {
       "source": "shop",
@@ -300,10 +320,11 @@
       ],
       "clean_masks": [
         [
-          151,
-          1195,
-          530,
-          1230
+          149,
+          1197,
+          528,
+          1228,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -311,7 +332,7 @@
         911,
         162
       ],
-      "sha256": "d63acc3e8b379f78521e2ecd6409756c85b632d742ca92c7341b78edff1074b9"
+      "sha256": "018f0eeacf99dc9f65fc84b5312638f8cea424dfcb059ff71ca0beadcf1900a3"
     },
     "shop-crystal": {
       "source": "shop",
@@ -375,7 +396,8 @@
         841,
         365
       ],
-      "sha256": "7cade0a1031ae1cf11c50fd6762723310c14ddc466e3f340802686fed628bb85"
+      "sha256": "7cade0a1031ae1cf11c50fd6762723310c14ddc466e3f340802686fed628bb85",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-hero": {
       "source": "daily",
@@ -385,44 +407,58 @@
         576,
         448
       ],
-      "clean_masks": [
-        [
-          94,
-          384,
-          482,
-          419,
-          "all"
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
         841,
         287
       ],
-      "sha256": "d9c29592d228a27ebbe9e294d987aca671008e669f623f9c3e62b39f724c6ad4"
+      "sha256": "1a86067fb30f0bd6e39d4a82ef58a55c0702a93c689113039af25a0bd6caa9f1",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-prize-crystal": {
       "source": "daily",
       "crop": [
-        120,
-        493,
-        456,
-        671
+        115,
+        489,
+        461,
+        677
       ],
-      "clean_masks": [
-        [
-          220,
-          623,
-          372,
-          653
+      "clean_masks": [],
+      "alpha": {
+        "source_edge_feather": [
+          22,
+          14
         ]
-      ],
-      "alpha": null,
+      },
       "size": [
-        491,
-        260
+        505,
+        275
       ],
-      "sha256": "efd745140ce2f167963d885ed882c6354f9be254478db917efe7e66ab5b46de0"
+      "sha256": "dbe3623074ce9e1bd483a53c8895820930d5ffcf3f94bcf34a7282553ef871dd",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-prize-coupon": {
+      "source": "daily",
+      "crop": [
+        115,
+        489,
+        461,
+        677
+      ],
+      "clean_masks": [],
+      "alpha": {
+        "source_edge_feather": [
+          22,
+          14
+        ]
+      },
+      "size": [
+        505,
+        275
+      ],
+      "sha256": "7f4af682a8755fbb131e05fd05e4f3a6a984cce77d8ffeb422ccf7521b5b213e",
+      "texture_transfer_group": "daily-prize-coupon"
     },
     "daily-main-crystal": {
       "source": "daily",
@@ -438,23 +474,42 @@
         194,
         170
       ],
-      "sha256": "bfcf742b1e970af3849251f9f046a7b451eb3444cd14680dce34173d724308c0"
+      "sha256": "bfcf742b1e970af3849251f9f046a7b451eb3444cd14680dce34173d724308c0",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-ticket": {
       "source": "daily",
       "crop": [
-        181,
-        740,
-        243,
-        797
+        180,
+        737,
+        242,
+        794
       ],
       "clean_masks": [],
-      "alpha": null,
+      "alpha": [
+        [
+          181,
+          753
+        ],
+        [
+          233,
+          739
+        ],
+        [
+          242,
+          776
+        ],
+        [
+          191,
+          790
+        ]
+      ],
       "size": [
-        91,
+        90,
         83
       ],
-      "sha256": "0b5935fe106b9d30dde9b475884d09d2e4888fb45b841dcef2825439ff4fca3a"
+      "sha256": "1592b29d7a70d96a1c543288114ceb502db95980f506c7af1ad135a9c690dc5b",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-amount-plaque": {
       "source": "daily",
@@ -469,7 +524,8 @@
           223,
           625,
           355,
-          654
+          654,
+          "all"
         ]
       ],
       "alpha": null,
@@ -477,7 +533,8 @@
         321,
         80
       ],
-      "sha256": "2437c94875653b8348acbca4a554e429c12830272768276d7832912efc2955ef"
+      "sha256": "9c58bc7e3c99c6e3208ff57aee8c4e4596edc05d79eab817ccf880fa96836872",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-card": {
       "source": "daily",
@@ -485,131 +542,101 @@
         101,
         685,
         174,
-        832
+        833
       ],
-      "clean_masks": [
-        [
-          111,
-          693,
-          165,
-          717
-        ],
-        [
-          148,
-          717,
-          169,
-          738
-        ],
-        [
-          111,
-          796,
-          165,
-          822
-        ],
-        [
-          108,
-          739,
-          168,
-          794,
-          "all"
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
         107,
-        215
+        216
       ],
-      "sha256": "1e9ce5c2da13f6efe4db3c6f68b1f9bdc5029c150bb212a85fd9f1bb58a4601e"
+      "sha256": "2d3edc3136d5c7f1fcb414e9756ae86b6e95558a6e3f2245e353e7f3237a5a4b",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-card-current": {
       "source": "daily",
       "crop": [
-        22,
+        23,
         685,
         100,
-        832
+        833
       ],
-      "clean_masks": [
-        [
-          31,
-          693,
-          91,
-          716
-        ],
-        [
-          68,
-          717,
-          94,
-          741
-        ],
-        [
-          39,
-          795,
-          84,
-          825
-        ],
-        [
-          29,
-          742,
-          93,
-          794,
-          "all"
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        114,
-        215
+        112,
+        216
       ],
-      "sha256": "e5cf4f4d58282cff9a74180a77d7aac0459fe3d6ed8f554578739ae35a9b209e"
+      "sha256": "3106768f3098d9f8d82d680b96bb275ad6a8c2f07f15d997d4e34658b3437b08",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-card-single": {
+      "source": "daily",
+      "crop": [
+        247,
+        685,
+        321,
+        833
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        108,
+        216
+      ],
+      "sha256": "ab13fd7878785f89f6b4524b57c5803f2f0e5e00ea50cd1674b65420ab44defa",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-card-coupon": {
+      "source": "daily",
+      "crop": [
+        174,
+        685,
+        247,
+        833
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        107,
+        216
+      ],
+      "sha256": "2bc7dee26b984aadfe83501dcf6be66794dc4deb7aabe0897df24e3244cd1fff",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-card-chest": {
+      "source": "daily",
+      "crop": [
+        470,
+        685,
+        552,
+        833
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        120,
+        216
+      ],
+      "sha256": "3c0dd9c9d3cf8e4ddf31fd1ef4046a6f79257ea4ba733f36d1ba27213043d03c",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-card-crystal": {
       "source": "daily",
       "crop": [
-        112,
-        744,
+        110,
+        743,
         169,
         793
       ],
       "clean_masks": [],
       "alpha": null,
       "size": [
-        83,
-        72
+        86,
+        74
       ],
-      "sha256": "21a29cc708507ee8fd5e5f218b7b3fd472c7da8ce1dbd4e53516d43762c91117"
-    },
-    "daily-card-single": {
-      "source": "daily",
-      "crop": [
-        35,
-        743,
-        82,
-        795
-      ],
-      "clean_masks": [],
-      "alpha": null,
-      "size": [
-        69,
-        76
-      ],
-      "sha256": "308b692d7f7bf7059896b9c32ff48665dbaa7ab8a9cad8f5ccba21c09264cfd9"
-    },
-    "daily-card-chest": {
-      "source": "daily",
-      "crop": [
-        475,
-        737,
-        547,
-        794
-      ],
-      "clean_masks": [],
-      "alpha": null,
-      "size": [
-        105,
-        83
-      ],
-      "sha256": "9ea1b75ff57dfa7d379ac6687f499f6ea04ec3a2dfae028bd45257b0f85d6fe8"
+      "sha256": "05670ba9cdadb6ca44ab695443eeac113850ffa28cf13b543c4edf53eb031ebc",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-button": {
       "source": "daily",
@@ -624,22 +651,80 @@
           224,
           909,
           354,
-          941,
-          "dark"
+          942,
+          "all"
         ]
       ],
-      "alpha": null,
+      "alpha": [
+        [
+          136,
+          924
+        ],
+        [
+          150,
+          915
+        ],
+        [
+          158,
+          901
+        ],
+        [
+          185,
+          892
+        ],
+        [
+          390,
+          892
+        ],
+        [
+          417,
+          905
+        ],
+        [
+          425,
+          918
+        ],
+        [
+          439,
+          923
+        ],
+        [
+          424,
+          932
+        ],
+        [
+          414,
+          946
+        ],
+        [
+          391,
+          955
+        ],
+        [
+          185,
+          956
+        ],
+        [
+          164,
+          950
+        ],
+        [
+          150,
+          932
+        ]
+      ],
       "size": [
         448,
         103
       ],
-      "sha256": "1c54dc09033d6b60adb529eb842f27809403e64f0fd1b874a9193b1237c8101d"
+      "sha256": "64b19fb89d0a8b7ae49628a02a30a4d53756b789bb49af0ee45ee1ac77b4ff98",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-bottom": {
       "source": "daily",
       "crop": [
         0,
-        956,
+        960,
         576,
         1007
       ],
@@ -647,9 +732,34 @@
       "alpha": null,
       "size": [
         841,
-        74
+        69
       ],
-      "sha256": "817da4525dd3d7054b1196ff53950d700c0f13cfcdc579b83c1b3868a4c9d32e"
+      "sha256": "071d78ff89f20ce69e57eef7968f9720207b05effd51445b94995cf03b8363a9",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-surround": {
+      "source": "daily",
+      "crop": [
+        0,
+        446,
+        576,
+        1007
+      ],
+      "clean_masks": [],
+      "alpha": {
+        "frame_insets": [
+          2,
+          34,
+          73,
+          34
+        ]
+      },
+      "size": [
+        841,
+        819
+      ],
+      "sha256": "682b0bee92d8198cd6bd5d25cb011254516ffedf6e0a83956d693ab983d38ec8",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-left": {
       "source": "daily",
@@ -665,7 +775,8 @@
         35,
         731
       ],
-      "sha256": "0f19d045c3b0762bd5295b49ed6b90cf066f9ced1866eb9c69f4812854ad1751"
+      "sha256": "0f19d045c3b0762bd5295b49ed6b90cf066f9ced1866eb9c69f4812854ad1751",
+      "texture_transfer_group": "daily-bg"
     },
     "daily-right": {
       "source": "daily",
@@ -681,7 +792,58 @@
         35,
         731
       ],
-      "sha256": "a5de03c56d7b6be1a54f6caf3ed47a2dff088b1e3c249b9f5c7eb8a0c7473a2f"
+      "sha256": "a5de03c56d7b6be1a54f6caf3ed47a2dff088b1e3c249b9f5c7eb8a0c7473a2f",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-band": {
+      "source": "daily",
+      "crop": [
+        0,
+        448,
+        576,
+        489
+      ],
+      "clean_masks": [
+        [
+          125,
+          449,
+          455,
+          480,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        60
+      ],
+      "sha256": "dc4c8065d07b01f6bae9624ee2a519dfdb5a418ffc71624c6d2f48701fe2c146",
+      "texture_transfer_group": "daily-bg"
+    },
+    "daily-week": {
+      "source": "daily",
+      "crop": [
+        0,
+        833,
+        576,
+        887
+      ],
+      "clean_masks": [
+        [
+          122,
+          843,
+          452,
+          875,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        79
+      ],
+      "sha256": "536577de567a91bb61530aaf09824f1824a22a879826a7fa78b9ba2a9cb7712e",
+      "texture_transfer_group": "daily-bg"
     },
     "chest-header": {
       "source": "chest",
@@ -694,9 +856,10 @@
       "clean_masks": [
         [
           123,
-          90,
+          89,
           461,
-          135
+          135,
+          "all"
         ]
       ],
       "alpha": null,
@@ -704,7 +867,8 @@
         841,
         225
       ],
-      "sha256": "7c489e22359e28bc058bd8a4f81a9017b18ca3d62893d67c6023c4ec71dc684d"
+      "sha256": "f4b11ab6e20aebbb2c91627be479eabfc27eac2e9c7a76d15b8cb48b8a7175d7",
+      "texture_transfer_group": "chest-header"
     },
     "chest-hero": {
       "source": "chest",
@@ -716,10 +880,11 @@
       ],
       "clean_masks": [
         [
-          308,
-          245,
-          518,
-          325
+          317,
+          242,
+          507,
+          328,
+          "all"
         ]
       ],
       "alpha": null,
@@ -727,364 +892,218 @@
         841,
         415
       ],
-      "sha256": "858010e7788bc6c9166cacc75b8855e3ee468dcee3d3df565de2d8bcb425e708"
+      "sha256": "3cc9dd00e98df2c0b746f50a5bfdeec885155ab74e75366c75365a02b505b210",
+      "texture_transfer_group": "chest-header"
     },
     "chest-claim": {
       "source": "chest",
       "crop": [
-        12,
-        439,
-        564,
-        628
+        0,
+        438,
+        576,
+        636
       ],
-      "clean_masks": [
-        [
-          205,
-          478,
-          336,
-          553
-        ],
-        [
-          383,
-          505,
-          517,
-          543
-        ],
-        [
-          175,
-          568,
-          404,
-          593
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        805,
-        276
+        841,
+        289
       ],
-      "sha256": "ba34898c3dd25897efb77b426676d86ace4f60566660055c244e01287447af90"
+      "sha256": "a2325a09d15b677edb6eeb62e4e32adee4bf71ce4075d740b152fb4c82b89f40",
+      "texture_transfer_group": "chest-header"
     },
     "chest-streak": {
       "source": "chest",
       "crop": [
         0,
-        641,
+        636,
         576,
-        771
+        768
       ],
       "clean_masks": [
         [
           74,
-          667,
-          502,
-          703
+          666,
+          504,
+          701,
+          "all"
         ],
         [
-          247,
-          727,
-          323,
-          754
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        841,
-        190
-      ],
-      "sha256": "3490518c046b7c29b2bac2142c7e4aa6b96104c5d13c2e7806f6649439544837"
-    },
-    "chest-day-1": {
-      "source": "chest",
-      "crop": [
-        5,
-        771,
-        90,
-        966
-      ],
-      "clean_masks": [
-        [
-          13,
-          787,
-          82,
-          832
-        ],
-        [
-          14,
-          894,
-          83,
-          945
-        ],
-        [
-          27,
-          920,
-          76,
-          952,
+          243,
+          728,
+          328,
+          755,
           "all"
         ]
       ],
       "alpha": null,
       "size": [
-        124,
-        285
+        841,
+        193
       ],
-      "sha256": "c782f3fbf5a06a20eb21dfc478b26a1a621b6fa05ba183fb4e916a9e60c456ac"
+      "sha256": "f49a372bf488ac9d9ff19865ab07bd36e83f4c032fb3f7105eccbe362f618d21",
+      "texture_transfer_group": "chest-header"
+    },
+    "chest-day-1": {
+      "source": "chest",
+      "crop": [
+        0,
+        768,
+        90,
+        968
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        131,
+        292
+      ],
+      "sha256": "c20f843ba2e5b21d7e2949826bb2a5d80f9a830628fbbd01f90c1801b31a450d",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-2": {
       "source": "chest",
       "crop": [
-        91,
-        771,
-        163,
-        966
+        90,
+        768,
+        166,
+        968
       ],
-      "clean_masks": [
-        [
-          99,
-          787,
-          155,
-          832
-        ],
-        [
-          100,
-          894,
-          156,
-          945
-        ],
-        [
-          100,
-          900,
-          157,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        105,
-        285
+        111,
+        292
       ],
-      "sha256": "917df8fefa167cdd9c718a0fdc0e651672847c80bf6ade5ebad444a98ca7d548"
+      "sha256": "15feb46dbbf139e465997b98e3e0d6393c1679f88ae70ec4c0075d021808d5d0",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-3": {
       "source": "chest",
       "crop": [
-        165,
-        771,
-        239,
-        966
+        166,
+        768,
+        241,
+        968
       ],
-      "clean_masks": [
-        [
-          173,
-          787,
-          231,
-          832
-        ],
-        [
-          174,
-          894,
-          232,
-          945
-        ],
-        [
-          174,
-          900,
-          233,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        108,
-        285
+        110,
+        292
       ],
-      "sha256": "52b905e50aefaf09e8fbc67fd51279dcb838d9ad004180bc224b35f463f2c5cf"
+      "sha256": "d6173519b61e1e4bed922c88c0abca91f0b8049ec136000711463f37e888ca4b",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-4": {
       "source": "chest",
       "crop": [
         241,
-        771,
-        316,
-        966
+        768,
+        317,
+        968
       ],
-      "clean_masks": [
-        [
-          249,
-          787,
-          308,
-          832
-        ],
-        [
-          250,
-          894,
-          309,
-          945
-        ],
-        [
-          250,
-          900,
-          310,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        109,
-        285
+        111,
+        292
       ],
-      "sha256": "45aa88422a909f11737146bda1d550910d6c03ed84961982e997a04ef3c24e0a"
+      "sha256": "e95155e84784ead558c5601f701db74f9946a4ffcfa9fdaf45ffe9822d45160d",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-5": {
       "source": "chest",
       "crop": [
-        319,
-        771,
-        391,
-        966
+        317,
+        768,
+        393,
+        968
       ],
-      "clean_masks": [
-        [
-          327,
-          787,
-          383,
-          832
-        ],
-        [
-          328,
-          894,
-          384,
-          945
-        ],
-        [
-          328,
-          900,
-          385,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        105,
-        285
+        111,
+        292
       ],
-      "sha256": "856e9a4f979ae02c129c35b2c4ffd2839f787c022389092bde1cf061f7de9dc3"
+      "sha256": "be6236622ebbedda0ab0197bfe781eaf87d28d2ee7db65bfb547d05390296808",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-6": {
       "source": "chest",
       "crop": [
-        394,
-        771,
-        471,
-        966
+        393,
+        768,
+        470,
+        968
       ],
-      "clean_masks": [
-        [
-          402,
-          787,
-          463,
-          832
-        ],
-        [
-          403,
-          894,
-          464,
-          945
-        ],
-        [
-          403,
-          900,
-          465,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        113,
-        285
+        112,
+        292
       ],
-      "sha256": "86b2c0f53a622ad812c7a1f1373c27491ed374aff981017752e2a78601e9e8c8"
+      "sha256": "d99df0b0ca9616dbade8ad1dcde6f6a0b98331eaf7373a832293dbfe7b0d5450",
+      "texture_transfer_group": "chest-header"
     },
     "chest-day-7": {
       "source": "chest",
       "crop": [
-        473,
-        771,
-        571,
-        966
+        470,
+        768,
+        576,
+        968
       ],
-      "clean_masks": [
-        [
-          481,
-          787,
-          563,
-          832
-        ],
-        [
-          482,
-          894,
-          564,
-          945
-        ],
-        [
-          482,
-          900,
-          565,
-          946
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        143,
-        285
+        155,
+        292
       ],
-      "sha256": "b9ced94a21cf501647010d271dea29848d570970f80015dcc38f559e45f12c0b"
+      "sha256": "7f1ebc47843969f0522878e5327d609dd0e04bdc382a1e0941433d94c255b0e5",
+      "texture_transfer_group": "chest-header"
     },
     "chest-bonus": {
       "source": "chest",
       "crop": [
-        13,
-        978,
-        560,
-        1153
+        0,
+        968,
+        576,
+        1156
       ],
-      "clean_masks": [
-        [
-          260,
-          1028,
-          444,
-          1097
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        799,
-        255
+        841,
+        275
       ],
-      "sha256": "332d48e5947bc7af55bee50d4989ae57d5e8cb7c293ad5941f0511d405622e5b"
+      "sha256": "aa231948a2e5a9635ee1ef20522b7267d128f55bebdc6b43ebd3b8cf26828558",
+      "texture_transfer_group": "chest-header"
     },
     "chest-return": {
       "source": "chest",
       "crop": [
-        120,
-        1165,
-        458,
-        1247
+        0,
+        1156,
+        576,
+        1280
       ],
       "clean_masks": [
         [
-          183,
-          1189,
-          395,
-          1225,
-          "dark"
+          179,
+          1185,
+          397,
+          1227,
+          "all"
         ]
       ],
       "alpha": null,
       "size": [
-        494,
-        120
+        841,
+        181
       ],
-      "sha256": "cc19d8c02e19d988d24ed24553c301ca26ea052fdbcbbb9b96c4b125a4ee5c47"
+      "sha256": "7300cf82c105c287716fd9e2587840a6e19ad5d15f0098351811c710f0adadb7",
+      "texture_transfer_group": "chest-header"
     },
     "chest-footer": {
       "source": "chest",
@@ -1100,7 +1119,8 @@
         841,
         53
       ],
-      "sha256": "80b8ba2bb9e65e8168829557d67e3dfb4519c5c036f1781d9d9d503e417f3f74"
+      "sha256": "80b8ba2bb9e65e8168829557d67e3dfb4519c5c036f1781d9d9d503e417f3f74",
+      "texture_transfer_group": "chest-header"
     },
     "wheel-header": {
       "source": "wheel",
@@ -1108,30 +1128,16 @@
         0,
         0,
         675,
-        270
+        265
       ],
-      "clean_masks": [
-        [
-          151,
-          151,
-          529,
-          212,
-          "all"
-        ],
-        [
-          175,
-          231,
-          505,
-          262,
-          "all"
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
         911,
-        364
+        357
       ],
-      "sha256": "4a7129d3ff38d4c4e52f83db62287e08f527e19432779d9d8be6e894a6198e0a"
+      "sha256": "3d032ec36dbdfb4c1167db1c489501085edc819432a812a042046c14662ae3ad",
+      "texture_transfer_group": "wheel-header"
     },
     "wheel-disc": {
       "source": "wheel",
@@ -1141,93 +1147,59 @@
         626,
         838
       ],
-      "clean_masks": [
-        [
-          309,
-          266,
-          368,
-          333,
-          "all"
-        ],
-        [
-          298,
-          395,
-          377,
-          442,
-          "all"
-        ],
-        [
-          425,
-          430,
-          510,
-          482,
-          "all"
-        ],
-        [
-          488,
-          547,
-          575,
-          606,
-          "all"
-        ],
-        [
-          423,
-          668,
-          510,
-          724,
-          "all"
-        ],
-        [
-          265,
-          710,
-          411,
-          752,
-          "all"
-        ],
-        [
-          161,
-          642,
-          265,
-          694,
-          "all"
-        ],
-        [
-          122,
-          544,
-          204,
-          601,
-          "all"
-        ],
-        [
-          173,
-          428,
-          253,
-          484,
-          "all"
-        ]
-      ],
-      "alpha": "circle",
+      "clean_masks": [],
+      "alpha": null,
       "size": [
         783,
         782
       ],
-      "sha256": "bdd764977ebf135b0ded633953f8722fab2aba963788e0b7db807284f8a321eb"
+      "sha256": "e23db708b6070b5aef9a4346a871ab4a04be57f2ee62ae5a63e980cf9258faed",
+      "pointer_repair": {
+        "rotate_180_about": [
+          335,
+          546
+        ],
+        "rect": [
+          310,
+          269,
+          363,
+          335
+        ]
+      },
+      "texture_transfer_group": "wheel-disc"
     },
-    "wheel-pointer": {
+    "wheel-stage": {
       "source": "wheel",
       "crop": [
-        312,
-        263,
-        365,
-        332
+        0,
+        265,
+        675,
+        835
       ],
       "clean_masks": [],
       "alpha": null,
       "size": [
-        72,
-        93
+        911,
+        769
       ],
-      "sha256": "ff9537c1312b4a1a51945e482abb1d2f9deee6c547abc5a4f3ef6263c707c639"
+      "sha256": "3e7f0c145489616da193d541d2e7f74a475640657d6e82838807650d1489ed44",
+      "texture_transfer_group": "wheel-disc"
+    },
+    "wheel-pointer": {
+      "source": "wheel",
+      "crop": [
+        311,
+        266,
+        363,
+        331
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        70,
+        87
+      ],
+      "sha256": "cb5743f54cfaa2cb3b9c708e56d6748871bbb9539af2bc77809de5c5e0adafe7"
     },
     "wheel-crystal": {
       "source": "wheel",
@@ -1264,98 +1236,122 @@
     "wheel-result": {
       "source": "wheel",
       "crop": [
-        33,
-        839,
-        641,
-        941
-      ],
-      "clean_masks": [
-        [
-          107,
-          864,
-          573,
-          912,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        820,
-        138
-      ],
-      "sha256": "442225942d87ea6059c7477619e4b71b3c9cbfd9bf0daeb5f302e2192065ee8b"
-    },
-    "wheel-spin-off": {
-      "source": "wheel",
-      "crop": [
-        85,
-        963,
-        593,
-        1048
-      ],
-      "clean_masks": [
-        [
-          130,
-          980,
-          552,
-          1024,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        685,
-        114
-      ],
-      "sha256": "599fcd7e53b5c2fd9af4f43f33895727d85bdf79bd9e9f9da2a38ea3ef77570c"
-    },
-    "wheel-ad": {
-      "source": "wheel",
-      "crop": [
-        62,
-        1054,
-        612,
-        1153
-      ],
-      "clean_masks": [
-        [
-          220,
-          1080,
-          555,
-          1125,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        742,
-        134
-      ],
-      "sha256": "69a1f22c990c0c56a499c13b2a8a8dca601da88720219957f9b14b0a7009fe51"
-    },
-    "wheel-footer": {
-      "source": "wheel",
-      "crop": [
         0,
-        1150,
+        835,
         675,
-        1280
+        951
       ],
       "clean_masks": [
         [
-          207,
-          1157,
-          483,
-          1191,
+          137,
+          864,
+          550,
+          911,
           "all"
         ]
       ],
       "alpha": null,
       "size": [
         911,
-        175
+        156
       ],
-      "sha256": "610af8afb989f3224bdc9dc48f99f7edad5393a5f1efabc2c9e52cd71e90ba1d"
+      "sha256": "38f6b33942cc943a010275f29e39f888993856f49dd87266fdd2c17ca84eafe7"
+    },
+    "wheel-spin-off": {
+      "source": "wheel",
+      "crop": [
+        0,
+        951,
+        675,
+        1053
+      ],
+      "clean_masks": [
+        [
+          130,
+          980,
+          550,
+          1023,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        138
+      ],
+      "sha256": "9cca91ef666a2da131dd88dc5d5d949f6c94c0ef387f128ae5b2363ae8ace217"
+    },
+    "wheel-spin-ready": {
+      "source": "wheel",
+      "crop": [
+        0,
+        1053,
+        675,
+        1152
+      ],
+      "clean_masks": [
+        [
+          139,
+          1075,
+          552,
+          1130,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        133
+      ],
+      "sha256": "aca467a55af6fadff71fef54c0615a3121663b3ac82cc8ed75dc2638a479bfdf"
+    },
+    "wheel-ad": {
+      "source": "wheel",
+      "crop": [
+        0,
+        1053,
+        675,
+        1152
+      ],
+      "clean_masks": [
+        [
+          218,
+          1081,
+          550,
+          1127,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        133
+      ],
+      "sha256": "13cc4f7341078f44c453a8d485ab88ae6a455471204eba0bf07f6a730ad377e5"
+    },
+    "wheel-footer": {
+      "source": "wheel",
+      "crop": [
+        0,
+        1152,
+        675,
+        1280
+      ],
+      "clean_masks": [
+        [
+          212,
+          1158,
+          464,
+          1188,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        173
+      ],
+      "sha256": "c5b273e6598965a52211f317f024bcb565eba6bf9657cab5b8dde57ba1d9dc13"
     },
     "wheel-side-left": {
       "source": "wheel",
@@ -1399,10 +1395,11 @@
       ],
       "clean_masks": [
         [
-          220,
-          46,
-          457,
-          90
+          222,
+          45,
+          454,
+          88,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1410,7 +1407,7 @@
         911,
         148
       ],
-      "sha256": "a7abfc29dd7cd82d7246dc0722a61b9c047295d408dc980befaf25bda4296458"
+      "sha256": "8cf5c6bab06e100192ed24949d120aeae43b5078373a8e11f61c98e0b2ad1393"
     },
     "settings-tab-on": {
       "source": "settings",
@@ -1422,10 +1419,11 @@
       ],
       "clean_masks": [
         [
-          122,
-          133,
-          204,
-          159
+          121,
+          130,
+          206,
+          162,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1433,7 +1431,7 @@
         305,
         90
       ],
-      "sha256": "54d1dccfbc4ca6c406194f1144a3b775764d68b40e44a43efa383cac189dc37c"
+      "sha256": "176f57700112472d462b987374db51aac116c363f34da6a670bbc517cc5a8914"
     },
     "settings-tab-off": {
       "source": "settings",
@@ -1445,10 +1443,11 @@
       ],
       "clean_masks": [
         [
-          333,
-          133,
-          421,
-          159
+          334,
+          130,
+          416,
+          162,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1456,7 +1455,7 @@
         276,
         90
       ],
-      "sha256": "933077b085b7f2c01bbd1d745b8f1385d72671630dc66d5ea5c112cdae26ba24"
+      "sha256": "0e354c0002bb4e4aefca473704afc1505bf301611ad94a665d2c152ee873d9ee"
     },
     "settings-tab-support": {
       "source": "settings",
@@ -1468,10 +1467,11 @@
       ],
       "clean_masks": [
         [
-          535,
-          133,
-          622,
-          159
+          534,
+          130,
+          626,
+          162,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1479,166 +1479,119 @@
         274,
         90
       ],
-      "sha256": "5f36b79e9c18e6915dce3ddbf1c6c17de98bab57abafc2683750d0d551aa2173"
+      "sha256": "c10e7a6ad74b582d3d56671cc23b025289219f7727ec2a67bd98c6a01b91bfd0"
     },
-    "settings-language": {
+    "settings-frame": {
       "source": "settings",
       "crop": [
-        20,
-        210,
-        655,
-        296
+        24,
+        312,
+        651,
+        705
       ],
-      "clean_masks": [
-        [
-          112,
-          234,
-          273,
-          270,
-          "all"
-        ],
-        [
-          368,
-          234,
-          600,
-          273,
-          "all"
-        ]
-      ],
-      "alpha": null,
+      "clean_masks": [],
+      "alpha": "frame",
       "size": [
-        857,
-        116
+        847,
+        530
       ],
-      "sha256": "8ebd3b0b7fcf74ecef4e5664b2ec673788a37336a1e0a2346912d4f4e5bc20f6"
+      "sha256": "4a0521692a3cc5655f638d4d45e1802b5bc3a279b6a18e15faf542ad030dfae0"
     },
-    "settings-sound-card": {
+    "settings-texture": {
       "source": "settings",
       "crop": [
-        20,
-        310,
-        656,
-        706
-      ],
-      "clean_masks": [
-        [
-          217,
-          328,
-          453,
-          356
-        ],
-        [
-          121,
-          400,
-          324,
-          434
-        ],
-        [
-          410,
-          399,
-          537,
-          441,
-          "all"
-        ],
-        [
-          116,
-          463,
-          485,
-          496,
-          "all"
-        ],
-        [
-          534,
-          465,
-          618,
-          492
-        ],
-        [
-          119,
-          542,
-          335,
-          577
-        ],
-        [
-          410,
-          540,
-          538,
-          583,
-          "all"
-        ],
-        [
-          578,
-          548,
-          622,
-          574
-        ],
-        [
-          130,
-          625,
-          386,
-          678
-        ],
-        [
-          409,
-          624,
-          537,
-          669,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        858,
-        535
-      ],
-      "sha256": "80db9f51966d124b1ed7386e5dbc5de71bd7ec2517f64cb9b85247fb0b7ca597"
-    },
-    "settings-toggle-on": {
-      "source": "settings",
-      "crop": [
-        412,
+        279,
+        377,
         394,
-        534,
-        442
+        457
       ],
-      "clean_masks": [
-        [
-          433,
-          406,
-          485,
-          427
-        ]
-      ],
+      "clean_masks": [],
       "alpha": null,
       "size": [
-        165,
-        64
+        155,
+        108
       ],
-      "sha256": "e0b6442c51ae064590ab39f59fa435817dcc6c264242ea1bb8afe7401d1d7093"
+      "sha256": "ad5970552833b73abcfc80a51a0fa50697793d24505d11e71d72975ce0f7fb47"
     },
-    "settings-toggle-off": {
+    "settings-globe": {
       "source": "settings",
       "crop": [
-        412,
-        394,
-        534,
-        442
+        46,
+        229,
+        96,
+        278
       ],
-      "clean_masks": [
-        [
-          424,
-          398,
-          527,
-          440,
-          "all"
-        ]
-      ],
-      "alpha": null,
+      "clean_masks": [],
+      "alpha": "ornament",
       "size": [
-        165,
-        64
+        68,
+        66
       ],
-      "sha256": "81a175042fa8ed08d12ebef3e10e7ee91faae04721484936267ddabc887cd52b"
+      "sha256": "957d8c5063590110a1c5f6720ccf34a8737460f5598ab0e35070e5d769184904"
+    },
+    "settings-speaker": {
+      "source": "settings",
+      "crop": [
+        53,
+        393,
+        109,
+        439
+      ],
+      "clean_masks": [],
+      "alpha": "ornament",
+      "size": [
+        75,
+        62
+      ],
+      "sha256": "97fe89c30faf28ab78c5281caa6dd5529340ccc1500a049322cfb024d7d738bc"
+    },
+    "settings-phone": {
+      "source": "settings",
+      "crop": [
+        49,
+        534,
+        110,
+        586
+      ],
+      "clean_masks": [],
+      "alpha": "ornament",
+      "size": [
+        82,
+        71
+      ],
+      "sha256": "e5e240cd045ea37a98ebed861bcd50cb68ad3669e7884a8253a6e592212277a7"
+    },
+    "settings-trace": {
+      "source": "settings",
+      "crop": [
+        44,
+        625,
+        124,
+        676
+      ],
+      "clean_masks": [],
+      "alpha": "ornament",
+      "size": [
+        108,
+        69
+      ],
+      "sha256": "886ba1f8da538567a3d553822e7d78d0af55e80a9c084ca3ebb7b02021cad868"
+    },
+    "settings-lamp": {
+      "source": "settings",
+      "crop": [
+        495,
+        402,
+        522,
+        430
+      ],
+      "clean_masks": [],
+      "alpha": "circle",
+      "size": [
+        37,
+        38
+      ],
+      "sha256": "ae14521b44d1ed117e2fb5a7c04fd1157e01511398796d8033abee9c6eb12da4"
     },
     "settings-theme": {
       "source": "settings",
@@ -1650,10 +1603,11 @@
       ],
       "clean_masks": [
         [
-          125,
-          746,
-          467,
-          783
+          124,
+          744,
+          410,
+          787,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1661,7 +1615,7 @@
         853,
         107
       ],
-      "sha256": "dfaa6f8cb174ee6fd9aad498e3995c67c6418ae05d76418e41b78645735e8918"
+      "sha256": "232a89374b2518fe602169fcc65805ac97426eb3a0e415ca887f1b4aed9731df"
     },
     "settings-tutorial": {
       "source": "settings",
@@ -1673,10 +1627,11 @@
       ],
       "clean_masks": [
         [
-          125,
-          837,
-          502,
-          870
+          124,
+          832,
+          463,
+          877,
+          "all"
         ]
       ],
       "alpha": null,
@@ -1684,7 +1639,7 @@
         853,
         106
       ],
-      "sha256": "e67633412e4d6630904692514a669d63f47bc2d05c1de121eb55f0a6beaef322"
+      "sha256": "ad4c85c0519d12987f5728da0520883e56e16ea68abca47fe52199c2fa33b0dd"
     },
     "settings-footer": {
       "source": "settings",
@@ -1696,10 +1651,10 @@
       ],
       "clean_masks": [
         [
-          139,
-          1223,
-          545,
-          1254,
+          136,
+          1220,
+          546,
+          1256,
           "all"
         ]
       ],
@@ -1708,138 +1663,7 @@
         911,
         511
       ],
-      "sha256": "a31bd731b95dbda7cfe61d20b8ab3dc1f88e77d7872be31971040c0525839f2b"
-    },
-    "settings-effects-heading": {
-      "source": "settings",
-      "crop": [
-        20,
-        310,
-        656,
-        374
-      ],
-      "clean_masks": [
-        [
-          214,
-          327,
-          454,
-          357,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        858,
-        87
-      ],
-      "sha256": "600a54a39e79cc3ac4bc92889358be5e7779a3082d18b6271dc08231cafbc1ab"
-    },
-    "settings-audio": {
-      "source": "settings",
-      "crop": [
-        20,
-        374,
-        656,
-        516
-      ],
-      "clean_masks": [
-        [
-          121,
-          398,
-          330,
-          435,
-          "all"
-        ],
-        [
-          410,
-          393,
-          537,
-          443,
-          "all"
-        ],
-        [
-          110,
-          454,
-          487,
-          501,
-          "all"
-        ],
-        [
-          520,
-          450,
-          635,
-          503,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        858,
-        191
-      ],
-      "sha256": "75b8235042f52d9df67798566d5330d11b8ba9d9414210224deb2ad73976cc4b"
-    },
-    "settings-haptic": {
-      "source": "settings",
-      "crop": [
-        20,
-        516,
-        656,
-        604
-      ],
-      "clean_masks": [
-        [
-          120,
-          539,
-          345,
-          578,
-          "all"
-        ],
-        [
-          411,
-          534,
-          641,
-          587,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        858,
-        119
-      ],
-      "sha256": "99b0fafa3770da2ce8db61a2c4e7f415cd7e100d2c874e6eb2f535579e9a7bb5"
-    },
-    "settings-light": {
-      "source": "settings",
-      "crop": [
-        20,
-        604,
-        656,
-        706
-      ],
-      "clean_masks": [
-        [
-          126,
-          621,
-          389,
-          681,
-          "all"
-        ],
-        [
-          409,
-          620,
-          539,
-          674,
-          "all"
-        ]
-      ],
-      "alpha": null,
-      "size": [
-        858,
-        138
-      ],
-      "sha256": "c8af04dbdba905361c7ae5b55d3358197e74aadfea615349dc470f283d8e6f2f"
+      "sha256": "94fbe8bcfce23158bb418bdb880857546e13eb1113d9f8d1a07400a273e89766"
     },
     "profile-header": {
       "source": "profile",
@@ -1851,22 +1675,25 @@
       ],
       "clean_masks": [
         [
-          482,
+          487,
           119,
-          523,
-          144
+          529,
+          146,
+          "glyph"
         ],
         [
-          612,
-          119,
-          648,
-          145
+          613,
+          118,
+          647,
+          145,
+          "glyph"
         ],
         [
-          197,
-          183,
-          480,
-          210
+          207,
+          179,
+          467,
+          210,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -1874,7 +1701,23 @@
         911,
         304
       ],
-      "sha256": "687ac77bcebe68be6f0f8af2c379b95bcef68c557786a90b45606975b9f5bbce"
+      "sha256": "93aed73f568a6f8f6b30b20759b7c615ebe5d6d5ba27fcb05fb313e2f37d5f84"
+    },
+    "profile-grain": {
+      "source": "profile",
+      "crop": [
+        365,
+        244,
+        432,
+        319
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        90,
+        101
+      ],
+      "sha256": "8594256cedc16c236af1d9b63326180ec5f77cc15662e89723be44118b79e141"
     },
     "profile-identity": {
       "source": "profile",
@@ -1886,31 +1729,10 @@
       ],
       "clean_masks": [
         [
-          181,
-          247,
-          414,
-          331,
-          "all"
-        ],
-        [
-          469,
-          274,
-          591,
-          307,
-          "all"
-        ],
-        [
-          177,
-          334,
+          45,
+          242,
           629,
-          390,
-          "all"
-        ],
-        [
-          58,
-          246,
-          175,
-          363,
+          391,
           "all"
         ]
       ],
@@ -1919,23 +1741,50 @@
         847,
         240
       ],
-      "sha256": "4cb4af703ffdaf20a6c56301365cc9380c55e7aa5ae17c07972786bc07cbebc9"
+      "sha256": "bbc1de6af80c13475f7bcf171b116abc60a5b83ff963d30af6e00f204ccae57d"
+    },
+    "profile-level-plaque": {
+      "source": "profile",
+      "crop": [
+        441,
+        258,
+        621,
+        318
+      ],
+      "clean_masks": [],
+      "alpha": {
+        "source_edge_feather": [
+          8,
+          8
+        ]
+      },
+      "size": [
+        243,
+        81
+      ],
+      "sha256": "6d59c8941042051059d8a1e0ede2b3d9ef0871a91ae14f15460d2e2c52a75c54",
+      "interpolated_lettering_field": [
+        475,
+        275,
+        591,
+        299
+      ]
     },
     "profile-avatar": {
       "source": "profile",
       "crop": [
-        57,
-        246,
+        58,
+        245,
         178,
-        363
+        362
       ],
       "clean_masks": [],
       "alpha": null,
       "size": [
-        163,
-        158
+        162,
+        157
       ],
-      "sha256": "edc0317cb2e6ec3507b15ce362273f6249c16cf615118d02e434c1bd5f3966a3"
+      "sha256": "6a883899cef224ab1b74313bb1c583284106e398a13f13334afd395c17a9ed42"
     },
     "profile-account": {
       "source": "profile",
@@ -1948,17 +1797,17 @@
       "clean_masks": [
         [
           115,
-          423,
-          419,
+          425,
+          421,
           479,
-          "all"
+          "glyph"
         ],
         [
-          472,
-          439,
-          605,
-          474,
-          "all"
+          478,
+          437,
+          611,
+          473,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -1966,7 +1815,7 @@
         841,
         97
       ],
-      "sha256": "114d524a1c1f804402cb5a946add9df079c5f983b36137eb2c64af8d30bb7d1c"
+      "sha256": "dd0aedf4b0bc6c4735ac8f0bafec996a3f70b804d27ba1c96a623235b0875d6b"
     },
     "profile-cloud": {
       "source": "profile",
@@ -1978,18 +1827,18 @@
       ],
       "clean_masks": [
         [
-          115,
-          497,
-          431,
-          534,
-          "all"
+          114,
+          496,
+          430,
+          532,
+          "glyph"
         ],
         [
-          467,
-          499,
-          613,
-          535,
-          "all"
+          461,
+          496,
+          622,
+          531,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -1997,7 +1846,61 @@
         841,
         86
       ],
-      "sha256": "b669153966b59afd1a7f57aab3ee5b373b6d593d2dd00086fa90a9024002c9ea"
+      "sha256": "79fe952bfe4b7ba5e98ae3a0768f53f70a91cddb7ff0653fcbc3de42dfecf9c8"
+    },
+    "profile-gamepad": {
+      "source": "profile",
+      "crop": [
+        54,
+        429,
+        109,
+        481
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        74,
+        70
+      ],
+      "sha256": "563243057c075606f6b947cc9646bafcac3fa28390c9e95ab3e4d7030d80298d"
+    },
+    "profile-cloud-icon": {
+      "source": "profile",
+      "crop": [
+        57,
+        494,
+        111,
+        536
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        73,
+        56
+      ],
+      "sha256": "1dd697df5bad675670605c6c3dc286eefbf1c3e23e5bb72adb57c7526f21b0d5"
+    },
+    "profile-sync-button": {
+      "source": "profile",
+      "crop": [
+        452,
+        494,
+        630,
+        537
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        240,
+        58
+      ],
+      "sha256": "f941a38ed5728bb03926ad882888727d7d1dc563e1871de6e938a870f8f1ace2",
+      "interpolated_lettering_field": [
+        478,
+        504,
+        606,
+        526
+      ]
     },
     "profile-tab-on": {
       "source": "profile",
@@ -2009,10 +1912,11 @@
       ],
       "clean_masks": [
         [
-          56,
-          577,
-          218,
-          610
+          58,
+          578,
+          216,
+          608,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2020,7 +1924,7 @@
         296,
         83
       ],
-      "sha256": "c627bd5f1846f280cb09ddfa09b2bf91cb45e64a57b8036e2dca5c7f4f431227"
+      "sha256": "eeef296323b0d08a0aaaa360c034092feee4469394e101a342d377a7f5034d60"
     },
     "profile-tab-off": {
       "source": "profile",
@@ -2032,10 +1936,11 @@
       ],
       "clean_masks": [
         [
-          270,
-          577,
-          425,
-          610
+          273,
+          578,
+          420,
+          608,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2043,7 +1948,7 @@
         275,
         83
       ],
-      "sha256": "8c9a14822f5f8979ec2afb60ae9761239351a0b47b00a325f69840e23045e974"
+      "sha256": "477ccf08fd741f9d6324f920f471f163985746b080eb88e0abf1bf54897d2ad7"
     },
     "profile-goal": {
       "source": "profile",
@@ -2055,31 +1960,10 @@
       ],
       "clean_masks": [
         [
-          239,
-          648,
-          446,
-          679,
-          "all"
-        ],
-        [
-          230,
-          684,
-          528,
-          745,
-          "all"
-        ],
-        [
-          219,
-          750,
-          576,
-          775,
-          "all"
-        ],
-        [
-          271,
-          795,
-          545,
-          829,
+          51,
+          650,
+          625,
+          833,
           "all"
         ]
       ],
@@ -2088,7 +1972,50 @@
         844,
         293
       ],
-      "sha256": "691cc145474a662b05c52f25ef22760d7b6fec315e37cc03397f429b9e9dc0d4"
+      "sha256": "65f063139222395f689945ad17a8dff737933320eefc29bb284822eaa2f27a46"
+    },
+    "profile-goal-treasure": {
+      "source": "profile",
+      "crop": [
+        44,
+        672,
+        218,
+        830
+      ],
+      "clean_masks": [],
+      "alpha": {
+        "source_edge_feather": [
+          20,
+          15
+        ]
+      },
+      "size": [
+        235,
+        213
+      ],
+      "sha256": "596ce9ef78908446d10c78398f871366ebb84b8bc3b8118df7203e4aa6e40e4b"
+    },
+    "profile-goal-button": {
+      "source": "profile",
+      "crop": [
+        245,
+        786,
+        565,
+        837
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        432,
+        69
+      ],
+      "sha256": "100fe03b95e54cf1fbfa3ed75c1c86141bf2ad6f16f2a939eb538279569ed09f",
+      "interpolated_lettering_field": [
+        274,
+        797,
+        536,
+        820
+      ]
     },
     "profile-score": {
       "source": "profile",
@@ -2100,10 +2027,11 @@
       ],
       "clean_masks": [
         [
-          128,
-          879,
-          300,
-          932
+          126,
+          877,
+          276,
+          933,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2111,7 +2039,7 @@
         416,
         116
       ],
-      "sha256": "3b60c894fc2d07d280192fcfc64a8b77ae6a3e545d2bb1b7f8e12eefa0163f74"
+      "sha256": "d44807dec70209fa7aa73ad7e37b5a36c740dcc5137484f2e2c97acfe5b3b0a5"
     },
     "profile-stars": {
       "source": "profile",
@@ -2123,10 +2051,11 @@
       ],
       "clean_masks": [
         [
-          443,
-          879,
-          629,
-          932
+          444,
+          876,
+          548,
+          933,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2134,7 +2063,7 @@
         418,
         116
       ],
-      "sha256": "59cf90292aecab5d85bacf2cd13f9345eef1a1f3933d722061fb00dca9af7ac0"
+      "sha256": "ad86e56c6823b81593cfff8293ee35275b49efadd7fb02a86e66e8944319498a"
     },
     "profile-finished": {
       "source": "profile",
@@ -2146,10 +2075,11 @@
       ],
       "clean_masks": [
         [
-          128,
-          968,
-          302,
-          1020
+          124,
+          963,
+          270,
+          1022,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2157,7 +2087,7 @@
         416,
         117
       ],
-      "sha256": "feaaa0529d0254cd95277b5239582ce37563a7c237d704dc27f7226d738e43bb"
+      "sha256": "6521b4e807e5973cb5b87119ecb34ad60f6f6abd0a3648ebb1813e0299ed695b"
     },
     "profile-ratio": {
       "source": "profile",
@@ -2170,9 +2100,10 @@
       "clean_masks": [
         [
           443,
-          968,
-          624,
-          1020
+          963,
+          584,
+          1022,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2180,7 +2111,7 @@
         418,
         117
       ],
-      "sha256": "8e0bf3af8c19e883a705298a4182898d067d37ae3e59575756e112d5532a3ab2"
+      "sha256": "f4b88f39c38fede38c6815c5444d8868138607d50ca7ffa030541360eee46481"
     },
     "profile-levels": {
       "source": "profile",
@@ -2192,10 +2123,11 @@
       ],
       "clean_masks": [
         [
-          116,
-          1082,
-          282,
-          1125
+          115,
+          1083,
+          280,
+          1125,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2203,7 +2135,7 @@
         415,
         125
       ],
-      "sha256": "73d8f4e640fb3ec5e5e5c65eff521877765e5c134072f30795270a63155b735a"
+      "sha256": "7c5448f29a17c8f2a91fbb2fd39fc4bf6c6e4e9ea7fc1842d5eb85a80c1f35e3"
     },
     "profile-ranking": {
       "source": "profile",
@@ -2215,10 +2147,11 @@
       ],
       "clean_masks": [
         [
-          449,
-          1077,
-          631,
-          1129
+          466,
+          1071,
+          625,
+          1131,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2226,7 +2159,7 @@
         421,
         125
       ],
-      "sha256": "c36425421dff75c6595f9cc0c49f2ffe9765bdf4d431e82e150bef04b7b30c5b"
+      "sha256": "5b862d2eedfc4eb773df712bcbe49c468ac3252796147b1bf3ef0ac96b90fab3"
     },
     "profile-footer": {
       "source": "profile",
@@ -2238,10 +2171,11 @@
       ],
       "clean_masks": [
         [
-          221,
-          1175,
-          448,
-          1202
+          244,
+          1171,
+          429,
+          1202,
+          "glyph"
         ]
       ],
       "alpha": null,
@@ -2249,7 +2183,943 @@
         911,
         155
       ],
-      "sha256": "b3f49e706f2ab8084bf14c1ca19b5981b465a1cd4e9f8871b6f05d8d92174f6d"
+      "sha256": "610b59bf25a434c5c8cb7012365185cc4cd182ea623a2761eb4541f98a61997c"
     }
+  },
+  "texture_transfer_groups": {
+    "daily-bg": [
+      [
+        [
+          95,
+          381,
+          481,
+          425
+        ],
+        [
+          81,
+          385,
+          95,
+          418
+        ]
+      ],
+      [
+        [
+          219,
+          623,
+          357,
+          654
+        ],
+        [
+          229,
+          622,
+          346,
+          626
+        ]
+      ],
+      [
+        [
+          124,
+          449,
+          456,
+          481
+        ],
+        [
+          91,
+          449,
+          119,
+          480
+        ]
+      ],
+      [
+        [
+          106,
+          690,
+          168,
+          715
+        ],
+        [
+          111,
+          692,
+          114,
+          708
+        ]
+      ],
+      [
+        [
+          144,
+          714,
+          170,
+          742
+        ],
+        [
+          106,
+          718,
+          113,
+          738
+        ]
+      ],
+      [
+        [
+          109,
+          795,
+          166,
+          824
+        ],
+        [
+          109,
+          807,
+          115,
+          821
+        ]
+      ],
+      [
+        [
+          28,
+          690,
+          94,
+          715
+        ],
+        [
+          33,
+          692,
+          36,
+          708
+        ]
+      ],
+      [
+        [
+          70,
+          714,
+          96,
+          742
+        ],
+        [
+          28,
+          718,
+          35,
+          738
+        ]
+      ],
+      [
+        [
+          31,
+          795,
+          92,
+          824
+        ],
+        [
+          31,
+          807,
+          37,
+          821
+        ]
+      ],
+      [
+        [
+          252,
+          690,
+          315,
+          715
+        ],
+        [
+          257,
+          692,
+          260,
+          708
+        ]
+      ],
+      [
+        [
+          291,
+          714,
+          317,
+          742
+        ],
+        [
+          252,
+          718,
+          259,
+          738
+        ]
+      ],
+      [
+        [
+          255,
+          795,
+          313,
+          824
+        ],
+        [
+          255,
+          807,
+          261,
+          821
+        ]
+      ],
+      [
+        [
+          179,
+          690,
+          241,
+          715
+        ],
+        [
+          184,
+          692,
+          187,
+          708
+        ]
+      ],
+      [
+        [
+          217,
+          714,
+          243,
+          742
+        ],
+        [
+          179,
+          718,
+          186,
+          738
+        ]
+      ],
+      [
+        [
+          182,
+          795,
+          239,
+          824
+        ],
+        [
+          182,
+          807,
+          188,
+          821
+        ]
+      ],
+      [
+        [
+          475,
+          690,
+          546,
+          715
+        ],
+        [
+          480,
+          692,
+          483,
+          708
+        ]
+      ],
+      [
+        [
+          522,
+          714,
+          548,
+          742
+        ],
+        [
+          475,
+          718,
+          482,
+          738
+        ]
+      ],
+      [
+        [
+          478,
+          795,
+          544,
+          824
+        ],
+        [
+          478,
+          807,
+          484,
+          821
+        ]
+      ]
+    ],
+    "daily-prize-coupon": [
+      [
+        [
+          95,
+          381,
+          481,
+          425
+        ],
+        [
+          81,
+          385,
+          95,
+          418
+        ]
+      ],
+      [
+        [
+          219,
+          623,
+          357,
+          654
+        ],
+        [
+          229,
+          622,
+          346,
+          626
+        ]
+      ],
+      [
+        [
+          124,
+          449,
+          456,
+          481
+        ],
+        [
+          91,
+          449,
+          119,
+          480
+        ]
+      ],
+      [
+        [
+          106,
+          690,
+          168,
+          715
+        ],
+        [
+          111,
+          692,
+          114,
+          708
+        ]
+      ],
+      [
+        [
+          144,
+          714,
+          170,
+          742
+        ],
+        [
+          106,
+          718,
+          113,
+          738
+        ]
+      ],
+      [
+        [
+          109,
+          795,
+          166,
+          824
+        ],
+        [
+          109,
+          807,
+          115,
+          821
+        ]
+      ],
+      [
+        [
+          28,
+          690,
+          94,
+          715
+        ],
+        [
+          33,
+          692,
+          36,
+          708
+        ]
+      ],
+      [
+        [
+          70,
+          714,
+          96,
+          742
+        ],
+        [
+          28,
+          718,
+          35,
+          738
+        ]
+      ],
+      [
+        [
+          31,
+          795,
+          92,
+          824
+        ],
+        [
+          31,
+          807,
+          37,
+          821
+        ]
+      ],
+      [
+        [
+          252,
+          690,
+          315,
+          715
+        ],
+        [
+          257,
+          692,
+          260,
+          708
+        ]
+      ],
+      [
+        [
+          291,
+          714,
+          317,
+          742
+        ],
+        [
+          252,
+          718,
+          259,
+          738
+        ]
+      ],
+      [
+        [
+          255,
+          795,
+          313,
+          824
+        ],
+        [
+          255,
+          807,
+          261,
+          821
+        ]
+      ],
+      [
+        [
+          179,
+          690,
+          241,
+          715
+        ],
+        [
+          184,
+          692,
+          187,
+          708
+        ]
+      ],
+      [
+        [
+          217,
+          714,
+          243,
+          742
+        ],
+        [
+          179,
+          718,
+          186,
+          738
+        ]
+      ],
+      [
+        [
+          182,
+          795,
+          239,
+          824
+        ],
+        [
+          182,
+          807,
+          188,
+          821
+        ]
+      ],
+      [
+        [
+          475,
+          690,
+          546,
+          715
+        ],
+        [
+          480,
+          692,
+          483,
+          708
+        ]
+      ],
+      [
+        [
+          522,
+          714,
+          548,
+          742
+        ],
+        [
+          475,
+          718,
+          482,
+          738
+        ]
+      ],
+      [
+        [
+          478,
+          795,
+          544,
+          824
+        ],
+        [
+          478,
+          807,
+          484,
+          821
+        ]
+      ],
+      [
+        [
+          228,
+          506,
+          340,
+          617
+        ],
+        [
+          208,
+          514,
+          227,
+          550
+        ]
+      ]
+    ],
+    "chest-header": [
+      [
+        [
+          201,
+          474,
+          334,
+          558
+        ],
+        [
+          254,
+          461,
+          273,
+          474
+        ]
+      ],
+      [
+        [
+          385,
+          503,
+          514,
+          538
+        ],
+        [
+          424,
+          501,
+          494,
+          506
+        ]
+      ],
+      [
+        [
+          174,
+          566,
+          405,
+          599
+        ],
+        [
+          176,
+          555,
+          288,
+          566
+        ]
+      ],
+      [
+        [
+          261,
+          1019,
+          503,
+          1109
+        ],
+        [
+          263,
+          1106,
+          421,
+          1119
+        ]
+      ],
+      [
+        [
+          13,
+          785,
+          78,
+          832
+        ],
+        [
+          17,
+          830,
+          72,
+          839
+        ]
+      ],
+      [
+        [
+          13,
+          892,
+          78,
+          925
+        ],
+        [
+          16,
+          943,
+          73,
+          947
+        ]
+      ],
+      [
+        [
+          103,
+          785,
+          154,
+          832
+        ],
+        [
+          107,
+          830,
+          148,
+          839
+        ]
+      ],
+      [
+        [
+          103,
+          892,
+          154,
+          925
+        ],
+        [
+          106,
+          939,
+          149,
+          947
+        ]
+      ],
+      [
+        [
+          179,
+          785,
+          229,
+          832
+        ],
+        [
+          183,
+          830,
+          223,
+          839
+        ]
+      ],
+      [
+        [
+          179,
+          892,
+          229,
+          925
+        ],
+        [
+          182,
+          939,
+          224,
+          947
+        ]
+      ],
+      [
+        [
+          254,
+          785,
+          305,
+          832
+        ],
+        [
+          258,
+          830,
+          299,
+          839
+        ]
+      ],
+      [
+        [
+          254,
+          892,
+          305,
+          925
+        ],
+        [
+          257,
+          939,
+          300,
+          947
+        ]
+      ],
+      [
+        [
+          330,
+          785,
+          381,
+          832
+        ],
+        [
+          334,
+          830,
+          375,
+          839
+        ]
+      ],
+      [
+        [
+          330,
+          892,
+          381,
+          925
+        ],
+        [
+          333,
+          939,
+          376,
+          947
+        ]
+      ],
+      [
+        [
+          406,
+          785,
+          458,
+          832
+        ],
+        [
+          410,
+          830,
+          452,
+          839
+        ]
+      ],
+      [
+        [
+          406,
+          892,
+          458,
+          925
+        ],
+        [
+          409,
+          939,
+          453,
+          947
+        ]
+      ],
+      [
+        [
+          476,
+          785,
+          569,
+          832
+        ],
+        [
+          487,
+          830,
+          558,
+          839
+        ]
+      ],
+      [
+        [
+          476,
+          892,
+          569,
+          946
+        ],
+        [
+          486,
+          943,
+          559,
+          947
+        ]
+      ],
+      [
+        [
+          30,
+          919,
+          69,
+          954
+        ],
+        [
+          19,
+          902,
+          32,
+          915
+        ]
+      ]
+    ],
+    "wheel-header": [
+      [
+        [
+          147,
+          150,
+          526,
+          218
+        ],
+        [
+          135,
+          157,
+          150,
+          210
+        ]
+      ],
+      [
+        [
+          178,
+          231,
+          501,
+          263
+        ],
+        [
+          184,
+          225,
+          486,
+          232
+        ]
+      ]
+    ],
+    "wheel-disc": [
+      {
+        "from": [
+          313,
+          442,
+          362,
+          456
+        ],
+        "to": [
+          307,
+          392,
+          373,
+          440
+        ]
+      },
+      {
+        "from": [
+          424,
+          477,
+          473,
+          487
+        ],
+        "to": [
+          430,
+          431,
+          505,
+          477
+        ]
+      },
+      {
+        "from": [
+          486,
+          597,
+          531,
+          604
+        ],
+        "to": [
+          484,
+          549,
+          553,
+          598
+        ]
+      },
+      {
+        "from": [
+          425,
+          714,
+          473,
+          726
+        ],
+        "to": [
+          427,
+          667,
+          500,
+          716
+        ]
+      },
+      {
+        "from": [
+          300,
+          751,
+          369,
+          765
+        ],
+        "to": [
+          275,
+          713,
+          396,
+          750
+        ]
+      },
+      {
+        "from": [
+          177,
+          690,
+          240,
+          709
+        ],
+        "to": [
+          168,
+          645,
+          257,
+          691
+        ]
+      },
+      {
+        "from": [
+          131,
+          593,
+          175,
+          603
+        ],
+        "to": [
+          127,
+          548,
+          185,
+          592
+        ]
+      },
+      {
+        "from": [
+          189,
+          476,
+          241,
+          486
+        ],
+        "to": [
+          179,
+          429,
+          253,
+          475
+        ]
+      }
+    ]
   }
 }

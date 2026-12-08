@@ -10,6 +10,21 @@ for(const size of [{width:320,height:568},{width:390,height:844},{width:576,heig
 await p.evaluate(screen=>{kdNavigate('home');kdNavigate(screen)},screen);
 if(screen==='settings'){await p.locator('#kdLangSelect').waitFor({state:'visible'});assert.equal(await p.locator('[data-setting]:visible').count(),3);const toggle=await p.locator('[data-setting=sound]').getAttribute('aria-checked');await p.locator('[data-setting=sound]').tap();assert.notEqual(await p.locator('[data-setting=sound]').getAttribute('aria-checked'),toggle);await p.locator('[data-setting=sound]').tap();assert.equal(await p.locator('[data-setting=sound]').getAttribute('aria-checked'),toggle);
 const boxes=await p.locator('.kdSettingToggle').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().toJSON()));assert(boxes.every(x=>Math.abs(x.x-boxes[0].x)<2&&Math.abs(x.width-boxes[0].width)<2&&x.height>=44),JSON.stringify(boxes));
+const conflicts=await p.locator('.kdApprovedEffects').evaluate(group=>{
+  const conflicts=[];
+  for(const row of group.querySelectorAll('.kdApprovedEffect')){
+    const controls=[...row.querySelectorAll('button, input, output, strong')].filter(el=>el.getClientRects().length);
+    for(let i=0;i<controls.length;i++){
+      const a=controls[i].getBoundingClientRect();
+      for(const other of controls.slice(i+1)){
+        const b=other.getBoundingClientRect();
+        if(Math.min(a.right,b.right)>Math.max(a.left,b.left)+1 &&
+           Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1)conflicts.push([controls[i].outerHTML,other.outerHTML]);
+      }
+    }
+  }
+  return conflicts;
+});assert.deepEqual(conflicts,[],'Effect switches, tests, slider and value must occupy independent space');
 await p.locator('#kdFxVolume').fill('73');assert.equal(await p.locator('#kdFxVolumeValue').textContent(),'73%');await p.locator('[data-settings-tab=account]').tap();assert(await p.locator('[data-delete-account]').isVisible());await p.locator('[data-settings-tab=support]').tap();assert(await p.locator('[data-review-store]').isVisible());assert(await p.locator('[data-privacy-policy]').isVisible());await p.locator('[data-settings-tab=game]').tap();}
 else{assert(await p.locator('.kdProfileIdentity').isVisible());assert.equal(await p.locator('.kdProfileTabs button').count(),3);assert.equal(await p.locator('.kdModernMetricGrid>div').count(),4);await p.locator('[data-profile-tab=themes]').tap();assert.equal(await p.locator('.kdProfileThemeGrid .kdRefTheme').count(),6);await p.locator('[data-profile-tab=achievements]').tap();assert.equal(await p.locator('.kdModernAchievementGrid article').count(),12);await p.locator('[data-profile-tab=overview]').tap();assert(await p.locator('.kdAvatarGrid').isVisible());assert(await p.locator('#kdProfileRanking').isVisible());}
 const geometry=await p.evaluate(()=>{const host=document.getElementById('kdShell'),visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';return {overflow:host.scrollWidth>host.clientWidth+2||document.documentElement.scrollWidth>innerWidth+1,buttons:[...host.querySelectorAll('button,select,input[type=range],a')].filter(visible).filter(e=>{const r=e.getBoundingClientRect();return r.width<32||r.height<32||r.x< -2||r.right>innerWidth+2}).map(e=>({text:e.textContent,rect:e.getBoundingClientRect().toJSON()})),text:[...host.querySelectorAll('strong,small,h2,h3')].filter(visible).filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+3).map(e=>e.textContent)}});if(geometry.overflow||geometry.buttons.length||geometry.text.length)report.failures.push({lang,size,screen,geometry});report.checks++;

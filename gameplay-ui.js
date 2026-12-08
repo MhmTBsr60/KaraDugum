@@ -14,11 +14,11 @@
   if(main.style.getPropertyValue('--kd-play-board')!==size+'px')main.style.setProperty('--kd-play-board',size+'px');
  }
  function requestLayout(){if(!frame)frame=requestAnimationFrame(layout)}
- let queued=false;const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;sync();requestLayout()})};
+ let queued=false;const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;sync()})};
  new MutationObserver(update).observe(toolbar,{childList:true,characterData:true,subtree:true});
  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang','style']});
  new MutationObserver(requestLayout).observe(game,{attributes:true,attributeFilter:['hidden','class','style']});
- new MutationObserver(requestLayout).observe(game.querySelector('.instructions'),{childList:true,characterData:true,subtree:true});
+ // ResizeObserver below tracks the rendered control and instruction sizes after text changes.
  const resize=new ResizeObserver(requestLayout);for(const e of [game.querySelector('main'),...game.querySelectorAll('main>.stats,main>.instructions,main>.status,main>.kdGameActions')])resize.observe(e);
  window.addEventListener('resize',()=>{if(frame)cancelAnimationFrame(frame);layout()},{passive:true});window.kdGameLayout={refresh:requestLayout};sync();requestLayout();
 })();
