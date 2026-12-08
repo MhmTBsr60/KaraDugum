@@ -121,13 +121,22 @@ public class MainActivity extends Activity {
             Log.e(TAG, "Installation identity unavailable", e);
         }
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
-        getWindow().getDecorView().setSystemUiVisibility(
-            android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
-            android.view.View.SYSTEM_UI_FLAG_FULLSCREEN |
-            android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
-            android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
-            android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
-            android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            android.view.WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                controller.hide(android.view.WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+                android.view.View.SYSTEM_UI_FLAG_FULLSCREEN |
+                android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
         getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
         // Safe child defaults before any explicit ad initialization; wait for the age screen.
@@ -135,6 +144,8 @@ public class MainActivity extends Activity {
         view = new WebView(this);
         uiHapticPlayer = new HapticFeedbackPlayer(this);
         view.setBackgroundColor(Color.BLACK);
+        view.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+        view.setVerticalScrollBarEnabled(false);
         view.getSettings().setJavaScriptEnabled(true);
         view.getSettings().setMediaPlaybackRequiresUserGesture(false);
         view.getSettings().setDomStorageEnabled(true);
@@ -155,13 +166,37 @@ public class MainActivity extends Activity {
             }
         });
         android.widget.FrameLayout gameSurface = new android.widget.FrameLayout(this);
+        gameSurface.setBackgroundColor(Color.BLACK);
         gameSurface.addView(view, new android.widget.FrameLayout.LayoutParams(-1,-1));
         tapLightOverlay = new TapLightOverlay(this, new TapLightOverlay.Listener() {
             @Override public void painted(int sequence) { tapLightStage(sequence,"presented"); }
             @Override public void stage(int sequence,String phase) { tapLightStage(sequence,phase); }
         });
         gameSurface.addView(tapLightOverlay,new android.widget.FrameLayout.LayoutParams(-1,-1));
+        // Keep both the game WebView and its native light overlay inside the
+        // same usable rectangle when Android reveals navigation/status bars.
+        gameSurface.setOnApplyWindowInsetsListener((surface, insets) -> {
+            int left, top, right, bottom;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bounds = insets.getInsets(
+                    android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+                left = bounds.left; top = bounds.top; right = bounds.right; bottom = bounds.bottom;
+            } else {
+                left = insets.getSystemWindowInsetLeft(); top = insets.getSystemWindowInsetTop();
+                right = insets.getSystemWindowInsetRight(); bottom = insets.getSystemWindowInsetBottom();
+                if (Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) {
+                    android.view.DisplayCutout cutout = insets.getDisplayCutout();
+                    left = Math.max(left, cutout.getSafeInsetLeft()); top = Math.max(top, cutout.getSafeInsetTop());
+                    right = Math.max(right, cutout.getSafeInsetRight()); bottom = Math.max(bottom, cutout.getSafeInsetBottom());
+                }
+            }
+            if (surface.getPaddingLeft() != left || surface.getPaddingTop() != top
+                    || surface.getPaddingRight() != right || surface.getPaddingBottom() != bottom)
+                surface.setPadding(left, top, right, bottom);
+            return Build.VERSION.SDK_INT >= 30 ? android.view.WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
+        });
         setContentView(gameSurface);
+        gameSurface.requestApplyInsets();
         view.loadUrl("file:///android_asset/index.html");
         tapLightStage(0,"ready");
         if (Build.VERSION.SDK_INT >= 33) {

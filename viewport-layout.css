@@ -1,0 +1,175 @@
+/* One stable WebView surface. Long routes scroll inside the shell, not the document. */
+:root {
+  --kd-available-width: min(100vw, var(--kd-measured-width, 100vw));
+  --kd-available-height: min(100dvh, var(--kd-measured-height, 100dvh));
+  --kd-available-top: var(--kd-measured-top, 0px);
+  --kd-available-left: var(--kd-measured-left, 0px);
+}
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+html body {
+  position: fixed;
+  top: var(--kd-available-top);
+  left: var(--kd-available-left);
+  width: var(--kd-available-width);
+  height: var(--kd-available-height);
+}
+html body #kdShell {
+  box-sizing: border-box;
+  height: var(--kd-available-height) !important;
+  min-height: 0 !important;
+  max-height: var(--kd-available-height) !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+html body #kdShell:has(.kdExactHome) {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 0 !important;
+}
+html body #kdShell .kdExactHome {
+  --kd-art-width: min(var(--kd-available-width), calc(var(--kd-available-height) * 691 / 1536));
+  width: var(--kd-art-width);
+  height: calc(var(--kd-art-width) * 1536 / 691);
+  container-type: size;
+}
+.kdExactHome .kdExactImage {object-fit: contain;}
+.kdExactHome .kdHotSettings, .kdExactHome .kdHotStats {min-width:44px;min-height:44px;}
+.kdExactHome .kdHotBottom {
+  gap: 2px;
+  padding: 1px 1px 2px;
+}
+.kdExactHome .kdHotBottom .kdMenuIcon {
+  width: min(18cqw, 8.5cqh, 96px);
+}
+.kdExactHome .kdHotBottom .kdMenuLabel {
+  max-width:100%;
+  font-size:clamp(8px, 2.65cqw, 13px);
+  line-height:1.12;
+  overflow-wrap:anywhere;
+}
+.kdExactHome .kdDailyEntry {
+  font-size:clamp(8px, 2.6cqw, 12px);
+  line-height:1.1;
+}
+@media (orientation:landscape) and (max-height:550px) {
+  /* Keep the portrait scene proportional and spread the four navigation
+     buttons across the wider usable surface on a rotated phone. */
+  html body #kdShell .kdExactHome {
+    width:min(var(--kd-available-width), 440px);
+    height:var(--kd-available-height);
+  }
+  .kdExactHome .kdHotSettings {
+    left:calc((100% - var(--kd-art-width)) / 2);
+  }
+  .kdExactHome .kdHotStats {
+    right:calc((100% - var(--kd-art-width)) / 2);
+  }
+  .kdExactHome .kdHotPlay {
+    left:50%;width:max(64px, calc(var(--kd-art-width) * .42));
+    transform:translateX(-50%);
+  }
+  .kdExactHome .kdDailyEntry {top:76%;height:8%;min-height:24px;}
+  .kdExactHome .kdHotBottom {top:85%;height:14%;min-height:44px;}
+  .kdExactHome .kdHotBottom .kdMenuIcon {width:min(8cqh,34px);}
+  .kdExactHome .kdHotBottom .kdMenuLabel {font-size:9px;}
+}
+
+.kdRegionCover {min-height:var(--kd-available-height);}
+
+/* Settings keep tabs in view; long translated content scrolls below them. */
+html body #kdShell:has(.kdSettingsScreen) {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+html body #kdShell .kdApprovedSettings {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.kdApprovedSettingsTabs {flex:none;}
+html body #kdShell .kdApprovedSettingsPanel:not([hidden]) {
+  min-height:0;
+  flex:0 1 auto;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+}
+html body #kdShell .kdApprovedSettingsPanel > * {flex-shrink:0;}
+html body #kdShell .kdApprovedSettings .kdModernFoot {
+  min-height:24px;
+  flex:1 1 24px;
+  overflow:hidden;
+  background-size:contain;
+}
+
+html body #kdGame {
+  height:var(--kd-available-height) !important;
+  max-height:var(--kd-available-height);
+  min-height:0;
+  overflow:hidden;
+}
+
+/* Fixed overlays have their own available viewport; only the content card
+   receives a scroll range when it cannot fit naturally. */
+html body :is(#kdSplash,.kdDailyOverlay,.kdV9Overlay,#kdWheelOverlay,#modal,.kdLearningOverlay,#kdRuleHelpOverlay,.kdOnboardingOverlay) {
+  box-sizing:border-box;
+  top:var(--kd-available-top);
+  left:var(--kd-available-left);
+  right:auto;
+  bottom:auto;
+  width:var(--kd-available-width);
+  height:var(--kd-available-height);
+  max-height:var(--kd-available-height);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+html body .kdV9Overlay:not(.kdQuestsFull) .kdV9Card,
+html body #kdWheelOverlay .kdTempleWheelCard,
+html body #modal .dialog,
+html body .kdLearningOverlay .kdLearningCard {
+  min-height:0 !important;
+  max-height:100% !important;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+}
+html body .kdModernOverlay.kdQuestsFull .kdV9Card {
+  min-height:0 !important;
+  max-height:100% !important;
+}
+html body .kdTreasureOverlay .kdDailyCard.kdTreasureCard {
+  height:calc(var(--kd-available-height) * .6);
+  max-height:calc(var(--kd-available-height) * .6);
+}
+@media (orientation:portrait) {
+ html body .kdTreasureOverlay .kdDailyCard.kdTreasureCard {
+  width:min(96vw, calc(var(--kd-available-height) * .4566), 520px);
+ }
+ html body #kdWheelOverlay[data-seven-free="true"] .kdTempleWheelCard {
+  width:min(100%, 540px, calc((var(--kd-available-height) - 10px) * .45));
+ }
+}
+html body :is(.kdExitDialog,.kdThemePurchase)[open] {
+  position:fixed;
+  inset:auto;
+  left:calc(var(--kd-available-left) + var(--kd-available-width) / 2);
+  top:calc(var(--kd-available-top) + var(--kd-available-height) / 2);
+  transform:translate(-50%,-50%);
+  margin:0;
+  max-width:calc(var(--kd-available-width) - 16px);
+  max-height:calc(var(--kd-available-height) - 16px);
+  overflow:auto;
+  overscroll-behavior:contain;
+}

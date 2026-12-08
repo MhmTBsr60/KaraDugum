@@ -30,7 +30,7 @@ const amounts=[5,10,0,15,20,0,50],coupons=[0,0,1,0,0,1,0];
  const v6Sizes=[{width:320,height:568},{width:360,height:640},{width:390,height:844},{width:430,height:932},{width:576,height:1280},{width:844,height:390}];
  report.v6Layouts=[];
  for(let day=1;day<=7;day++){
-  const p=await page(root,day);for(const size of v6Sizes){await p.setViewportSize(size);
+  const p=await page(root,day);for(const size of v6Sizes){await p.setViewportSize(size);await p.clock.runFor(50);
    const layout=await p.evaluate(()=>{
     const q=s=>document.querySelector(s), card=q('.kdTreasureCard').getBoundingClientRect();
     function gap(selector,parent){const r=document.createRange();r.selectNodeContents(q(selector));const a=r.getBoundingClientRect(),b=q(parent).getBoundingClientRect();return Math.min(a.left-b.left,b.right-a.right,a.top-b.top,b.bottom-a.bottom);}
