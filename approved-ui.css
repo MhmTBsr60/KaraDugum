@@ -312,3 +312,8 @@ html[dir="rtl"] :is(.kdApprovedShop,.kdApprovedSettings,.kdApprovedProfile,.kdTe
 #kdShell .kdApprovedSettingsTab[data-settings-tab="support"]{background-image:url('assets/approved/settings-tab-support.webp')}
 #kdShell .kdApprovedSettingsTab.active:not([data-settings-tab="game"]){filter:drop-shadow(0 0 3px #42d5f1);color:#eafcff}
 #kdShell .kdApprovedProfile .kdApprovedProfileFooter{aspect-ratio:675/115;display:flex;align-items:flex-start;justify-content:center;background:url('assets/approved/profile-footer.webp') center/100% auto no-repeat;text-align:center;padding:3% 3% 0;min-height:48px}
+/* Readiness tags are authoritative live indicators, never baked into artwork. */
+#kdShell .kdApprovedShop .kdWheelTeaserCopy:has(.kdReadyTag){display:flex!important;position:absolute;bottom:34px;left:4%;right:4%;width:92%;z-index:2;min-height:15px;justify-content:center}
+#kdShell .kdApprovedShop .kdWheelTeaserCopy>small:not(.kdReadyTag){display:none}
+#kdShell .kdApprovedShop .kdWheelTeaserCopy .kdReadyTag{background:#071622e8;border:1px solid #d1ad6c;color:#ffe6b8;font-size:clamp(7px,2.3vw,11px);padding:2px;white-space:normal;overflow-wrap:anywhere}
+.kdTreasureDays .kdTreasureDay.today .kdTreasureDayLabel{color:#3d2205!important;text-shadow:none!important;font-weight:700}
