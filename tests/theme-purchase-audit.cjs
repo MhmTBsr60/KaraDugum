@@ -147,6 +147,9 @@ async function layouts(browser) {
     await shop(page);
     await theme(page,'emerald').click();
     assert(await page.locator(confirm).isDisabled());
+    assert.equal(await page.locator('[data-purchase-shortfall]').textContent(), new Intl.NumberFormat(code).format(prices.emerald-33));
+    assert.equal(await page.locator('.kdPurchaseShortfall dt').textContent(),await page.evaluate(()=>kdTranslate('Eksik kristal')));
+    if(code!=='tr')assert.notEqual(await page.locator('.kdPurchaseShortfall dt').textContent(),'Eksik kristal');
     const texts=await page.locator(purchase).evaluate(dialog => {
       const value=selector=>dialog.querySelector(selector).textContent.trim();
       return [value('h2'),value('dt'),dialog.querySelectorAll('dt')[1].textContent,

@@ -45,7 +45,10 @@ const server=http.createServer((req,res)=>{
     assert.equal(await p.locator(selector).getAttribute('data-reward-state'),state);assert.equal(await p.locator(selector+' .kdReadyTag:visible').count(),ready?1:0);
    }
    assert.equal(await p.locator('.kdShopRewards').isVisible(),expected.total>0);
-   if(expected.total){assert((await p.locator('.kdShopRewards>strong').textContent()).startsWith(String(expected.total)+' '));assert.equal(await p.locator('.kdShopRewards [data-shop-reward="daily"]').isVisible(),expected.dailyReady);assert.equal(await p.locator('.kdShopRewards [data-shop-reward="wheel"]').isVisible(),expected.freeReady||expected.bonusReady);}
+   if(expected.total)assert((await p.locator('.kdShopRewards>strong').textContent()).startsWith(String(expected.total)+' '));
+   assert.equal(await p.locator('.kdShopRewards button').count(),0);
+   assert.equal(await p.locator('[data-shop-daily]').count(),1);
+   assert.equal(await p.locator('[data-shop-spin]').count(),1);
    assert.equal(await p.locator('.kdPackCard .kdReadyTag,.kdThemeCard .kdReadyTag,[data-shop-ad] .kdReadyTag,.kdPackCard .kdRewardBadge,.kdThemeCard .kdRewardBadge,[data-shop-ad] .kdRewardBadge').count(),0,'Purchases and ad offers are not claimable gifts');
   }
   const empty={dailyReady:false,freeReady:false,bonusReady:false,pending:false,total:0};
