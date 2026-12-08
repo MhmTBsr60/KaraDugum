@@ -34,7 +34,8 @@ async function exercise(page, code, width, height) {
   }
   const go = route => page.evaluate(route => kdNavigate(route), route);
   await go('levels');
-  assert.equal(await page.locator('[data-chapter]:visible').count(),6);
+  await page.locator('.kdRegionOverviewHero').waitFor({state:'visible'});
+  assert.equal(await page.locator('.kdRegionCard:visible').count(),6,code+' '+width);
   await fits('.kdLevelCollection');
   await page.locator('[data-chapter="1"]').tap();
   await page.locator('[data-level-filter="done"]').tap();
@@ -86,7 +87,13 @@ async function exercise(page, code, width, height) {
     const codes = await page.evaluate(() => Object.keys(kdLocalization.languages));
     assert.equal(codes.length,25);
     const wallet = await page.evaluate(() => localStorage.getItem('kd64_coins'));
-    for (const code of codes) await exercise(page,code,320,568);
+    for (const code of codes) {
+      try {
+        await exercise(page,code,320,568);
+      } catch (cause) {
+        throw new Error('Small-screen check failed for '+code+' (browser errors: '+errors.join(', ')+')', {cause});
+      }
+    }
     for (const code of ['tr','ar','ja']) await exercise(page,code,430,932);
     assert.equal(await page.evaluate(() => localStorage.getItem('kd64_coins')), wallet);
     assert.deepEqual(errors,[]);
