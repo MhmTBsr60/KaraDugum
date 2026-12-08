@@ -1,0 +1,37 @@
+{
+  "01-bolgeler.png": {
+    "sha256": "af7bf3d23ebe674c2380cd87ebb1052549ca4e74eea2b06d4b23bd9707ae404d",
+    "width": 971,
+    "height": 1619
+  },
+  "02-bolge-listesi.png": {
+    "sha256": "91eba5e0d8f0f9d0986da358f996351cd96355e49a3f64f335dff042ed7fa242",
+    "width": 887,
+    "height": 1774
+  },
+  "03-gorevler.png": {
+    "sha256": "8a97033ab4b0877922b85c4473771a0254f9683dc92850db75ccc049e6564716",
+    "width": 887,
+    "height": 1774
+  },
+  "04-tema-satin-alma.png": {
+    "sha256": "916f58e061184e5fc041975d5e9642756ee392df88d09b61f5560b76cbece44f",
+    "width": 841,
+    "height": 1870
+  },
+  "05-oyuncu-merkezi.png": {
+    "sha256": "e9d8e64c9bb2caf30ed4ea612d2a0e7c99e4c916429b63596ab1a83e4cfe9a1f",
+    "width": 887,
+    "height": 1774
+  },
+  "06-magaza.png": {
+    "sha256": "0249b257824477d1dab1569f8356c1cd385a80c4d9c0e32cfa18be360fd94cd3",
+    "width": 887,
+    "height": 1774
+  },
+  "07-sans-carki.png": {
+    "sha256": "6415dcef9287b0cec312400a1b36fb8fc31de13c48104935237be585cb36de1c",
+    "width": 841,
+    "height": 1870
+  }
+}

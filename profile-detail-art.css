@@ -1,0 +1,108 @@
+/* Lower profile panels use individually extracted layers of approved image 05. */
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) {
+  box-sizing:border-box;
+  width:100%;
+  margin:0;
+  color:#f2dfb6;
+  font-family:Georgia,serif;
+}
+#kdShell .kdApprovedProfile .kdDetailStats {
+  border:solid transparent;
+  border-width:12px 14px;
+  border-image:url('assets/seven/profile-stats-frame.webp') 23 36 fill / 12px 14px stretch;
+  padding:1px 3.8% 2px;
+}
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading {
+  display:flex;justify-content:center;align-items:center;gap:5px;
+  margin:0 0 6px;padding:0;min-height:0;aspect-ratio:auto;
+  background:none;border:0;text-align:center;
+}
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading h3 {
+  margin:0;max-width:76%;overflow-wrap:anywhere;text-transform:uppercase;
+  font:600 clamp(13px,3.8vw,21px)/1.15 Georgia,serif;color:#f4d391;
+}
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading::before,
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading::after {
+  content:"";display:block;flex:0 1 12%;height:12px;
+  background:url('assets/seven/profile-rule.webp') center / contain no-repeat;
+}
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading::after {transform:scaleX(-1)}
+#kdShell .kdApprovedProfile :is(.kdDetailStats,.kdDetailAvatars,.kdXpCosmetics) .kdModernSectionHeading>span {display:none}
+#kdShell .kdApprovedProfile .kdDetailStats .kdModernStatsList {
+  border:0;background:none;border-radius:0;overflow:visible;
+}
+#kdShell .kdApprovedProfile .kdDetailStats .kdModernStatsList>div {
+  display:grid;grid-template-columns:clamp(20px,5vw,35px) minmax(0,1fr) auto;
+  gap:clamp(5px,2vw,14px);align-items:center;
+  min-height:clamp(23px,6vw,35px);padding:2px 2%;
+  color:#f2e5c8;background:transparent;border:0;border-bottom:1px solid #8e826545;
+  font:500 clamp(12px,3.55vw,18px)/1.2 Georgia,serif;text-align:start;
+}
+#kdShell .kdApprovedProfile .kdModernStatsList>div::before {
+  content:"";display:block;width:100%;aspect-ratio:42/33;background:var(--stat) center / contain no-repeat;
+}
+.kdDetailStats .kdModernStatsList>div:nth-child(1){--stat:url('assets/seven/profile-stat-0.webp')}
+.kdDetailStats .kdModernStatsList>div:nth-child(2){--stat:url('assets/seven/profile-stat-1.webp')}
+.kdDetailStats .kdModernStatsList>div:nth-child(3){--stat:url('assets/seven/profile-stat-2.webp')}
+.kdDetailStats .kdModernStatsList>div:nth-child(4){--stat:url('assets/seven/profile-stat-3.webp')}
+.kdDetailStats .kdModernStatsList>div:nth-child(5){--stat:url('assets/seven/profile-stat-4.webp')}
+#kdShell .kdApprovedProfile .kdModernStatsList strong {font:600 clamp(12px,3.55vw,18px)/1.2 Georgia,serif;color:#f7d894;text-align:end;}
+#kdShell .kdApprovedProfile .kdDetailAvatars {
+  background:url('assets/seven/profile-avatar-hall.webp') center / cover;
+  padding:3% 11% 4%;
+}
+#kdShell .kdDetailAvatars .kdModernAvatarGrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 3%;margin:0}
+#kdShell .kdDetailAvatars .kdAvatarChoice {
+  width:100%;height:auto;min-width:44px;min-height:44px;aspect-ratio:106/96;
+  background:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;border-radius:5px;display:grid;place-items:center;
+}
+#kdShell .kdDetailAvatars .kdAvatarChoice img {width:100%;height:auto;display:block}
+#kdShell .kdDetailAvatars .kdAvatarChoice:is(.selected,:focus-visible) {outline:2px solid #67dafb;outline-offset:0}
+#kdShell .kdApprovedProfile .kdXpCosmetics {
+  padding:5px 1px 10px;background:transparent;border:none;
+}
+#kdShell .kdXpCosmetics .kdXpCosmeticGrid {grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,1vw,8px)}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard {
+  color:#f0e0bf;box-shadow:none;opacity:1;
+  border:4px solid transparent;border-image:url('assets/seven/profile-tier-frame.webp') 14 fill / 5px stretch;
+  border-radius:0;background:none;gap:3px;padding:4px 2px;
+  min-width:0;min-height:102px;text-align:center;
+}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard>span {
+  width:100%;height:auto;aspect-ratio:96/64;max-width:82px;border:0;border-radius:0;
+  background:var(--gift) center / contain no-repeat;color:transparent;font-size:0;
+}
+.kdXpCosmeticCard[data-xp-cosmetic=base]{--gift:url('assets/seven/profile-gift-base.webp')}
+.kdXpCosmeticCard[data-xp-cosmetic=bronze]{--gift:url('assets/seven/profile-gift-bronze.webp')}
+.kdXpCosmeticCard[data-xp-cosmetic=moon]{--gift:url('assets/seven/profile-gift-moon.webp')}
+.kdXpCosmeticCard[data-xp-cosmetic=crystal]{--gift:url('assets/seven/profile-gift-crystal.webp')}
+.kdXpCosmeticCard[data-xp-cosmetic=crown]{--gift:url('assets/seven/profile-gift-crown.webp')}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard strong {font:600 clamp(11px,2.7vw,15px)/1.12 Georgia,serif}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard small {font:600 clamp(10px,2.5vw,14px)/1.15 Georgia,serif;color:#efd38f}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard:disabled:not(.selected) b {
+  background:url('assets/seven/profile-lock.webp') center / contain no-repeat;color:transparent;display:block;width:95%;height:16px;font-size:0;
+}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard.selected {outline:1px solid #5dc7f3;outline-offset:-1px}
+#kdShell .kdApprovedProfile .kdXpCosmeticCard.selected b {color:#fff3d4;background:#13416a;border:1px solid #bd9856;padding:2px;line-height:1.1}
+#kdShell .kdApprovedProfile .kdXpCosmetics p {text-align:center;margin:4px 0 6px;color:#d4c5ac}
+#kdShell .kdApprovedProfile .kdDetailNav {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;
+  margin-top:8px;
+}
+#kdShell .kdDetailNav>button {
+  min-width:0;min-height:clamp(52px,15.4vw,82px);width:100%;height:auto;
+  margin:0;padding:clamp(29px,8.5vw,44px) 3px 8px;
+  display:grid;align-content:end;justify-items:center;
+  background:var(--nav-skin) center / 100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;border-radius:0;
+  color:#f2e2c6;font:600 clamp(10px,2.6vw,14px)/1.05 Georgia,serif;
+  overflow-wrap:anywhere;text-align:center;
+}
+.kdDetailNav>[data-go="home"] {--nav-skin:url('assets/seven/profile-nav-home.webp')}
+.kdDetailNav>[data-extra="chest"] {--nav-skin:url('assets/seven/profile-nav-chest.webp')}
+.kdDetailNav>[data-go="profile"] {--nav-skin:url('assets/seven/profile-nav-profile.webp')}
+.kdDetailNav>[data-go="settings"] {--nav-skin:url('assets/seven/profile-nav-settings.webp')}
+.kdProfileIdentity .kdSelectedProfileAvatar {width:100%;height:auto;object-fit:contain;display:block}
+#kdShell .kdDetailNav>button {position:relative}
+#kdShell .kdDetailNav .kdRewardBadge {top:2px;inset-inline-end:4px;inset-inline-start:auto;min-width:15px;padding:2px 4px;line-height:1;font-size:10px}

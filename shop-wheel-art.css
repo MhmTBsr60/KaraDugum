@@ -1,0 +1,57 @@
+/* Matched strips cut from the approved shop and wheel originals. All displayed
+   balances, prices, prizes, translations and player decisions remain live. */
+#kdShell .kdSevenShopHeader{aspect-ratio:640/280;background-image:url('assets/seven/shop-header.webp');background-size:100% auto}
+#kdShell .kdSevenShopHeader .kdBack{left:1%;top:13%;width:13%;height:23%}
+#kdShell .kdSevenShopHeader .kdSevenWallet{position:absolute;left:79%;top:14%;width:17.5%;height:16%;display:grid;place-items:center;font:700 clamp(13px,3.6vw,22px)/1 Georgia,serif;color:#fff3d5}
+#kdShell .kdSevenShopHeader .kdTempleTitle{inset:73% 20% auto;height:20%;font-size:clamp(17px,5.4vw,30px)}
+#kdShell .kdSevenShop{display:flex;flex-direction:column;gap:0;padding:0;background:#071423}
+#kdShell .kdSevenShop .kdTempleTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:url('assets/seven/shop-tabs.webp') center/100% 100%;padding:0 5%;box-sizing:border-box;min-height:44px;aspect-ratio:640/68;align-items:stretch}
+#kdShell .kdSevenShop .kdTempleTabs>button,#kdShell .kdSevenShop .kdTempleTabs>button.active{border:0;box-shadow:none;min-height:44px;padding:2px 7% 2px 24%;aspect-ratio:auto;background:none;color:#d5bf93;font:700 clamp(12px,3.25vw,19px)/1.08 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+#kdShell .kdSevenShop .kdTempleTabs>button.active{color:#fff6da;text-shadow:0 0 5px #32a9ff}
+#kdShell .kdSevenShop .kdTempleTabs:has(#kdShopTabTheme.active){background-image:url('assets/seven/shop-tabs-themes.webp')}
+#kdShell .kdSevenShop #kdShop-packs:not([hidden]){display:block;margin:0;padding:0}
+#kdShell .kdSevenShop .kdTempleHero{display:block;min-height:0;height:auto;width:100%;aspect-ratio:640/219;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+#kdShell .kdSevenShop .kdTempleHero img{display:block;position:static;inset:auto;width:100%;height:auto;opacity:1;transform:none;object-fit:contain;filter:none}
+#kdShell .kdSevenShop .kdRefPackGrid{display:block;gap:0;margin:0;padding:0}
+#kdShell .kdSevenShop .kdSevenPack{display:grid;grid-template-columns:25% 38% 37%;align-items:center;width:100%;min-height:44px;aspect-ratio:640/92;margin:0;padding:0;border:0;box-shadow:none;border-radius:0;background:transparent center/100% 100% no-repeat}
+#kdShell .kdSevenShop .kdSevenPack:nth-child(1){background-image:url('assets/seven/shop-pack-0.webp')}
+#kdShell .kdSevenShop .kdSevenPack:nth-child(2){background-image:url('assets/seven/shop-pack-1.webp')}
+#kdShell .kdSevenShop .kdSevenPack:nth-child(3){background-image:url('assets/seven/shop-pack-2.webp')}
+#kdShell .kdSevenPack .kdRefQuantity{grid-column:2;text-align:center;font:700 clamp(14px,4.2vw,24px)/1.05 Georgia,serif;color:#fff0cd}
+#kdShell .kdSevenPack [data-shop-buy]{grid-column:3;justify-self:start;width:91%;height:100%;min-height:44px;min-width:0;padding:0 0 1% 16%;border:0;box-shadow:none;background:none;color:#ffefce;font:700 clamp(14px,4vw,24px)/1 Georgia,serif}
+#kdShell .kdSevenOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin:0;padding:0 2.4%;column-gap:1.2%;box-sizing:border-box;aspect-ratio:640/356;background:url('assets/seven/shop-rewards.webp') center/100% 100% no-repeat}
+#kdShell .kdSevenOffer{display:grid;grid-template-rows:16% 17% 29% 12% 20% 6%;align-items:center;justify-items:center;position:relative;isolation:isolate;width:100%;min-width:0;height:100%;min-height:0;margin:0;padding:0 4%;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;color:#fff1d5;overflow:visible}
+#kdShell .kdSevenOffer>:is(h3,strong){grid-row:2;grid-column:1;font:700 clamp(11px,3.15vw,18px)/1.03 Georgia,serif;color:#fff2d1;text-align:center;overflow-wrap:anywhere;margin:0;padding:0 3%}
+#kdShell .kdSevenOffer .kdSevenAmount{grid-row:4;grid-column:1;font:700 clamp(12px,3.4vw,20px)/1 Georgia,serif;color:white;padding-inline-start:20%}
+#kdShell .kdSevenOffer [data-shop-daily],#kdShell .kdSevenOffer .kdWheelCardAction,#kdShell .kdSevenOffer .kdSevenAction{grid-row:5;grid-column:1;display:grid;align-content:center;justify-content:center;align-self:center;width:98%;min-height:44px;box-sizing:border-box;background:none!important;border:0!important;box-shadow:none!important;margin:0;padding:0 4%;font:700 clamp(10px,2.9vw,16px)/1.04 Georgia,serif;color:#261405;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+#kdShell .kdSevenOffer .kdReadyTag,#kdShell .kdSevenOffer .kdWheelTeaserCopy:has(.kdReadyTag){grid-area:6/1;position:static;display:block;align-self:end;max-width:100%;color:#ffe0a0;background:#061423;border-radius:4px;margin:0;padding:0 1px;font:700 clamp(8px,2vw,12px)/1.05 Georgia,serif;text-align:center}
+#kdShell .kdSevenOffer .kdWheelTeaserCopy:empty{display:none}
+#kdShell .kdSevenShop .kdShopRewards{margin:0;border:0;border-radius:0;background:#061423;padding:3px}
+#kdShell .kdSevenShop .kdSevenShopFoot{display:grid;align-content:center;justify-content:center;aspect-ratio:640/80;min-height:44px;background:url('assets/seven/shop-floor.webp') center/cover;color:white;text-shadow:0 1px 3px #000}
+#kdShell .kdSevenShopFoot p{margin:0;background:#051421db;color:#ffe8c4;font:600 clamp(10px,2.7vw,14px)/1.25 Georgia,serif;padding:1px 6px;text-align:center}
+#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{aspect-ratio:576/360;background:url('assets/seven/wheel-header.webp') center/100% auto no-repeat;margin:0}
+#kdWheelOverlay .kdTempleWheelCard h2{top:50.4cqw;height:9.4cqw;min-height:0;left:17%;width:66%;font-size:clamp(16px,5.9cqw,31px);padding:0;margin:0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelClose{top:42.6cqw;right:1%;width:14%;height:13cqw;background:none;color:transparent}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:100%;aspect-ratio:576/538;margin:0;background:url('assets/seven/wheel-stage.webp') top center/100% 100%;overflow:visible}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelDisc{left:10.7639%;top:6.5056%;width:78.125%;height:auto;clip-path:circle(49.9%);filter:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelValue{font-size:22px}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize{font-size:19px}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPointer{left:45.31%;top:-2.23%;width:9.375%;height:16.17%;color:transparent;transform:none;background:url('assets/seven/wheel-pointer.webp') center/100% 100%;clip-path:polygon(50% 1%,94% 32%,83% 54%,50% 100%,18% 52%,4% 31%);z-index:2}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin,#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin:disabled,#kdWheelOverlay .kdTempleWheelCard .kdWheelAd{background:transparent url('assets/seven/wheel-action.webp') center/100% 100% no-repeat!important;aspect-ratio:576/119;color:#251506;padding:0 16%;font-size:clamp(12px,4.1cqw,23px);line-height:1.1}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin:disabled{filter:saturate(.45);color:#3e3525}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelResult{aspect-ratio:auto;min-height:38px;background:#081623!important;padding:4px 5%;color:#ffeac0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelResult:empty{display:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStatus{order:4;margin:0;width:100%;height:auto;min-height:0;padding:0 4%;background:#081523;font:600 clamp(11px,2.9cqw,15px)/1.2 Georgia,serif}
+#kdWheelOverlay[data-seven-free="true"][data-spinning="false"] .kdTempleWheelCard .kdWheelStatus{display:none}
+#kdWheelOverlay .kdTempleWheelCard>small{order:5;display:block;width:100%;aspect-ratio:576/263;min-height:max-content;text-align:center;background:url('assets/seven/wheel-footer.webp') center/100% 100% no-repeat;padding:7.4% 8% 20%!important;font:600 clamp(10px,3.1cqw,17px)/1.35 Georgia,serif;color:#ffe9c0}
+#kdShell .kdSevenShop .kdSevenOffer{grid-template-columns:minmax(0,1fr)}
+#kdShell .kdSevenShop .kdSevenOffer>:is(h3,strong){position:static;transform:none;align-self:center;white-space:normal;letter-spacing:0;min-width:0;max-width:100%;width:95%;margin:0;line-height:1.05}
+#kdShell .kdSevenShop .kdSevenOffer .kdSevenAmount{margin:0;line-height:1.1}
+#kdShell .kdSevenShop .kdSevenOffer .kdReadyTag,#kdShell .kdSevenShop .kdSevenOffer .kdWheelTeaserCopy{width:auto;max-width:100%;justify-self:center;line-height:1}
+#kdShell .kdSevenShopHeader .kdSevenWallet{margin:0;padding:0;box-shadow:none;border:0;border-radius:0;background:none;transform:none}
+#kdShell .kdSevenShop .kdTempleHero img{position:static!important}
+#kdShell .kdSevenShop .kdSevenOffer{gap:0;padding:0 4%!important;box-sizing:border-box}
+#kdShell .kdSevenShop .kdSevenOffer .kdWheelTeaserCopy:has(.kdReadyTag){display:block;padding:0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{overflow:hidden}
+
+#kdShell .kdSevenShopHeader .kdSevenWallet[data-digits="long"]{font-size:clamp(8px,2.2vw,13px);letter-spacing:-.02em}

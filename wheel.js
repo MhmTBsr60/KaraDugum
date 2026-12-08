@@ -53,9 +53,9 @@ function prizeText(label,x,y){
 function drawWheel(multiplier=1){
  const point=(r,degrees)=>{const a=degrees*Math.PI/180;return [160+r*Math.cos(a),160+r*Math.sin(a)]};
  const t=value=>window.kdTranslate?.(value)||value;
- const coords=[[531,576],[466,694],[336,735],[211,670],[163,570],[211,452],[336,415],[466,452]];
- const pos=(x,y)=>{const a=-67.5*Math.PI/180,dx=(x-336)*320/580,dy=(y-548)*320/580;return [160+dx*Math.cos(a)-dy*Math.sin(a),160+dx*Math.sin(a)+dy*Math.cos(a)]};
- return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/approved/wheel-disc.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=pos(...coords[i]);return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><text x="${tx}" y="${ty}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="middle" data-wheel-label-pivot="${tx} ${ty}">${prizeText(t(prizeLabel(p,multiplier)),tx,ty)}</text>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
+ const coords=[[449,642],[405,751],[288,793],[172,733],[131,642],[185,536],[288,505],[395,536]];
+ const pos=(x,y)=>{const a=-67.5*Math.PI/180,dx=(x-287)*320/450,dy=(y-620)*320/450;return [160+dx*Math.cos(a)-dy*Math.sin(a),160+dx*Math.sin(a)+dy*Math.cos(a)]};
+ return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/seven/wheel-face.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=pos(...coords[i]);return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><text x="${tx}" y="${ty}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="middle" data-wheel-label-pivot="${tx} ${ty}">${prizeText(t(prizeLabel(p,multiplier)),tx,ty)}</text>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
 }
 function orientWheelLabels(disc,degrees){for(const item of disc.querySelectorAll("[data-wheel-label-pivot]"))item.setAttribute("transform","rotate("+(-degrees)+" "+item.dataset.wheelLabelPivot+")");}
 function render(){
@@ -76,7 +76,7 @@ function render(){
  const result=overlay.querySelector('.kdWheelResult');const resultLabel=s.lastResult?(validPrize(s.lastResult.prizeIndex)?prizeLabel(prizes[s.lastResult.prizeIndex],s.lastResult.multiplier===2?2:1):String(s.lastResult.label).replace(/jeton/gi,'kristal')):'';result.textContent=pending?'Ödülün belirleniyor…':s.lastResult?(resultLabel==='Boş'?'Boş dilim ödül vermez.':`Kazandın: ${resultLabel}!`):'';
  status.textContent=pending?'Ödülün belirleniyor…':free?'Günde 1 ücretsiz çevirme.':s.bonusUsed?'Bugün tamamlandı. Yarın tekrar gel.':s.adCount>=2?'Ek çevirmen hazır: 2× ödül.':'2 reklamla ek çevirme: 2× kristal ve ipucu.';
  if(!free&&!pending){const progress=document.createElement('span');progress.className='kdWheelAdCount';progress.textContent=' · '+s.adCount+'/2';status.appendChild(progress);}
- overlay.dataset.spinning=String(!!pending);overlay.dataset.result=pending?'pending':s.lastResult?(resultLabel==='Boş'?'blank':'won'):'none';
+ overlay.dataset.sevenFree=String(free);overlay.dataset.spinning=String(!!pending);overlay.dataset.result=pending?'pending':s.lastResult?(resultLabel==='Boş'?'blank':'won'):'none';
  if(!pending){
   const disc=overlay.querySelector('.kdWheelDisc');
   // The original PNG's neutral position has the 20-crystal sector at the top.

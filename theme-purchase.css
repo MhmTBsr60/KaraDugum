@@ -55,3 +55,53 @@
 .kdThemePurchase button:focus-visible { outline: 2px solid #ffe4a3; outline-offset: 2px; }
 .kdThemePurchase [data-theme-confirm] { border-color: #f3cf85; color: #261908; background: linear-gradient(#ffe3a3, #b98c45); font-weight: 800; }
 .kdThemePurchase [data-theme-confirm]:disabled { opacity: .55; }
+
+/* Frame slices follow the original dialog. Copy and controls expand independently. */
+dialog.kdThemePurchase {
+  width: min(440px, 93vw);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ffebbd;
+}
+.kdThemePurchase .kdThemePurchaseCard {
+  padding: min(8.7vw,41px) 7% min(9vw,43px);
+  background: url('assets/seven/theme-crown.webp') center top / 100% auto no-repeat,
+              url('assets/seven/theme-foot.webp') center bottom / 100% auto no-repeat;
+  isolation: isolate;
+}
+.kdThemePurchaseCard::before {
+  content: ""; position: absolute; inset: min(17vw,84px) 0 min(8vw,40px);
+  background: url('assets/seven/theme-sides.webp') center / 100% auto repeat-y;
+  z-index: -1; pointer-events: none;
+}
+.kdThemePurchase .kdThemePurchaseClose {
+  inset-block-start: min(7vw,34px); inset-inline-end: auto; right: 1.5%;
+  background: url('assets/seven/theme-close.webp') center / contain no-repeat;
+  border: 0; box-shadow: none; z-index: 1;
+}
+.kdThemePurchase h2 {
+  color: #f7d698; margin: 0 auto 9%; max-width: 77%; font: bold clamp(14px,4.6vw,24px)/1.15 Georgia,serif;
+}
+.kdThemePurchaseName {font: bold clamp(17px,5vw,25px)/1.14 Georgia,serif; margin: 0 0 7px;}
+.kdPurchasePreview { width:min(70%,235px,35dvh); margin: 0 auto 8px; }
+.kdPurchasePreview img { display:block; width:100%; height:auto; }
+.kdThemePurchase dl {background:#0a1421;border-color:#8e703d;}
+.kdThemePurchase dd:has([data-purchase-price])::before,.kdThemePurchase dd:has([data-purchase-balance])::before {
+  content:''; display:inline-block; vertical-align:middle; margin-inline-end:.18em;
+  width:.9em;height:1.3em;background:url('assets/seven/theme-crystal.webp') center/contain no-repeat;
+}
+.kdThemePurchaseStatus { padding:4px 8px; color:#ffd8bd; }
+.kdThemePurchase .kdThemePurchaseActions button {
+  border: 0; border-radius:0; box-shadow:none; color: #ffebbf; background: url('assets/seven/theme-cancel.webp') center / 100% 100% no-repeat;
+  padding:8px 10%; font: bold clamp(12px,3.2vw,17px)/1.25 Georgia,serif;
+}
+.kdThemePurchase .kdThemePurchaseActions button:disabled {
+  background-image:url('assets/seven/theme-confirm.webp'); color:#c1c3c8; opacity:1;
+}
+@media (max-height:440px){
+  .kdThemePurchase .kdThemePurchaseCard {padding-top:36px;}
+  .kdThemePurchase h2 {margin-bottom:7%;}
+  .kdPurchasePreview {width:90px;}
+}

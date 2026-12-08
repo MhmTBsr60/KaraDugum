@@ -1,0 +1,230 @@
+/* Seven-screen update: the temple, plaques, card edges, icons, chest and floor
+   are separate crops from the approved quest painting. Text and actions stay live. */
+.kdModernOverlay.kdQuestsFull {
+  background: #050c17;
+}
+.kdModernOverlay.kdQuestsFull .kdV9Card {
+  --quest-gap: clamp(2px,.55dvh,7px);
+  width: min(100%,58dvh,620px);
+  max-width: 100%!important;
+  padding: 0!important;
+  border: 0;
+  border-radius: 0;
+  background: #091727;
+  color: #f9e4b4;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto auto auto minmax(0,1fr) auto;
+  gap: var(--quest-gap);
+}
+.kdQuestsFull .kdV9Card .kdModernExtraHero {display:none}
+.kdQuestsFull .kdV9Card .kdModernExtraHeader {
+  grid-area: 1/1;
+  display: grid;
+  position: relative;
+  place-items: end center;
+  aspect-ratio: 640/310;
+  padding: 0 12% 3.8%!important;
+  border: 0!important;
+  background: url("assets/seven/quest-hall.webp") center/contain no-repeat;
+}
+.kdQuestsFull .kdModernExtraHeader .kdModernExtraBack {
+  position: absolute;
+  inset: 5px auto auto 5px;
+  width: 44px;
+  height: 44px;
+  border-color: #bd995c!important;
+  background: #071122da!important;
+  color: #f9da96;
+}
+:root[dir=rtl] .kdQuestsFull .kdModernExtraBack {inset:5px 5px auto auto}
+.kdQuestsFull .kdModernExtraHeader #v9Heading {
+  width: 100%;
+  height: 21%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  margin: 0;
+  font: 600 clamp(16px,4.4vw,28px)/1.05 Georgia,serif!important;
+  color: #ffe4a5;
+  text-shadow: 0 2px 3px #000;
+  overflow-wrap: anywhere;
+}
+.kdQuestsFull .kdV9Card .kdPanelSummary {
+  grid-area: 2/1;
+  display: block;
+  position: relative;
+  padding: 0 7%;
+  background: none;
+  border: 0;
+}
+.kdQuestsFull .kdPanelSummary>b,.kdQuestsFull .kdPanelSummary>small {
+  /* The same live completion count is also available to assistive technology. */
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+.kdQuestsFull .kdQuestTabs {display:flex;gap:1%;justify-content:center}
+.kdQuestsFull .kdQuestTabs [role=tab] {
+  flex: 1;
+  min-height: 44px;
+  padding: 7px 6px;
+  border: 0;
+  background: url("assets/seven/quest-tab-off.webp") center/100% 100% no-repeat;
+  color: #dbcfae;
+  font: 600 clamp(11px,3.4vw,17px)/1.1 Georgia,serif;
+  white-space: normal;
+}
+.kdQuestsFull .kdQuestTabs [aria-selected=true] {
+  background-image: url("assets/seven/quest-tab-on.webp");
+  color: #fff5d8;
+}
+.kdQuestsFull .kdV9Card #v9Intro {
+  grid-area: 3/1;
+  padding-inline: 4%;
+  text-align: center;
+  color: #ddcaa3!important;
+}
+.kdQuestsFull .kdV9Card #v9Rows {
+  grid-area: 4/1;
+  display:grid;
+  min-height:0;
+  padding-inline:2.5%;
+  grid-template-rows: repeat(3,minmax(min-content,1fr)) minmax(0,2.65fr);
+  gap:var(--quest-gap);
+}
+.kdQuestsFull .kdV9Card .kdV9Row {
+  display:grid;
+  grid-template-columns: clamp(32px,11vw,63px) minmax(0,1fr) minmax(54px,21%);
+  padding:4px 2.75%;
+  gap:clamp(4px,1.5vw,9px);
+  border: 0;
+  border-image: url("assets/seven/quest-row.webp") 21 fill/10px stretch;
+  border-radius:0;
+  background:none;
+  color:#fce6ad;
+}
+.kdQuestsFull .kdV9Card .kdV9Row>.kdModernRowIcon {
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  font-size:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background: url("assets/seven/quest-puzzle.webp") center/contain no-repeat;
+}
+.kdQuestsFull .kdV9Card [data-quest-icon=moves]>.kdModernRowIcon {background-image:url("assets/seven/quest-moves.webp")}
+.kdQuestsFull .kdV9Card [data-quest-icon=perfect]>.kdModernRowIcon {background-image:url("assets/seven/quest-star.webp")}
+.kdQuestsFull .kdV9Card .kdV9Row>span {
+  grid-template-columns: auto minmax(6px,1fr) auto;
+  gap:3px 4px;
+  color:#fff0cc;
+  font:600 clamp(11px,3.2vw,18px)/1.12 Georgia,serif;
+}
+.kdQuestsFull .kdV9Card .kdQuestLabel {grid-column:1/-1}
+.kdQuestsFull .kdV9Card .kdV9Row small {grid-column:1;grid-row:2;color:#fbf3df;font-size:clamp(9px,2.2vw,13px)}
+.kdQuestsFull .kdV9Card .kdModernQuestTrack {grid-column:2;grid-row:2;border-color:#ad914f;height:6px}
+.kdQuestsFull .kdV9Card .kdModernQuestTrack i {background:linear-gradient(90deg,#0862b0,#36cdff)}
+.kdQuestsFull .kdV9Card .kdQuestReward {
+  grid-column:3;
+  grid-row:2;
+  color:#fce4a5;
+  background: url("assets/seven/quest-gem.webp") left center/auto 100% no-repeat;
+  padding:2px 0 2px 14px;
+  border:0;
+  font:600 clamp(8px,2.35vw,12px)/1.1 Georgia,serif;
+}
+.kdQuestsFull .kdV9Card .kdV9Row button {
+  min-height:44px;
+  min-width:0;
+  padding:4px 5px;
+  background: url("assets/seven/quest-action.webp") center/100% 78% no-repeat;
+  border:0;
+  color:#ffebbc;
+  font:600 clamp(9px,2.5vw,13px)/1.12 Georgia,serif;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.kdQuestsFull .kdV9Card .kdV9Row button:disabled {color:#c7c0ad;opacity:.77}
+.kdQuestsFull .kdV9Card .kdQuestFinale {
+  position:relative;
+  box-sizing:border-box;
+  align-self:center;
+  justify-self:center;
+  width:min(100%,calc(100dvh * .57));
+  height:100%;
+  max-height:100%;
+  min-height:0;
+  container-type:size;
+  display:block;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background: url("assets/seven/quest-finale.webp") center/contain no-repeat;
+  text-align:center;
+}
+.kdQuestsFull .kdV9Card .kdQuestFinale>span,
+.kdQuestsFull .kdV9Card .kdQuestFinale p {display:none}
+.kdQuestsFull .kdV9Card .kdQuestFinale strong,
+.kdQuestsFull .kdV9Card .kdQuestFinale small,
+.kdQuestsFull .kdV9Card .kdQuestFinale button {
+  /* The three text baselines are relative to the painted plaque, even when letterboxed. */
+  position:absolute;
+  left:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  display:block;
+  width:min(84%,143cqh);
+  color:#fbdfa0;
+  text-shadow:0 1px 2px #050b12;
+  font-family:Georgia,serif;
+}
+.kdQuestsFull .kdV9Card .kdQuestFinale strong {
+  top:calc(50% + min(.5cqw,.85cqh));
+  font-size:clamp(11px,min(4.7cqw,8.1cqh),23px);
+}
+.kdQuestsFull .kdV9Card .kdQuestFinale small {
+  top:calc(50% + min(11.5cqw,19.7cqh));
+  font-size:clamp(9px,min(3.45cqw,5.9cqh),16px);
+}
+.kdQuestsFull .kdV9Card .kdQuestFinale button {
+  top:min(calc(100% - 22px),calc(50% + min(20.7cqw,35.5cqh)));
+  width: min(73%,100cqh);
+  height:min(44px,28cqh);
+  min-height:0;
+  max-width:none;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#fff5d5;
+  font-size:clamp(10px,min(3.4cqw,5.8cqh),16px);
+}
+.kdQuestsFull .kdQuestFinale button:disabled {opacity:.85}
+.kdQuestsFull .kdV9Card .kdV9Close {
+  grid-area:5/1;
+  justify-self:center;
+  width:100%;
+  height:clamp(48px,10dvh,100px);
+  min-height:44px;
+  padding:0 0 clamp(4px,1.7dvh,13px) 6%;
+  color:#ffe7ab;
+  font:600 clamp(13px,3.4vw,19px)/1.15 Georgia,serif;
+  border:0;
+  border-radius:0;
+  background:#0a172b url("assets/seven/quest-floor.webp") center/contain no-repeat;
+}
+.kdQuestsFull :focus-visible {outline:2px solid #ffdf91;outline-offset:-3px}
+@media (orientation:landscape) and (max-height:550px) {
+  .kdModernOverlay.kdQuestsFull .kdV9Card {
+    width:min(100%,900px);
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);
+    grid-template-rows: minmax(0,1fr) auto auto auto;
+    gap: 2px 8px;
+  }
+  .kdQuestsFull .kdV9Card .kdModernExtraHeader {grid-area:1/1;align-self:end;width:100%}
+  .kdQuestsFull .kdV9Card .kdPanelSummary {grid-area:2/1}
+  .kdQuestsFull .kdV9Card #v9Intro {grid-area:3/1}
+  .kdQuestsFull .kdV9Card .kdV9Close {grid-area:4/1}
+  .kdQuestsFull .kdV9Card #v9Rows {grid-area:1/2/5/3;height:100%;grid-template-rows:repeat(3,minmax(min-content,1fr)) minmax(0,2.65fr)}
+  .kdQuestsFull .kdV9Card .kdV9Row {grid-template-columns:34px minmax(0,1fr) minmax(54px,21%)}
+}
+.kdModernOverlay.kdQuestsFull .kdV9Card {background-color:#081321!important}
+.kdQuestsFull .kdV9Card .kdQuestFinale button {min-height:44px}
