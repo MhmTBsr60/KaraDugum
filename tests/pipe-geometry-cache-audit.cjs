@@ -75,6 +75,21 @@ async function verifyRotations(page, theme) {
   try {
     const page = await browser.newPage();
     await game.initialize(page, {base: url+'/after/', query: '?energyPreview=1'});
+    // A mobile HUD can move the board without changing the board's dimensions.
+    // A subsequent rotation must position the fixed overlay over the real board.
+    await page.evaluate(() => {
+      const board = document.getElementById('board');
+      board.style.translate = '0 23px';
+      board.children[4].click();
+    });
+    await page.clock.runFor(100);
+    const alignment = await page.evaluate(() => {
+      const board = document.getElementById('board').getBoundingClientRect();
+      const overlay = document.getElementById('kdPipeFlowCanvas').getBoundingClientRect();
+      return {board: board.top, overlay: overlay.top};
+    });
+    assert(Math.abs(alignment.board - alignment.overlay) < 1, 'Energy canvas did not follow the board');
+    await page.evaluate(() => document.getElementById('board').style.removeProperty('translate'));
     let comparisons = 0;
     for (const theme of ['gold', 'ice', 'fire', 'shadow', 'emerald', 'ruby']) {
       await game.theme(page, theme);

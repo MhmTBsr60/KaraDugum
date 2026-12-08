@@ -1,9 +1,7 @@
 /* Presentation-only adapters for the authenticated, existing game UI.
    All original handlers, account states, receipts and storage remain authoritative. */
 (()=>{'use strict';
-const asset=name=>'assets/approved/'+name+'.webp';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-const image=(name,cls='')=>{const n=node('img',cls);n.src=asset(name);n.alt='';n.draggable=false;n.decoding='async';return n;};
 let settingsTab='game',previousRoute='';
 function settings(shell){
  const screen=shell.querySelector('.kdSettingsScreen'),header=shell.querySelector('.kdTop');if(!screen||!header)return;
@@ -44,32 +42,6 @@ function profile(shell){
  if(tabs){const overview=tabs.querySelector('[data-profile-tab=overview]'),themes=tabs.querySelector('[data-profile-tab=themes]'),ach=tabs.querySelector('[data-profile-tab=achievements]');if(overview&&themes&&ach){themes.textContent='GÖRÜNÜMLER';tabs.replaceChildren(overview,ach,themes);}}
  const journey=screen.querySelector('.kdProfileJourney'),ranking=screen.querySelector('#kdProfileRanking');screen.querySelector('.kdModernSectionHeading')?.classList.add('kdApprovedProfileFooter');if(journey&&ranking){const label=ranking.firstChild;if(label?.nodeType===Node.TEXT_NODE)label.textContent=label.textContent.replace('🏆','').trim();const nav=node('div','kdApprovedProfileActions');journey.before(nav);nav.append(journey,ranking);}
 }
-function shop(shell){
- const root=shell.querySelector('.kdTempleShop'),header=shell.querySelector('.kdTempleShopHeader');
- if(!root||!header)return;
- root.classList.add('kdApprovedShop');header.classList.add('kdApprovedShopHeader');
- const title=root.querySelector('.kdTempleTitle');if(title)header.append(title);
- const hero=root.querySelector('.kdTempleHero img');
- if(hero){hero.src=asset('shop-hero');hero.classList.add('kdApprovedHeroArt');}
- for(const card of root.querySelectorAll('.kdTemplePack')){
-  const art=card.querySelector(':scope > img'),gem=card.querySelector('button img');
-  if(art)art.src=asset('shop-bulb');if(gem)gem.src=asset('shop-crystal');
- }
- for(const card of root.querySelectorAll('.kdTempleQuickCard')){
-  const title=card.querySelector(':scope > h3, :scope > strong:first-child');
-  const amount=card.querySelector(':scope > strong:has(small), :scope > b');
-  const art=node('span','kdApprovedOfferArt');
-  const picture=node('span','kdApprovedOfferPicture');
-  if(title)art.append(title);
-  if(amount)picture.append(amount);
-  art.append(picture);
-  card.prepend(art);
-  const adAction=card.matches('[data-shop-ad]')&&card.querySelector(':scope > span:last-child');
-  if(adAction?.textContent==='İZLE ▶')adAction.textContent='İZLE';
- }
- const wallet=header.querySelector('.kdBlueCrystal'),ticket=header.querySelector('.kdTempleCouponWallet img');
- if(wallet)wallet.src=asset('shop-crystal');if(ticket)ticket.src=asset('shop-ticket');
-}
-function decorateShell(route){const shell=document.getElementById('kdShell');if(!shell)return;if(route==='settings'){if(previousRoute!==route)settingsTab='game';settings(shell);}else if(route==='profile')profile(shell);else if(route==='shop')shop(shell);previousRoute=route;}
+function decorateShell(route){const shell=document.getElementById('kdShell');if(!shell)return;if(route==='settings'){if(previousRoute!==route)settingsTab='game';settings(shell);}else if(route==='profile')profile(shell);previousRoute=route;}
 window.kdApprovedUI={decorateShell};
 })();

@@ -12,7 +12,11 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   window.KaraNative={ageOptions(){},audienceState(){sendReviewAge()},privacyState(){kdNativeEvent('privacyState',{required:true,busy:false,formOpen:false})},privacyOptions(){},recordReviewCompletion(level){a.calls.push(level);if(a.band==='adult'&&!a.levels.includes(level))a.levels.push(level)},requestAutoReview(){assertSafe();if(a.levels.length>=15&&!a.attempted){a.requests++;a.attempted=true}},openReviewStore(){a.manual++},levelCompletedForAds(){a.busy=true;sendReviewAge()}};
   function assertSafe(){if(a.band!=='adult'||a.busy||!kdReview.canPresent())throw Error('Unsafe review dispatch')}
  });
- await p.clock.install({time:new Date('2026-12-08T12:00:00Z')});await p.goto('http://127.0.0.1:'+server.address().port+'/index.html');await p.clock.fastForward(3000);await p.clock.runFor(800);await p.evaluate(()=>{document.querySelector('.kdDailyClose')?.click();sendReviewAge()});
+ // Keep the 650 ms review debounce and test advances on one monotonic virtual clock.
+ // With a running clock the driver can restore an earlier time between runFor calls.
+ await p.clock.install({time:new Date('2026-12-08T11:59:00Z')});
+ await p.clock.pauseAt(new Date('2026-12-08T12:00:00Z'));
+ await p.goto('http://127.0.0.1:'+server.address().port+'/index.html');await p.clock.fastForward(3000);await p.clock.runFor(800);await p.evaluate(()=>{document.querySelector('.kdDailyClose')?.click();sendReviewAge()});
  // Actual legal game moves through 15 campaign levels. No test sets completion or invokes the review bridge directly.
  for(let level=1;level<=15;level++){
   await p.evaluate(level=>{kdSelectLevel(level);kdNavigate('game');kdOnboarding.leave();kdLearning.leave();kdSetPaused(true)},level);

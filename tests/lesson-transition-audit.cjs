@@ -4,7 +4,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}),errors=[];try{
  const p=await browser.newPage({viewport:{width:390,height:844},locale:'tr-TR',reducedMotion:'reduce',deviceScaleFactor:3,isMobile:true,hasTouch:true});p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>{window.sentCloud=[];window.KaraNative={syncSave:raw=>sentCloud.push(JSON.parse(raw)),upload(){},achievements(){}}});await p.clock.install({time:new Date('2026-10-30T12:00:00Z')});await p.goto(`http://127.0.0.1:${server.address().port}/index.html`);await p.clock.fastForward(2500);if(await p.locator('.kdDailyClose').count())await p.locator('.kdDailyClose').click();
  await p.evaluate(()=>{localStorage.setItem('kd64_level','300');for(const theme of ['ice','fire','shadow','emerald','ruby'])localStorage.setItem('kd64_shopTheme_'+theme,'true');kdNavigate('shop')});
- await p.locator('[data-shop-theme="ice"]').click();await p.reload();await p.clock.fastForward(2500);assert.equal(await p.locator('html').getAttribute('data-kd-theme'),'ice');
+ await p.locator('[data-shop-section=themes]').click();await p.locator('[data-shop-theme="ice"]').click();await p.reload();await p.clock.fastForward(2500);assert.equal(await p.locator('html').getAttribute('data-kd-theme'),'ice');
  await p.evaluate(()=>{kdNativeEvent('user',{uid:'transition_account',name:'Theme player'});const data=sentCloud.at(-1);kdNativeEvent('cloudSave',{...data,full:KdCloudModel.merge(null,data.full)})});
  await p.evaluate(()=>{kdSelectLevel(23);kdNavigate('game');kdLearning.open('lesson')});await p.locator('.kdLessonPlay').click();const phase=await p.locator('.kdLessonPhase').innerText(),before=await p.evaluate(()=>__transitionSnapshot()),masks=await p.locator('.kdLessonTile svg').evaluateAll(nodes=>nodes.map(n=>n.dataset.pipeMask));
  for(const theme of ['fire','shadow','emerald','ruby','gold','ice']){
@@ -26,6 +26,8 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  }
  assert.equal(await p.evaluate(()=>kdHandleBack()),true);assert.equal(await p.locator('.kdV9Overlay').count(),0);
  await p.evaluate(()=>kdNavigate('shop'));await p.evaluate(()=>document.documentElement.setAttribute('data-kd-theme','fire'));
+ await p.locator('[data-shop-section=themes]').click();
+ assert.equal(await p.locator('.kdLivePreview .kdSculptedPipe').count(),54);
  assert(await p.locator('.kdLivePreview').evaluateAll(previews=>previews.every(preview=>[...preview.querySelectorAll('.kdSculptedPipe')].every(pipe=>pipe.dataset.pipeTheme===preview.dataset.kdPreview))),'store previews retain their independent theme palettes');
  assert.deepEqual(errors,[]);console.log('PASS: stored theme survives reload; an open lesson follows six cloud theme restores without losing its phase, masks or game state; store palettes remain independent; rotation preserves the paused example and full-screen quest state/back navigation');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

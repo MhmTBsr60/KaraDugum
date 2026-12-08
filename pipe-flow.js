@@ -12,6 +12,7 @@
  const haloSprites=new Map(), channelTextures=new Map(), svgArms=new Map();
  const steady=document.createElement('canvas'),steadyContext=steady.getContext('2d');
  const stoneStencil=document.createElement('canvas'),stoneLight=document.createElement('canvas');
+ stoneLight.width=stoneLight.height=1;
  const stencilContext=stoneStencil.getContext('2d'),stoneContext=stoneLight.getContext('2d');
  const stoneBrushes=new Map(),stonePaths=new Map();
  const stoneScale=.85;
@@ -32,17 +33,38 @@
  // animation frame accumulate cell indices until geometry and stencil are current.
  let fullGeometry=true,stoneStencilDirty=true;
  const dirtyCells=new Set();
- function geometry(){const b=board.getBoundingClientRect();if(!b.width||!b.height)return false;const measureAll=fullGeometry||boxes.length!==values.length||!rect||b.width!==rect.width||b.height!==rect.height;rect={x:b.left,y:b.top,width:b.width,height:b.height};pixelScale=Math.min(1.5,devicePixelRatio||1);const scale=pixelScale,w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}Object.assign(canvas.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});ctx.setTransform(scale,0,0,scale,0,0);
-  const cells=board.children;
-  if(measureAll){fullGeometry=true;boxes=[];}
-  const indices=measureAll?values.keys():dirtyCells;
-  for(const i of indices){
-   const cell=cells[i];if(!cell?.classList.contains('tile'))return false;
-   const r=cell.getBoundingClientRect(),svg=cell.querySelector('.kdSculptedPipe'),s=svg?.getBoundingClientRect()||r;
-   boxes[i]={x:s.left-b.left,y:s.top-b.top,w:s.width,h:s.height,tile:{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height},
-    mask:Number(svg?.dataset.pipeMask),shell:svg?.querySelector('.kdPipeShell')?.getAttribute('d')};
+ function geometry(){
+  const cells=board.children, scale=Math.min(1.5,devicePixelRatio||1);
+  // The HUD can move the board without resizing it (e.g. first-run instructions).
+  const b=board.getBoundingClientRect();
+  if(!b.width||!b.height)return false;
+  const measureAll=fullGeometry||!rect||boxes.length!==values.length||scale!==pixelScale||
+   b.left!==rect.x||b.top!==rect.y||b.width!==rect.width||b.height!==rect.height;
+  if(measureAll){
+   fullGeometry=true;
+   rect={x:b.left,y:b.top,width:b.width,height:b.height};
+   pixelScale=scale;
+   const w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+   Object.assign(canvas.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+   ctx.setTransform(scale,0,0,scale,0,0);
+   boxes=[];
   }
-  stats.geometryReads++;
+  for(const i of measureAll?values.keys():dirtyCells){
+   const cell=cells[i];if(!cell?.classList.contains('tile'))return false;
+   const svg=cell.querySelector('.kdSculptedPipe');
+   let box=boxes[i];
+   // A quarter-turn edits paths inside the same fixed viewBox. Scroll, resize,
+   // UI layout and theme changes invalidate all boxes; revealing fog replaces the SVG.
+   if(!box||box.cell!==cell||box.svg!==svg){
+    const r=cell.getBoundingClientRect(),v=svg?.getBoundingClientRect()||r;
+    box=boxes[i]={cell,svg,x:v.left-rect.x,y:v.top-rect.y,w:v.width,h:v.height,
+     tile:{x:r.left-rect.x,y:r.top-rect.y,w:r.width,h:r.height}};
+    stats.geometryReads++;
+   }
+   box.mask=Number(svg?.dataset.pipeMask);
+   box.shell=svg?.querySelector('.kdPipeShell')?.getAttribute('d');
+  }
   return boxes.length===values.length;
  }
  const elbowFirstPort={3:1,6:2,12:4,9:8};
@@ -75,9 +97,16 @@
  }
  function line(a,points,back=false){const b=boxes[a],p=back?points.slice().reverse():points;return p.map(([x,y])=>[b.x+x*b.w/100,b.y+y*b.h/100]);}
  function refreshSegments(){
+  const previous=new Map(segments.map(s=>[s.id,s]));
   segments=[];
   cacheSvgArms();
   for(const e of net.edges){
+   const old=previous.get(e.id),backwards=net.ranks[e.a]>net.ranks[e.b];
+   if(!fullGeometry && !dirtyCells.has(e.a) && !dirtyCells.has(e.b) &&
+      old && old.startCell===(backwards?e.b:e.a)){
+    old.rank=Math.min(net.ranks[e.a],net.ranks[e.b]);
+    segments.push(old);continue;
+   }
    const a=arm(values[e.a],e.bit),b=arm(values[e.b],e.opp);
    if(!a.length||!b.length)continue;
    let points=[...line(e.a,a,true),...line(e.b,b)];
@@ -86,7 +115,7 @@
    // The physical joint lies half-way across the two reciprocal port openings.
    let junctionDistance=(lengths[a.length-1]+lengths[a.length])/2;
    const rank=Math.min(net.ranks[e.a],net.ranks[e.b]);let startCell=e.a,endCell=e.b;
-   if(net.ranks[e.a]>net.ranks[e.b]){
+   if(backwards){
     startCell=e.b;endCell=e.a;junctionDistance=lengths.at(-1)-junctionDistance;points=points.reverse();lengths.length=0;lengths.push(0);
     for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
    }
@@ -116,12 +145,11 @@
   const entries=[],bends=new Map();let distance=1;
   for(const source of segments){
    if(!allowed.has(source.a))continue;
-   const backwards=dist[source.startCell]>dist[source.endCell],points=backwards?source.points.slice().reverse():source.points,lengths=[0];
-   for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
+   const backwards=dist[source.startCell]>dist[source.endCell],points=backwards?source.points.slice().reverse():source.points;
+   const lengths=backwards?source.lengths.map((_,i,a)=>source.length-a[a.length-1-i]):source.lengths;
    const s={...source,points,lengths,startCell:backwards?source.endCell:source.startCell,endCell:backwards?source.startCell:source.endCell,junctionAt:backwards?1-source.junctionAt:source.junctionAt};
    const offset=Math.min(dist[source.a],dist[source.b]);entries.push({s,offset});distance=Math.max(distance,offset+s.length);
-   const [color,core]=palettes[theme]||palettes.gold;
-   if(!low)s.texture=source.texture??(source.texture=lumenTexture(source,color,core));
+   s.channelSource=source;
    for(const [cell,at]of [[s.startCell,0],[s.endCell,1]]){
     if(![3,6,12,9].includes(values[cell])||net.ports[cell]!==values[cell])continue;
     const arrival=offset+at*s.length,old=bends.get(cell);
@@ -204,7 +232,8 @@
    ctx.restore();effects.layers.channel++;
    return;
   }
-  const texture=s.texture;
+  const source=s.channelSource,[color,core]=palettes[theme]||palettes.gold;
+  const texture=source.texture??(source.texture=lumenTexture(source,color,core));
   if(!texture)return;
   ctx.save();
   if(head<1)ctx.clip(buildRibbon(points,width*.65+1));
@@ -220,10 +249,8 @@
  // by layout: inset tiles keep their grid and every metal silhouette is cut out.
  function rebuildStoneStencil(){
   if(!stencilContext||!stoneContext||staticOnly()||low)return;
-  for(const surface of [stoneStencil,stoneLight]){
-   const w=Math.ceil(rect.width*stoneScale),h=Math.ceil(rect.height*stoneScale);
-   if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h;}
-  }
+  const w=Math.ceil(rect.width*stoneScale),h=Math.ceil(rect.height*stoneScale);
+  if(stoneStencil.width!==w||stoneStencil.height!==h){stoneStencil.width=w;stoneStencil.height=h;}
   const painter=stencilContext;
   painter.setTransform(stoneScale,0,0,stoneScale,0,0);
   painter.clearRect(0,0,rect.width,rect.height);
@@ -294,25 +321,29 @@
   // use at most one stamp, so the compositor touches only a small stone area.
   const left=Math.max(0,Math.floor(Math.min(...stamps.map(s=>s.center[0]-s.radius))*stoneScale));
   const top=Math.max(0,Math.floor(Math.min(...stamps.map(s=>s.center[1]-s.radius))*stoneScale));
-  const right=Math.min(stoneLight.width,Math.ceil(Math.max(...stamps.map(s=>s.center[0]+s.radius))*stoneScale));
-  const bottom=Math.min(stoneLight.height,Math.ceil(Math.max(...stamps.map(s=>s.center[1]+s.radius))*stoneScale));
+  const right=Math.min(stoneStencil.width,Math.ceil(Math.max(...stamps.map(s=>s.center[0]+s.radius))*stoneScale));
+  const bottom=Math.min(stoneStencil.height,Math.ceil(Math.max(...stamps.map(s=>s.center[1]+s.radius))*stoneScale));
   const width=right-left,height=bottom-top;
   if(width<=0||height<=0)return;
+  // A dense board illuminates a small patch. Composite only that patch,
+  // retaining a small reusable scratch surface across animation frames.
+  if(stoneLight.width<width)stoneLight.width=width;
+  if(stoneLight.height<height)stoneLight.height=height;
   const painter=stoneContext;
   painter.setTransform(1,0,0,1,0,0);
   painter.globalCompositeOperation='source-over';
-  painter.clearRect(left,top,width,height);
+  painter.clearRect(0,0,width,height);
   for(const {center:[x,y],radius,crossRadius,angle}of stamps){
    painter.save();
-   painter.translate(x*stoneScale,y*stoneScale);
+   painter.translate(x*stoneScale-left,y*stoneScale-top);
    if(crossRadius!==radius)painter.rotate(angle);
    painter.drawImage(brush,-radius*stoneScale,-crossRadius*stoneScale,radius*2*stoneScale,crossRadius*2*stoneScale);
    painter.restore();
   }
   painter.globalCompositeOperation='destination-in';
-  painter.drawImage(stoneStencil,left,top,width,height,left,top,width,height);
+  painter.drawImage(stoneStencil,left,top,width,height,0,0,width,height);
   ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';
-  ctx.drawImage(stoneLight,left,top,width,height,left/stoneScale,top/stoneScale,width/stoneScale,height/stoneScale);
+  ctx.drawImage(stoneLight,0,0,width,height,left/stoneScale,top/stoneScale,width/stoneScale,height/stoneScale);
   ctx.restore();
  }
 
@@ -389,26 +420,41 @@
 
  // Layer 4: prepaint the stationary connected network when layout or masks
  // change. During motion this pass is a single blit, plus finite disconnections.
+ // After a move, paint the new steady network straight onto the visible canvas.
+ // Bake it only if another animation frame actually reuses the same network.
+ let settledEdges=[],settledStyle='',steadyReady=false,steadyPainted=false;
  function rebuildSettled(color,core){
-  if(!steadyContext)return;
-  if(steady.width!==canvas.width||steady.height!==canvas.height){
-   steady.width=canvas.width;steady.height=canvas.height;
-  }
-  steadyContext.setTransform(pixelScale,0,0,pixelScale,0,0);
-  steadyContext.clearRect(0,0,rect.width,rect.height);
-  steadyContext.lineJoin='round';steadyContext.lineCap='butt';
-  const width=channelWidth();
+  const style=[color,core,staticOnly(),pixelScale,canvas.width,canvas.height].join('|');
+  if(style===settledStyle&&settledEdges.length===segments.length&&
+     segments.every((s,i)=>s===settledEdges[i]))return;
+  settledStyle=style;settledEdges=segments;steadyReady=false;steadyPainted=false;
+ }
+ function paintSettled(target){
+  const [color,core]=palettes[theme]||palettes.gold,width=channelWidth(),strong=low||staticOnly();
+  target.lineJoin='round';target.lineCap='butt';
   for(const s of segments){
-      const strong=low||staticOnly();
-   stroke(s.points,color,width*.96*s.width,strong?.62:.36,steadyContext);
-   stroke(s.points,core,width*.61*s.width,strong?.74:.36,steadyContext);
-   if(strong)stroke(s.points,whites[theme]||whites.gold,width*.34*s.width,.55,steadyContext);
+   stroke(s.points,color,width*.96*s.width,strong?.62:.36,target);
+   stroke(s.points,core,width*.61*s.width,strong?.74:.36,target);
+   if(strong)stroke(s.points,whites[theme]||whites.gold,width*.34*s.width,.55,target);
   }
  }
  function drawSettled(now,color,flat){
   if(!showLayer('settled'))return;
-  ctx.globalAlpha=1;
-  if(steadyContext)ctx.drawImage(steady,0,0,steady.width/pixelScale,steady.height/pixelScale);
+  if(!steadyPainted||!steadyContext){
+   paintSettled(ctx);steadyPainted=true;
+  }else{
+   if(!steadyReady){
+    if(steady.width!==canvas.width||steady.height!==canvas.height){
+     steady.width=canvas.width;steady.height=canvas.height;
+    }
+    steadyContext.setTransform(pixelScale,0,0,pixelScale,0,0);
+    steadyContext.clearRect(0,0,steady.width/pixelScale,steady.height/pixelScale);
+    paintSettled(steadyContext);steadyReady=true;
+   }
+   ctx.globalAlpha=1;
+   ctx.drawImage(steady,0,0,steady.width/pixelScale,steady.height/pixelScale);
+  }
+  ctx.lineCap='round';ctx.globalAlpha=1;
   effects.layers.settled=segments.length;
   if(!flat)for(const f of fading)stroke(f.points,color,channelWidth()*.8*f.width,.35*(1-(now-f.start)/240));
  }
@@ -473,7 +519,7 @@
   if(!enabled()||blocked()){stop();return;}
   // Completion is reported by the existing engine/reward flow, not inferred from lit ports.
   if(!state.locked&&lastRun){lastRun='';wave=null;if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');}const run=state.locked&&window.kdLastWin?.id;if(run&&run!==lastRun){lastRun=run;const duration=staticOnly()?0:WIN_MS;wave={start:null,duration};document.body.classList.add('kdFlowCelebrating');}
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;fullGeometry=false;dirtyCells.clear();rebuildSettled(...(palettes[theme]||palettes.gold));
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;rebuildSettled(...(palettes[theme]||palettes.gold));fullGeometry=false;dirtyCells.clear();
    for(const event of wave?[wave]:bursts){
     event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();
@@ -490,6 +536,6 @@
   if(rect&&canvas.isConnected){cancelAnimationFrame(frame);render(performance.now());}
  };
  try{window.KaraNative?.setTapLightEnabled?.(false);window.KaraNative?.cancelTapLight?.(0);}catch(_){}
- new MutationObserver(sync).observe(game,{attributes:true,attributeFilter:['hidden']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{update(board);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-kd-theme']});
+ new MutationObserver(sync).observe(game,{attributes:true,attributeFilter:['hidden','class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{update(board);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-kd-theme']});
  new MutationObserver(sync).observe(document.body,{childList:true});reduce.addEventListener('change',sync);slowDisplay.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('resize',sync);window.addEventListener('scroll',sync,{passive:true});const resize=new ResizeObserver(sync);for(const el of [board,game.querySelector('main'),game.querySelector('.instructions'),game.querySelector('.kdTop')])if(el)resize.observe(el);sync();
 })();
