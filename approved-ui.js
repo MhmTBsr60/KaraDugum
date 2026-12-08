@@ -58,8 +58,12 @@ function shop(shell){
  for(const card of root.querySelectorAll('.kdTempleQuickCard')){
   const title=card.querySelector(':scope > h3, :scope > strong:first-child');
   const amount=card.querySelector(':scope > strong:has(small), :scope > b');
-  const art=node('span','kdApprovedOfferArt');card.prepend(art);
-  if(title)art.append(title);if(amount)art.append(amount);
+  const art=node('span','kdApprovedOfferArt');
+  const picture=node('span','kdApprovedOfferPicture');
+  if(title)art.append(title);
+  if(amount)picture.append(amount);
+  art.append(picture);
+  card.prepend(art);
   const adAction=card.matches('[data-shop-ad]')&&card.querySelector(':scope > span:last-child');
   if(adAction?.textContent==='İZLE ▶')adAction.textContent='İZLE';
  }

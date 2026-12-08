@@ -26,7 +26,27 @@ for(const lang of locales){
     if(screen==='chest'){assert.equal(await p.locator('.kdChestDay').count(),7);assert.deepEqual(await p.locator('.kdChestDay').evaluateAll(es=>es.map(e=>[e.dataset.coins,e.dataset.hints])),Array.from({length:7},(_,i)=>['20',i===6?'1':'0']));await p.locator('#v9Close').tap();}
     else if(screen==='wheel'){assert.equal(await p.locator('.kdWheelDisc path').count(),8);await p.locator('.kdWheelClose').tap();}
     else if(screen==='themes'){assert.equal(await p.locator('#kdShop-themes .kdRefTheme:visible').count(),6);await p.locator('[data-shop-section=packs]').tap();assert.equal(await p.locator('[data-shop-buy]:visible').count(),3);}
-    else{assert.equal(await p.locator('[data-shop-buy]:visible').count(),3);assert.equal(await p.locator('#kdShop-themes:visible').count(),0);}
+    else{
+     assert.equal(await p.locator('[data-shop-buy]:visible').count(),3);
+     assert.equal(await p.locator('#kdShop-themes:visible').count(),0);
+     const actions=await p.locator('.kdTempleQuickCard').evaluateAll(cards=>cards.map(card=>{
+      const title=card.querySelector('.kdApprovedOfferArt').firstElementChild;
+      const picture=card.querySelector('.kdApprovedOfferPicture').getBoundingClientRect();
+      const button=card.querySelector('[data-shop-daily], .kdWheelCardAction, :scope[data-shop-ad]>span:last-child');
+      const action=button.getBoundingClientRect(),range=document.createRange();
+      range.selectNodeContents(title);
+      return {height:action.height,width:action.width,pictureEnds:picture.bottom,buttonTop:action.top,
+       textEnds:range.getBoundingClientRect().bottom,pictureTop:picture.top,
+       titleSize:parseFloat(getComputedStyle(title).fontSize),buttonSize:parseFloat(getComputedStyle(button).fontSize)};
+     }));
+     assert.equal(actions.length,3);
+     for(const a of actions){
+      assert(a.height>=44 && a.width>=44,'Quick offer touch target');
+      assert(a.titleSize>=12 && a.buttonSize>=13,'Quick offer type size');
+      assert(a.textEnds<=a.pictureTop+1 && a.pictureEnds<=a.buttonTop+1,'Quick offer artwork overlaps text or action');
+      assert(Math.abs(a.buttonTop-actions[0].buttonTop)<=1,'Quick offer button alignment');
+     }
+    }
     report.checks++;
    }catch(e){report.failures.push({lang,size,screen,error:String(e)});await p.evaluate(()=>{document.querySelector('.kdWheelClose')?.click();document.querySelector('#v9Close')?.click()});}
   }

@@ -6,7 +6,17 @@ const assert=require('node:assert/strict'),{chromium,serve,init}=require('./ux-h
   assert.equal(await p.evaluate(()=>document.documentElement.hasAttribute('data-kd-wheel-low-motion')),limited);
   for(let index=0;index<8;index++){
    await p.evaluate(index=>{localStorage.setItem('kd64_coins','100');localStorage.setItem('kd64_hintCoupons','0');localStorage.removeItem('kd64_shopWheelDate');localStorage.setItem('kd64_wheelState',JSON.stringify({date:new Date().toLocaleDateString('en-CA'),freeUsed:false,adCount:0,bonusUsed:false,pending:null}));Math.random=()=>(index+.2)/8;__ux.haptics=[];kdOpenWheel()},index);
-   await p.locator('.kdWheelSpin').click();const reserved=await p.evaluate(()=>JSON.parse(localStorage.getItem('kd64_wheelState')).pending);assert.equal(reserved.prizeIndex,index);assert.equal(reserved.multiplier,1);
+   const disc=p.locator('.kdWheelDisc');
+   const initialAngle=await disc.evaluate(el=>el.style.transform);
+   // Read during the actual click task, before the next compositor frame.
+   await p.evaluate(()=>{
+     document.addEventListener('click',()=>{
+       window.__clickAngle=document.querySelector('.kdWheelDisc').style.transform;
+     },{once:true});
+   });
+   await p.locator('.kdWheelSpin').click();
+   assert.equal(await p.evaluate(()=>window.__clickAngle),initialAngle,'Spin must start at the visible resting angle');
+   const reserved=await p.evaluate(()=>JSON.parse(localStorage.getItem('kd64_wheelState')).pending);assert.equal(reserved.prizeIndex,index);assert.equal(reserved.multiplier,1);
    await p.clock.runFor(2100);assert.equal(await p.evaluate(()=>Number(localStorage.getItem('kd64_coins'))),100,'No early payout');assert.equal(await p.locator('#kdWheelOverlay').getAttribute('data-spinning'),'true');const planned=await p.locator('.kdWheelDisc').evaluate(e=>Number(e.style.transform.match(/rotate\(([-\d.]+)deg\)/)[1]));assert.equal(planned,(limited?720:1800)+360-(index+.5)*45);
    await p.clock.runFor(2400);assert.equal(await p.locator('#kdWheelOverlay').getAttribute('data-spinning'),'false');const expected=360-(index+.5)*45;
    const landed=await p.locator('.kdWheelDisc').evaluate(e=>{const m=new DOMMatrixReadOnly(getComputedStyle(e).transform);return {cos:m.a,sin:m.b,layer:getComputedStyle(e).willChange}});assert(Math.abs(landed.cos-Math.cos(expected*Math.PI/180))<.00001);assert(Math.abs(landed.sin-Math.sin(expected*Math.PI/180))<.00001);assert.equal(landed.layer,'auto');

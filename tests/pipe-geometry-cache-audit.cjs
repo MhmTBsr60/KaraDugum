@@ -33,6 +33,42 @@ async function verify(page) {
   assert.deepEqual(full, incremental, 'Cached endpoints must match a fresh SVG measurement');
 }
 
+// Compare the live metal geometry, styles, cuff order and hub against the
+// complete SVG emitted by the canonical renderer, including mechanic colour.
+async function verifyRotations(page, theme) {
+  const count = await page.evaluate(theme => {
+    const tile = document.createElement('button');
+    const reference = document.createElement('button');
+    function normalizeStyles(svg) {
+      for (const node of [svg, ...svg.querySelectorAll('[style]')]) {
+        if (node.hasAttribute('style')) node.setAttribute('style', node.style.cssText);
+      }
+    }
+    let checked = 0;
+    for (let mask = 0; mask < 16; mask++) {
+      for (const index of [undefined, 0]) {
+        tile.innerHTML = kdThemeArt.pipe(mask, index, theme);
+        const svg = tile.firstElementChild;
+        const nodes = [...svg.querySelectorAll('*')];
+        let next = mask;
+        for (let turn = 0; turn < 4; turn++) {
+          next = ((next << 1) & 15) | (next >> 3);
+          if (!kdThemeArt.orientPipe(tile, next)) throw Error('Geometry fallback on rotation '+mask);
+          reference.innerHTML = kdThemeArt.pipe(next, index, theme);
+          normalizeStyles(reference.firstElementChild);
+          normalizeStyles(svg);
+          if (!svg.isEqualNode(reference.firstElementChild) || nodes.some(node => !svg.contains(node))) {
+            throw Error('Rotated SVG or its node identities differ for '+theme+' '+mask+'→'+next);
+          }
+          checked++;
+        }
+      }
+    }
+    return checked;
+  }, theme);
+  assert.equal(count, 128);
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--no-sandbox']});
   const {server, url} = await serve();
@@ -42,6 +78,8 @@ async function verify(page) {
     let comparisons = 0;
     for (const theme of ['gold', 'ice', 'fire', 'shadow', 'emerald', 'ruby']) {
       await game.theme(page, theme);
+      await game.select(page, 16); // Dual-colour mechanic for the indexed material sample.
+      await verifyRotations(page, theme);
       for (const [width, height, level] of [[320,568,6], [412,915,152], [844,390,91]]) {
         await page.setViewportSize({width, height});
         await game.select(page, level);
@@ -49,7 +87,7 @@ async function verify(page) {
         comparisons++;
       }
     }
-    console.log('PASS: '+comparisons+' incremental vs full geometry comparisons after coalesced real moves, with six themes, portrait/landscape and 4×4/7×7/8×8 boards.');
+    console.log('PASS: '+comparisons+' incremental vs full geometry comparisons after coalesced real moves and 768 canonical SVG rotation checks, with six themes, portrait/landscape and 4×4/7×7/8×8 boards.');
   } finally {
     await browser.close();
     server.close();

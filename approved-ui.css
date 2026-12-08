@@ -594,3 +594,112 @@ html[dir="rtl"] :is(.kdApprovedShop,.kdApprovedSettings,.kdApprovedProfile,.kdTe
 /* The face rotates inside the stationary rim. Its transformed SVG bounding
    square extends beyond the image at diagonal angles on first open. */
 #kdWheelOverlay .kdTempleWheelCard .kdWheelStage {overflow:hidden}
+/* Use the same grid row and source-image width for both the ribbon and the
+   translated type. Their alignment is independent of the viewport's ratio. */
+.kdTreasureOverlay .kdDailyCard.kdTreasureCard{
+  container-type:inline-size;
+  display:grid;
+  grid-template:26% minmax(0,1fr) 6.2% / minmax(0,1fr);
+  padding:0;
+  background:transparent;
+}
+.kdTreasureCard>.kdTreasureHero{
+  grid-area:1/1;
+  width:100%;
+  height:100%;
+  margin:0;
+}
+.kdTreasureCard>.kdTreasureHero img{
+  width:var(--ribbon-art-width,100%);
+  height:auto;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  /* Fade the night sky at the bottom of the header; retain the metal rails. */
+  mask:linear-gradient(to bottom,transparent,#000 6% 88%,transparent),
+       linear-gradient(to right,#000 3.5%,transparent 5.5% 94.5%,#000 96.5%) bottom / 100% 14% no-repeat;
+}
+.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{
+  --ribbon-letter-size:.059;
+  grid-area:1/1;
+  position:relative;
+  inset:auto;
+  align-self:end;
+  justify-self:center;
+  width:calc(var(--ribbon-art-width,100cqw) * .76);
+  height:calc(var(--ribbon-art-width,100cqw) * .088);
+  margin:0 0 calc(var(--ribbon-art-width,100cqw) * .034);
+  padding:0;
+  font:700 calc(var(--ribbon-art-width,100cqw) * var(--ribbon-letter-size))/1 Georgia,'Times New Roman',serif;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.kdTreasureCard>.kdTreasureBody{grid-area:2/1;align-self:stretch}
+.kdTreasureCard::after{
+  grid-area:2/1/4/2;
+  inset:-.32cqw 0 0;
+  border-image-width:1px 4.043cqw 8.68cqw;
+}
+/* Preserve both ends of the original engraved title field on compact landscape. */
+@media (orientation:landscape) and (max-height:430px){
+  .kdTreasureOverlay .kdDailyCard.kdTreasureCard{grid-template-rows:53px minmax(0,1fr) 4%}
+  .kdTreasureCard>.kdTreasureHero,.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{--ribbon-art-width:min(100cqw,400px)}
+}
+/* Measured translated titles share the same clear inner width between the two gems. */
+:is(:lang(de),:lang(pt),:lang(ru),:lang(sw),:lang(ta)) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.043}
+:lang(vi) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.036}
+:lang(jv) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.053}
+/* Short-translated and long-translated titles retain the same side ornaments.
+   A second centred line keeps the longest Latin titles legible on small phones. */
+:is(:lang(es),:lang(fr)) .kdDailyCard h2.kdTreasureRibbon{
+  --ribbon-letter-size:.039;
+  white-space:normal;
+  text-wrap:balance;
+  line-height:.96;
+}
+.kdTreasureCard::before{
+  inset:0 1.5% 2%;
+  background:linear-gradient(to bottom,transparent 9%,#090e16 24%,#090e16 96%,transparent);
+}
+.kdTreasurePrizeItem:has(.kdTreasureIcon-crystal)::before,
+.kdTreasurePrizeItem:has(.kdTreasureIcon-hint){
+  mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),
+             linear-gradient(to bottom,transparent,#000 9% 92%,transparent);
+  mask-composite:intersect;
+}
+/* This panorama meets the header and claim panel at the original scanlines.
+   Legacy rounded-corner clipping cut a crescent out of each joining pillar. */
+.kdTempleChest .kdModernExtraHero{border-radius:0}
+/* Both parts use the same owner-approved card. The top border and its clean
+   text field can expand; the lower 186 source pixels keep their proportions. */
+#kdShell .kdApprovedShop .kdTempleQuickRewards{grid-template-columns:205fr 198fr 204fr;align-items:start;gap:0 3px}
+#kdShell .kdApprovedShop .kdTempleQuickCard{justify-content:stretch;--art-width:205;--offer-title-size:clamp(12px,3.45vw,17px);--cut-top:251}
+#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-spin]{--art-width:198}
+#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-ad]{--art-width:204}
+#kdShell .kdApprovedShop .kdApprovedOfferArt{grid-area:1/1;display:grid;grid-template-rows:auto auto;grid-template-columns:minmax(0,1fr);align-items:stretch;justify-items:stretch;width:100%;min-width:0;aspect-ratio:auto;padding:0;background:none}
+#kdShell .kdApprovedShop .kdApprovedOfferArt>:first-child{grid-area:1/1;display:grid;place-items:center;box-sizing:border-box;min-height:3.2em;min-width:0;width:100%;border-style:solid;border-color:transparent;border-width:7px 7px 0;border-image:var(--card-art) 21 20 var(--cut-top) fill / 7px 7px 0 stretch;background:none;padding:1px 2px 2px!important;font:700 var(--offer-title-size)/1.12 Georgia,serif!important;color:#fff1d0;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+#kdShell .kdApprovedShop .kdApprovedOfferArt>.kdApprovedOfferPicture{grid-area:2/1;padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:58% 28% 14%;align-items:center;justify-items:stretch;box-sizing:border-box;width:100%;aspect-ratio:var(--art-width)/186;background:var(--card-art) center bottom/100% auto no-repeat}
+#kdShell .kdApprovedShop .kdApprovedOfferPicture>:is(strong,b){grid-area:2/1;box-sizing:border-box;width:100%;max-width:none;padding-inline:6% 24%!important;margin:0;line-height:1;font:700 clamp(16px,4.3vw,23px)/1 Georgia,serif!important;color:#fff5d8;text-align:center}
+#kdShell .kdApprovedShop .kdTempleQuickCard :is(.kdWheelCardAction,[data-shop-daily]),#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-ad]>span:last-child{min-height:46px;padding:4px 5px;letter-spacing:0;background:#101f2a!important;border-color:#987c50!important;color:#fff2cc!important;font:700 clamp(13px,3.6vw,17px)/1.14 Georgia,serif!important;text-wrap:balance}
+#kdShell .kdApprovedShop .kdTempleQuickCard button:disabled{opacity:1;color:#d0c7b2!important}
+#kdShell .kdApprovedShop .kdTempleQuickCard>.kdReadyTag,#kdShell .kdApprovedShop .kdWheelTeaserCopy:has(.kdReadyTag),#kdShell .kdApprovedShop .kdWheelTeaserCopy .kdReadyTag{font-size:clamp(10px,2.9vw,14px);line-height:1.12}
+@supports(grid-template-rows:subgrid){
+ #kdShell .kdApprovedShop .kdTempleQuickRewards{grid-template-rows:auto auto minmax(46px,auto) auto;row-gap:0}
+ #kdShell .kdApprovedShop .kdTempleQuickCard{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;align-items:stretch;align-self:stretch}
+ #kdShell .kdApprovedShop .kdApprovedOfferArt{grid-row:1/3;grid-template-rows:subgrid;row-gap:0}
+ #kdShell .kdApprovedShop .kdTempleQuickCard :is(.kdWheelCardAction,[data-shop-daily]),#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-ad]>span:last-child{grid-row:3;margin-top:3px!important}
+ #kdShell .kdApprovedShop .kdTempleQuickCard>.kdReadyTag,#kdShell .kdApprovedShop .kdWheelTeaserCopy:has(.kdReadyTag){grid-row:4;margin-block-start:2px!important}
+}
+#kdShell .kdApprovedShop .kdTempleQuickCard:focus-visible,#kdShell .kdApprovedShop .kdTempleQuickCard button:focus-visible{outline:2px solid #ffe3a3;outline-offset:1px}
+/* Match the matte to the actual treasure crop, including its two horizontal
+   edges. Keeping the matte on the decoration leaves the goal button untouched. */
+#kdShell .kdApprovedProfile .kdGoalCard:not(.kdGoalComplete)::before{
+  align-self:center;aspect-ratio:174/158;background-size:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6% 87%,transparent),linear-gradient(0deg,transparent,#000 10% 91%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 6% 87%,transparent),linear-gradient(0deg,transparent,#000 10% 91%,transparent);
+  mask-composite:intersect
+}
+#kdShell .kdApprovedShop .kdWheelTeaserCopy:has(.kdReadyTag){padding:0;align-self:start;justify-content:flex-start;align-items:center;gap:0}
+#kdShell .kdApprovedShop .kdTempleQuickCard>.kdReadyTag,#kdShell .kdApprovedShop .kdWheelTeaserCopy .kdReadyTag{box-sizing:border-box;width:max-content;max-width:100%;padding:2px 4px;border:1px solid #8a7149;border-radius:4px;background:#17232b;color:#ffe3a4}
+#kdShell .kdApprovedShop .kdWheelTeaserCopy .kdReadyTag{margin:0!important}
