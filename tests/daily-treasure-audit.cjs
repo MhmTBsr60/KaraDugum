@@ -36,7 +36,7 @@ const amounts=[5,10,0,15,20,0,50],coupons=[0,0,1,0,0,1,0];
     function gap(selector,parent){const r=document.createRange();r.selectNodeContents(q(selector));const a=r.getBoundingClientRect(),b=q(parent).getBoundingClientRect();return Math.min(a.left-b.left,b.right-a.right,a.top-b.top,b.bottom-a.bottom);}
     return {top:card.top/innerHeight,bottom:(innerHeight-card.bottom)/innerHeight,prize:gap('.kdTreasureUnit','.kdTreasurePrize'),amount:gap('.kdTreasureAmount','.kdTreasurePrize'),
      coupon3:gap('[data-day="3"] .kdTreasureRewardUnit','[data-day="3"]'),coupon6:gap('[data-day="6"] .kdTreasureRewardUnit','[data-day="6"]'),
-     heroLoaded:q('.kdTreasureHero img').naturalWidth>0,icons:[...q('.kdTreasureCard').querySelectorAll('.kdTreasureIcon-crystal,.kdTreasureIcon-hint,.kdTreasureGrandChest')].every(el=>getComputedStyle(el).backgroundImage.includes('temple-')),svg:q('.kdTreasureCard').querySelectorAll('svg').length};
+     heroLoaded:q('.kdTreasureHero img').naturalWidth>0,icons:[...q('.kdTreasureCard').querySelectorAll('.kdTreasureIcon-crystal,.kdTreasureIcon-hint,.kdTreasureGrandChest')].every(el=>getComputedStyle(el).backgroundImage.includes('approved/')),svg:q('.kdTreasureCard').querySelectorAll('svg').length};
    });
    assert(Math.abs(layout.top-.2)<.002&&Math.abs(layout.bottom-.2)<.002,JSON.stringify({day,size,layout}));
    assert(Math.min(layout.prize,layout.amount,layout.coupon3,layout.coupon6)>=1.5,JSON.stringify({day,size,layout}));

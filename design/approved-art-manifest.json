@@ -1,0 +1,2255 @@
+{
+  "source_commit": "d20e7c4",
+  "method": "Original PNG crops; local masked text removal with OpenCV Telea (no generative art); WebP storage; original proportions retained",
+  "originals": {
+    "daily": {
+      "file": "kara-dugum-gunluk-odul-oneri.png",
+      "sha256": "6d34a78da60ec2204ab48786c6f74e3f6a1f1db7735e26309e30f59f86cbd3ac",
+      "size": [
+        841,
+        1870
+      ]
+    },
+    "chest": {
+      "file": "kara-dugum-sandik-oneri.png",
+      "sha256": "bc48722c88cd288259953fd7f7e162e1ce490f711d284062993fa27ae5fea38b",
+      "size": [
+        841,
+        1870
+      ]
+    },
+    "wheel": {
+      "file": "kara-dugum-sans-carki-oneri.png",
+      "sha256": "648cf9961ccad5d0025f4004dcb6f98eecebb15c0a1bfefb9b9721120d21fd75",
+      "size": [
+        911,
+        1726
+      ]
+    },
+    "shop": {
+      "file": "kara-dugum-magaza-oneri.png",
+      "sha256": "82522bfd4cfa4966457eaaf78da97b69629035917703e1b536156b8d99572578",
+      "size": [
+        911,
+        1726
+      ]
+    },
+    "settings": {
+      "file": "kara-dugum-ayarlar-B-onayli.png",
+      "sha256": "1469f01ce04971c98c2f16022aa50b5478fc79166eeb796163f00f5c781e200c",
+      "size": [
+        911,
+        1727
+      ]
+    },
+    "profile": {
+      "file": "kara-dugum-oyuncu-merkezi.png",
+      "sha256": "0ae222f4648594d021a71c672d71d8795b8634c61159b003a3b949053e7faffa",
+      "size": [
+        911,
+        1727
+      ]
+    }
+  },
+  "assets": {
+    "shop-header": {
+      "source": "shop",
+      "crop": [
+        0,
+        0,
+        675,
+        134
+      ],
+      "clean_masks": [
+        [
+          484,
+          100,
+          530,
+          129
+        ],
+        [
+          617,
+          99,
+          648,
+          129
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        181
+      ],
+      "sha256": "f376cfb9ea0dbd50101b3dd1387b3be01d3ee3d04c0c4ace69690fc0413bfde9"
+    },
+    "shop-title": {
+      "source": "shop",
+      "crop": [
+        75,
+        132,
+        600,
+        233
+      ],
+      "clean_masks": [
+        [
+          207,
+          151,
+          480,
+          205,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        709,
+        136
+      ],
+      "sha256": "713ac873abcc853e3b1f9d7084ab92b1110dc647f7b43c10436b03c3413ee26c"
+    },
+    "shop-tab-on": {
+      "source": "shop",
+      "crop": [
+        38,
+        238,
+        342,
+        305
+      ],
+      "clean_masks": [
+        [
+          116,
+          251,
+          269,
+          285
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        411,
+        90
+      ],
+      "sha256": "6f33179b8e5c398db187d560625244a8f686a5c5bd40a0f297fa8cffa1a6cb58"
+    },
+    "shop-tab-off": {
+      "source": "shop",
+      "crop": [
+        339,
+        238,
+        623,
+        305
+      ],
+      "clean_masks": [
+        [
+          400,
+          250,
+          561,
+          285
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        383,
+        90
+      ],
+      "sha256": "45ce5f432874b849057705103c856c97aa36438159b4d668359fcef262258b21"
+    },
+    "shop-hero": {
+      "source": "shop",
+      "crop": [
+        9,
+        306,
+        667,
+        539
+      ],
+      "clean_masks": [
+        [
+          393,
+          330,
+          608,
+          435
+        ],
+        [
+          362,
+          460,
+          632,
+          513
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        888,
+        314
+      ],
+      "sha256": "c10046e9a470b6f88de82f0bc989950c6f4cd0695753c5c605ebdc27dfc25e91"
+    },
+    "shop-pack": {
+      "source": "shop",
+      "crop": [
+        26,
+        547,
+        654,
+        653
+      ],
+      "clean_masks": [
+        [
+          202,
+          569,
+          368,
+          619
+        ],
+        [
+          526,
+          580,
+          598,
+          620
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        848,
+        143
+      ],
+      "sha256": "dbb41b0c3b55668625d2eb2f9fea5453345f24d3074b2bb9f217532b6fdc8823"
+    },
+    "shop-free": {
+      "source": "shop",
+      "crop": [
+        26,
+        893,
+        231,
+        1157
+      ],
+      "clean_masks": [
+        [
+          65,
+          911,
+          196,
+          966
+        ],
+        [
+          82,
+          1086,
+          150,
+          1121
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        277,
+        356
+      ],
+      "sha256": "3892d13cedf951aac5743323a71ac4614f5d98590697a5a7cd3c0dc0f0c854fd"
+    },
+    "shop-wheel-teaser": {
+      "source": "shop",
+      "crop": [
+        239,
+        893,
+        437,
+        1157
+      ],
+      "clean_masks": [
+        [
+          275,
+          910,
+          404,
+          967
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        267,
+        356
+      ],
+      "sha256": "68e3198c7d727b1a069c6cac7f72c7b7c713e71289a33de8d743283825e4bdc4"
+    },
+    "shop-ad": {
+      "source": "shop",
+      "crop": [
+        445,
+        893,
+        649,
+        1157
+      ],
+      "clean_masks": [
+        [
+          478,
+          910,
+          616,
+          967
+        ],
+        [
+          496,
+          1086,
+          560,
+          1121
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        275,
+        356
+      ],
+      "sha256": "d339dbfcdd578ef1c9e2d2d1df200111782dc48ecea268f96d5df0768163a6b1"
+    },
+    "shop-footer": {
+      "source": "shop",
+      "crop": [
+        0,
+        1160,
+        675,
+        1280
+      ],
+      "clean_masks": [
+        [
+          151,
+          1195,
+          530,
+          1230
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        162
+      ],
+      "sha256": "d63acc3e8b379f78521e2ecd6409756c85b632d742ca92c7341b78edff1074b9"
+    },
+    "shop-crystal": {
+      "source": "shop",
+      "crop": [
+        445,
+        93,
+        475,
+        134
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        40,
+        56
+      ],
+      "sha256": "5961c22c8f4ad0fd5dda48e15642ce20ccf5a252970cfdb4645247647504dc4a"
+    },
+    "shop-ticket": {
+      "source": "shop",
+      "crop": [
+        558,
+        91,
+        608,
+        138
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        68,
+        63
+      ],
+      "sha256": "af853468bbb25c58676816a7ee963eac1eadc372b09356d2af34e381fdd41769"
+    },
+    "shop-bulb": {
+      "source": "shop",
+      "crop": [
+        77,
+        565,
+        165,
+        641
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        119,
+        102
+      ],
+      "sha256": "bb7cd52a0b9eacf7bd70b318b3f816b6a3068a5b604d04e1a9bf4db22f548bf9"
+    },
+    "daily-bg": {
+      "source": "daily",
+      "crop": [
+        0,
+        0,
+        576,
+        250
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        841,
+        365
+      ],
+      "sha256": "7cade0a1031ae1cf11c50fd6762723310c14ddc466e3f340802686fed628bb85"
+    },
+    "daily-hero": {
+      "source": "daily",
+      "crop": [
+        0,
+        251,
+        576,
+        448
+      ],
+      "clean_masks": [
+        [
+          94,
+          384,
+          482,
+          419,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        287
+      ],
+      "sha256": "d9c29592d228a27ebbe9e294d987aca671008e669f623f9c3e62b39f724c6ad4"
+    },
+    "daily-prize-crystal": {
+      "source": "daily",
+      "crop": [
+        120,
+        493,
+        456,
+        671
+      ],
+      "clean_masks": [
+        [
+          220,
+          623,
+          372,
+          653
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        491,
+        260
+      ],
+      "sha256": "efd745140ce2f167963d885ed882c6354f9be254478db917efe7e66ab5b46de0"
+    },
+    "daily-main-crystal": {
+      "source": "daily",
+      "crop": [
+        221,
+        502,
+        354,
+        618
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        194,
+        170
+      ],
+      "sha256": "bfcf742b1e970af3849251f9f046a7b451eb3444cd14680dce34173d724308c0"
+    },
+    "daily-ticket": {
+      "source": "daily",
+      "crop": [
+        181,
+        740,
+        243,
+        797
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        91,
+        83
+      ],
+      "sha256": "0b5935fe106b9d30dde9b475884d09d2e4888fb45b841dcef2825439ff4fca3a"
+    },
+    "daily-amount-plaque": {
+      "source": "daily",
+      "crop": [
+        180,
+        613,
+        400,
+        668
+      ],
+      "clean_masks": [
+        [
+          223,
+          625,
+          355,
+          654
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        321,
+        80
+      ],
+      "sha256": "2437c94875653b8348acbca4a554e429c12830272768276d7832912efc2955ef"
+    },
+    "daily-card": {
+      "source": "daily",
+      "crop": [
+        101,
+        685,
+        174,
+        832
+      ],
+      "clean_masks": [
+        [
+          111,
+          693,
+          165,
+          717
+        ],
+        [
+          148,
+          717,
+          169,
+          738
+        ],
+        [
+          111,
+          796,
+          165,
+          822
+        ],
+        [
+          108,
+          739,
+          168,
+          794,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        107,
+        215
+      ],
+      "sha256": "1e9ce5c2da13f6efe4db3c6f68b1f9bdc5029c150bb212a85fd9f1bb58a4601e"
+    },
+    "daily-card-current": {
+      "source": "daily",
+      "crop": [
+        22,
+        685,
+        100,
+        832
+      ],
+      "clean_masks": [
+        [
+          31,
+          693,
+          91,
+          716
+        ],
+        [
+          68,
+          717,
+          94,
+          741
+        ],
+        [
+          39,
+          795,
+          84,
+          825
+        ],
+        [
+          29,
+          742,
+          93,
+          794,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        114,
+        215
+      ],
+      "sha256": "e5cf4f4d58282cff9a74180a77d7aac0459fe3d6ed8f554578739ae35a9b209e"
+    },
+    "daily-card-crystal": {
+      "source": "daily",
+      "crop": [
+        112,
+        744,
+        169,
+        793
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        83,
+        72
+      ],
+      "sha256": "21a29cc708507ee8fd5e5f218b7b3fd472c7da8ce1dbd4e53516d43762c91117"
+    },
+    "daily-card-single": {
+      "source": "daily",
+      "crop": [
+        35,
+        743,
+        82,
+        795
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        69,
+        76
+      ],
+      "sha256": "308b692d7f7bf7059896b9c32ff48665dbaa7ab8a9cad8f5ccba21c09264cfd9"
+    },
+    "daily-card-chest": {
+      "source": "daily",
+      "crop": [
+        475,
+        737,
+        547,
+        794
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        105,
+        83
+      ],
+      "sha256": "9ea1b75ff57dfa7d379ac6687f499f6ea04ec3a2dfae028bd45257b0f85d6fe8"
+    },
+    "daily-button": {
+      "source": "daily",
+      "crop": [
+        134,
+        889,
+        441,
+        960
+      ],
+      "clean_masks": [
+        [
+          224,
+          909,
+          354,
+          941,
+          "dark"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        448,
+        103
+      ],
+      "sha256": "1c54dc09033d6b60adb529eb842f27809403e64f0fd1b874a9193b1237c8101d"
+    },
+    "daily-bottom": {
+      "source": "daily",
+      "crop": [
+        0,
+        956,
+        576,
+        1007
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        841,
+        74
+      ],
+      "sha256": "817da4525dd3d7054b1196ff53950d700c0f13cfcdc579b83c1b3868a4c9d32e"
+    },
+    "daily-left": {
+      "source": "daily",
+      "crop": [
+        0,
+        450,
+        24,
+        950
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        35,
+        731
+      ],
+      "sha256": "0f19d045c3b0762bd5295b49ed6b90cf066f9ced1866eb9c69f4812854ad1751"
+    },
+    "daily-right": {
+      "source": "daily",
+      "crop": [
+        552,
+        450,
+        576,
+        950
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        35,
+        731
+      ],
+      "sha256": "a5de03c56d7b6be1a54f6caf3ed47a2dff088b1e3c249b9f5c7eb8a0c7473a2f"
+    },
+    "chest-header": {
+      "source": "chest",
+      "crop": [
+        0,
+        0,
+        576,
+        154
+      ],
+      "clean_masks": [
+        [
+          123,
+          90,
+          461,
+          135
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        225
+      ],
+      "sha256": "7c489e22359e28bc058bd8a4f81a9017b18ca3d62893d67c6023c4ec71dc684d"
+    },
+    "chest-hero": {
+      "source": "chest",
+      "crop": [
+        0,
+        154,
+        576,
+        438
+      ],
+      "clean_masks": [
+        [
+          308,
+          245,
+          518,
+          325
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        415
+      ],
+      "sha256": "858010e7788bc6c9166cacc75b8855e3ee468dcee3d3df565de2d8bcb425e708"
+    },
+    "chest-claim": {
+      "source": "chest",
+      "crop": [
+        12,
+        439,
+        564,
+        628
+      ],
+      "clean_masks": [
+        [
+          205,
+          478,
+          336,
+          553
+        ],
+        [
+          383,
+          505,
+          517,
+          543
+        ],
+        [
+          175,
+          568,
+          404,
+          593
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        805,
+        276
+      ],
+      "sha256": "ba34898c3dd25897efb77b426676d86ace4f60566660055c244e01287447af90"
+    },
+    "chest-streak": {
+      "source": "chest",
+      "crop": [
+        0,
+        641,
+        576,
+        771
+      ],
+      "clean_masks": [
+        [
+          74,
+          667,
+          502,
+          703
+        ],
+        [
+          247,
+          727,
+          323,
+          754
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        190
+      ],
+      "sha256": "3490518c046b7c29b2bac2142c7e4aa6b96104c5d13c2e7806f6649439544837"
+    },
+    "chest-day-1": {
+      "source": "chest",
+      "crop": [
+        5,
+        771,
+        90,
+        966
+      ],
+      "clean_masks": [
+        [
+          13,
+          787,
+          82,
+          832
+        ],
+        [
+          14,
+          894,
+          83,
+          945
+        ],
+        [
+          27,
+          920,
+          76,
+          952,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        124,
+        285
+      ],
+      "sha256": "c782f3fbf5a06a20eb21dfc478b26a1a621b6fa05ba183fb4e916a9e60c456ac"
+    },
+    "chest-day-2": {
+      "source": "chest",
+      "crop": [
+        91,
+        771,
+        163,
+        966
+      ],
+      "clean_masks": [
+        [
+          99,
+          787,
+          155,
+          832
+        ],
+        [
+          100,
+          894,
+          156,
+          945
+        ],
+        [
+          100,
+          900,
+          157,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        105,
+        285
+      ],
+      "sha256": "917df8fefa167cdd9c718a0fdc0e651672847c80bf6ade5ebad444a98ca7d548"
+    },
+    "chest-day-3": {
+      "source": "chest",
+      "crop": [
+        165,
+        771,
+        239,
+        966
+      ],
+      "clean_masks": [
+        [
+          173,
+          787,
+          231,
+          832
+        ],
+        [
+          174,
+          894,
+          232,
+          945
+        ],
+        [
+          174,
+          900,
+          233,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        108,
+        285
+      ],
+      "sha256": "52b905e50aefaf09e8fbc67fd51279dcb838d9ad004180bc224b35f463f2c5cf"
+    },
+    "chest-day-4": {
+      "source": "chest",
+      "crop": [
+        241,
+        771,
+        316,
+        966
+      ],
+      "clean_masks": [
+        [
+          249,
+          787,
+          308,
+          832
+        ],
+        [
+          250,
+          894,
+          309,
+          945
+        ],
+        [
+          250,
+          900,
+          310,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        109,
+        285
+      ],
+      "sha256": "45aa88422a909f11737146bda1d550910d6c03ed84961982e997a04ef3c24e0a"
+    },
+    "chest-day-5": {
+      "source": "chest",
+      "crop": [
+        319,
+        771,
+        391,
+        966
+      ],
+      "clean_masks": [
+        [
+          327,
+          787,
+          383,
+          832
+        ],
+        [
+          328,
+          894,
+          384,
+          945
+        ],
+        [
+          328,
+          900,
+          385,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        105,
+        285
+      ],
+      "sha256": "856e9a4f979ae02c129c35b2c4ffd2839f787c022389092bde1cf061f7de9dc3"
+    },
+    "chest-day-6": {
+      "source": "chest",
+      "crop": [
+        394,
+        771,
+        471,
+        966
+      ],
+      "clean_masks": [
+        [
+          402,
+          787,
+          463,
+          832
+        ],
+        [
+          403,
+          894,
+          464,
+          945
+        ],
+        [
+          403,
+          900,
+          465,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        113,
+        285
+      ],
+      "sha256": "86b2c0f53a622ad812c7a1f1373c27491ed374aff981017752e2a78601e9e8c8"
+    },
+    "chest-day-7": {
+      "source": "chest",
+      "crop": [
+        473,
+        771,
+        571,
+        966
+      ],
+      "clean_masks": [
+        [
+          481,
+          787,
+          563,
+          832
+        ],
+        [
+          482,
+          894,
+          564,
+          945
+        ],
+        [
+          482,
+          900,
+          565,
+          946
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        143,
+        285
+      ],
+      "sha256": "b9ced94a21cf501647010d271dea29848d570970f80015dcc38f559e45f12c0b"
+    },
+    "chest-bonus": {
+      "source": "chest",
+      "crop": [
+        13,
+        978,
+        560,
+        1153
+      ],
+      "clean_masks": [
+        [
+          260,
+          1028,
+          444,
+          1097
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        799,
+        255
+      ],
+      "sha256": "332d48e5947bc7af55bee50d4989ae57d5e8cb7c293ad5941f0511d405622e5b"
+    },
+    "chest-return": {
+      "source": "chest",
+      "crop": [
+        120,
+        1165,
+        458,
+        1247
+      ],
+      "clean_masks": [
+        [
+          183,
+          1189,
+          395,
+          1225,
+          "dark"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        494,
+        120
+      ],
+      "sha256": "cc19d8c02e19d988d24ed24553c301ca26ea052fdbcbbb9b96c4b125a4ee5c47"
+    },
+    "chest-footer": {
+      "source": "chest",
+      "crop": [
+        0,
+        1244,
+        576,
+        1280
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        841,
+        53
+      ],
+      "sha256": "80b8ba2bb9e65e8168829557d67e3dfb4519c5c036f1781d9d9d503e417f3f74"
+    },
+    "wheel-header": {
+      "source": "wheel",
+      "crop": [
+        0,
+        0,
+        675,
+        270
+      ],
+      "clean_masks": [
+        [
+          151,
+          151,
+          529,
+          212,
+          "all"
+        ],
+        [
+          175,
+          231,
+          505,
+          262,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        364
+      ],
+      "sha256": "4a7129d3ff38d4c4e52f83db62287e08f527e19432779d9d8be6e894a6198e0a"
+    },
+    "wheel-disc": {
+      "source": "wheel",
+      "crop": [
+        46,
+        258,
+        626,
+        838
+      ],
+      "clean_masks": [
+        [
+          309,
+          266,
+          368,
+          333,
+          "all"
+        ],
+        [
+          298,
+          395,
+          377,
+          442,
+          "all"
+        ],
+        [
+          425,
+          430,
+          510,
+          482,
+          "all"
+        ],
+        [
+          488,
+          547,
+          575,
+          606,
+          "all"
+        ],
+        [
+          423,
+          668,
+          510,
+          724,
+          "all"
+        ],
+        [
+          265,
+          710,
+          411,
+          752,
+          "all"
+        ],
+        [
+          161,
+          642,
+          265,
+          694,
+          "all"
+        ],
+        [
+          122,
+          544,
+          204,
+          601,
+          "all"
+        ],
+        [
+          173,
+          428,
+          253,
+          484,
+          "all"
+        ]
+      ],
+      "alpha": "circle",
+      "size": [
+        783,
+        782
+      ],
+      "sha256": "bdd764977ebf135b0ded633953f8722fab2aba963788e0b7db807284f8a321eb"
+    },
+    "wheel-pointer": {
+      "source": "wheel",
+      "crop": [
+        312,
+        263,
+        365,
+        332
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        72,
+        93
+      ],
+      "sha256": "ff9537c1312b4a1a51945e482abb1d2f9deee6c547abc5a4f3ef6263c707c639"
+    },
+    "wheel-crystal": {
+      "source": "wheel",
+      "crop": [
+        301,
+        341,
+        367,
+        398
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        89,
+        77
+      ],
+      "sha256": "db3b4b902693c03649b685f8c47ccec0dc44859176f5ce4e3ce95466dc3e7f91"
+    },
+    "wheel-hint": {
+      "source": "wheel",
+      "crop": [
+        297,
+        638,
+        373,
+        719
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        102,
+        110
+      ],
+      "sha256": "7229b2b53643c5b2584fce4e934df6d99aa2ba56b70fd4cbfbb8139c136a5995"
+    },
+    "wheel-result": {
+      "source": "wheel",
+      "crop": [
+        33,
+        839,
+        641,
+        941
+      ],
+      "clean_masks": [
+        [
+          107,
+          864,
+          573,
+          912,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        820,
+        138
+      ],
+      "sha256": "442225942d87ea6059c7477619e4b71b3c9cbfd9bf0daeb5f302e2192065ee8b"
+    },
+    "wheel-spin-off": {
+      "source": "wheel",
+      "crop": [
+        85,
+        963,
+        593,
+        1048
+      ],
+      "clean_masks": [
+        [
+          130,
+          980,
+          552,
+          1024,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        685,
+        114
+      ],
+      "sha256": "599fcd7e53b5c2fd9af4f43f33895727d85bdf79bd9e9f9da2a38ea3ef77570c"
+    },
+    "wheel-ad": {
+      "source": "wheel",
+      "crop": [
+        62,
+        1054,
+        612,
+        1153
+      ],
+      "clean_masks": [
+        [
+          220,
+          1080,
+          555,
+          1125,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        742,
+        134
+      ],
+      "sha256": "69a1f22c990c0c56a499c13b2a8a8dca601da88720219957f9b14b0a7009fe51"
+    },
+    "wheel-footer": {
+      "source": "wheel",
+      "crop": [
+        0,
+        1150,
+        675,
+        1280
+      ],
+      "clean_masks": [
+        [
+          207,
+          1157,
+          483,
+          1191,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        175
+      ],
+      "sha256": "610af8afb989f3224bdc9dc48f99f7edad5393a5f1efabc2c9e52cd71e90ba1d"
+    },
+    "wheel-side-left": {
+      "source": "wheel",
+      "crop": [
+        0,
+        267,
+        35,
+        1150
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        47,
+        1191
+      ],
+      "sha256": "ba52a784a204d18923ef4de7084cdc89c23274569e405da06f29978354a940ba"
+    },
+    "wheel-side-right": {
+      "source": "wheel",
+      "crop": [
+        640,
+        267,
+        675,
+        1150
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        47,
+        1191
+      ],
+      "sha256": "0ac6ff49a32284c56b8045c3abd0860bbf5295b2fcc3c0222f0c156e30a23862"
+    },
+    "settings-header": {
+      "source": "settings",
+      "crop": [
+        0,
+        0,
+        675,
+        110
+      ],
+      "clean_masks": [
+        [
+          220,
+          46,
+          457,
+          90
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        148
+      ],
+      "sha256": "a7abfc29dd7cd82d7246dc0722a61b9c047295d408dc980befaf25bda4296458"
+    },
+    "settings-tab-on": {
+      "source": "settings",
+      "crop": [
+        20,
+        113,
+        246,
+        179
+      ],
+      "clean_masks": [
+        [
+          122,
+          133,
+          204,
+          159
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        305,
+        90
+      ],
+      "sha256": "54d1dccfbc4ca6c406194f1144a3b775764d68b40e44a43efa383cac189dc37c"
+    },
+    "settings-tab-off": {
+      "source": "settings",
+      "crop": [
+        247,
+        113,
+        451,
+        179
+      ],
+      "clean_masks": [
+        [
+          333,
+          133,
+          421,
+          159
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        276,
+        90
+      ],
+      "sha256": "933077b085b7f2c01bbd1d745b8f1385d72671630dc66d5ea5c112cdae26ba24"
+    },
+    "settings-tab-support": {
+      "source": "settings",
+      "crop": [
+        453,
+        113,
+        656,
+        179
+      ],
+      "clean_masks": [
+        [
+          535,
+          133,
+          622,
+          159
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        274,
+        90
+      ],
+      "sha256": "5f36b79e9c18e6915dce3ddbf1c6c17de98bab57abafc2683750d0d551aa2173"
+    },
+    "settings-language": {
+      "source": "settings",
+      "crop": [
+        20,
+        210,
+        655,
+        296
+      ],
+      "clean_masks": [
+        [
+          112,
+          234,
+          273,
+          270,
+          "all"
+        ],
+        [
+          368,
+          234,
+          600,
+          273,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        857,
+        116
+      ],
+      "sha256": "8ebd3b0b7fcf74ecef4e5664b2ec673788a37336a1e0a2346912d4f4e5bc20f6"
+    },
+    "settings-sound-card": {
+      "source": "settings",
+      "crop": [
+        20,
+        310,
+        656,
+        706
+      ],
+      "clean_masks": [
+        [
+          217,
+          328,
+          453,
+          356
+        ],
+        [
+          121,
+          400,
+          324,
+          434
+        ],
+        [
+          410,
+          399,
+          537,
+          441,
+          "all"
+        ],
+        [
+          116,
+          463,
+          485,
+          496,
+          "all"
+        ],
+        [
+          534,
+          465,
+          618,
+          492
+        ],
+        [
+          119,
+          542,
+          335,
+          577
+        ],
+        [
+          410,
+          540,
+          538,
+          583,
+          "all"
+        ],
+        [
+          578,
+          548,
+          622,
+          574
+        ],
+        [
+          130,
+          625,
+          386,
+          678
+        ],
+        [
+          409,
+          624,
+          537,
+          669,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        858,
+        535
+      ],
+      "sha256": "80db9f51966d124b1ed7386e5dbc5de71bd7ec2517f64cb9b85247fb0b7ca597"
+    },
+    "settings-toggle-on": {
+      "source": "settings",
+      "crop": [
+        412,
+        394,
+        534,
+        442
+      ],
+      "clean_masks": [
+        [
+          433,
+          406,
+          485,
+          427
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        165,
+        64
+      ],
+      "sha256": "e0b6442c51ae064590ab39f59fa435817dcc6c264242ea1bb8afe7401d1d7093"
+    },
+    "settings-toggle-off": {
+      "source": "settings",
+      "crop": [
+        412,
+        394,
+        534,
+        442
+      ],
+      "clean_masks": [
+        [
+          424,
+          398,
+          527,
+          440,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        165,
+        64
+      ],
+      "sha256": "81a175042fa8ed08d12ebef3e10e7ee91faae04721484936267ddabc887cd52b"
+    },
+    "settings-theme": {
+      "source": "settings",
+      "crop": [
+        22,
+        726,
+        654,
+        806
+      ],
+      "clean_masks": [
+        [
+          125,
+          746,
+          467,
+          783
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        853,
+        107
+      ],
+      "sha256": "dfaa6f8cb174ee6fd9aad498e3995c67c6418ae05d76418e41b78645735e8918"
+    },
+    "settings-tutorial": {
+      "source": "settings",
+      "crop": [
+        22,
+        815,
+        654,
+        894
+      ],
+      "clean_masks": [
+        [
+          125,
+          837,
+          502,
+          870
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        853,
+        106
+      ],
+      "sha256": "e67633412e4d6630904692514a669d63f47bc2d05c1de121eb55f0a6beaef322"
+    },
+    "settings-footer": {
+      "source": "settings",
+      "crop": [
+        0,
+        901,
+        675,
+        1280
+      ],
+      "clean_masks": [
+        [
+          139,
+          1223,
+          545,
+          1254,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        511
+      ],
+      "sha256": "a31bd731b95dbda7cfe61d20b8ab3dc1f88e77d7872be31971040c0525839f2b"
+    },
+    "settings-effects-heading": {
+      "source": "settings",
+      "crop": [
+        20,
+        310,
+        656,
+        374
+      ],
+      "clean_masks": [
+        [
+          214,
+          327,
+          454,
+          357,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        858,
+        87
+      ],
+      "sha256": "600a54a39e79cc3ac4bc92889358be5e7779a3082d18b6271dc08231cafbc1ab"
+    },
+    "settings-audio": {
+      "source": "settings",
+      "crop": [
+        20,
+        374,
+        656,
+        516
+      ],
+      "clean_masks": [
+        [
+          121,
+          398,
+          330,
+          435,
+          "all"
+        ],
+        [
+          410,
+          393,
+          537,
+          443,
+          "all"
+        ],
+        [
+          110,
+          454,
+          487,
+          501,
+          "all"
+        ],
+        [
+          520,
+          450,
+          635,
+          503,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        858,
+        191
+      ],
+      "sha256": "75b8235042f52d9df67798566d5330d11b8ba9d9414210224deb2ad73976cc4b"
+    },
+    "settings-haptic": {
+      "source": "settings",
+      "crop": [
+        20,
+        516,
+        656,
+        604
+      ],
+      "clean_masks": [
+        [
+          120,
+          539,
+          345,
+          578,
+          "all"
+        ],
+        [
+          411,
+          534,
+          641,
+          587,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        858,
+        119
+      ],
+      "sha256": "99b0fafa3770da2ce8db61a2c4e7f415cd7e100d2c874e6eb2f535579e9a7bb5"
+    },
+    "settings-light": {
+      "source": "settings",
+      "crop": [
+        20,
+        604,
+        656,
+        706
+      ],
+      "clean_masks": [
+        [
+          126,
+          621,
+          389,
+          681,
+          "all"
+        ],
+        [
+          409,
+          620,
+          539,
+          674,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        858,
+        138
+      ],
+      "sha256": "c8af04dbdba905361c7ae5b55d3358197e74aadfea615349dc470f283d8e6f2f"
+    },
+    "profile-header": {
+      "source": "profile",
+      "crop": [
+        0,
+        0,
+        675,
+        225
+      ],
+      "clean_masks": [
+        [
+          482,
+          119,
+          523,
+          144
+        ],
+        [
+          612,
+          119,
+          648,
+          145
+        ],
+        [
+          197,
+          183,
+          480,
+          210
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        304
+      ],
+      "sha256": "687ac77bcebe68be6f0f8af2c379b95bcef68c557786a90b45606975b9f5bbce"
+    },
+    "profile-identity": {
+      "source": "profile",
+      "crop": [
+        25,
+        227,
+        653,
+        405
+      ],
+      "clean_masks": [
+        [
+          181,
+          247,
+          414,
+          331,
+          "all"
+        ],
+        [
+          469,
+          274,
+          591,
+          307,
+          "all"
+        ],
+        [
+          177,
+          334,
+          629,
+          390,
+          "all"
+        ],
+        [
+          58,
+          246,
+          175,
+          363,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        847,
+        240
+      ],
+      "sha256": "4cb4af703ffdaf20a6c56301365cc9380c55e7aa5ae17c07972786bc07cbebc9"
+    },
+    "profile-avatar": {
+      "source": "profile",
+      "crop": [
+        57,
+        246,
+        178,
+        363
+      ],
+      "clean_masks": [],
+      "alpha": null,
+      "size": [
+        163,
+        158
+      ],
+      "sha256": "edc0317cb2e6ec3507b15ce362273f6249c16cf615118d02e434c1bd5f3966a3"
+    },
+    "profile-account": {
+      "source": "profile",
+      "crop": [
+        26,
+        416,
+        649,
+        488
+      ],
+      "clean_masks": [
+        [
+          115,
+          423,
+          419,
+          479,
+          "all"
+        ],
+        [
+          472,
+          439,
+          605,
+          474,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        97
+      ],
+      "sha256": "114d524a1c1f804402cb5a946add9df079c5f983b36137eb2c64af8d30bb7d1c"
+    },
+    "profile-cloud": {
+      "source": "profile",
+      "crop": [
+        26,
+        487,
+        649,
+        551
+      ],
+      "clean_masks": [
+        [
+          115,
+          497,
+          431,
+          534,
+          "all"
+        ],
+        [
+          467,
+          499,
+          613,
+          535,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        841,
+        86
+      ],
+      "sha256": "b669153966b59afd1a7f57aab3ee5b373b6d593d2dd00086fa90a9024002c9ea"
+    },
+    "profile-tab-on": {
+      "source": "profile",
+      "crop": [
+        26,
+        563,
+        245,
+        625
+      ],
+      "clean_masks": [
+        [
+          56,
+          577,
+          218,
+          610
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        296,
+        83
+      ],
+      "sha256": "c627bd5f1846f280cb09ddfa09b2bf91cb45e64a57b8036e2dca5c7f4f431227"
+    },
+    "profile-tab-off": {
+      "source": "profile",
+      "crop": [
+        245,
+        563,
+        449,
+        625
+      ],
+      "clean_masks": [
+        [
+          270,
+          577,
+          425,
+          610
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        275,
+        83
+      ],
+      "sha256": "8c9a14822f5f8979ec2afb60ae9761239351a0b47b00a325f69840e23045e974"
+    },
+    "profile-goal": {
+      "source": "profile",
+      "crop": [
+        26,
+        637,
+        651,
+        854
+      ],
+      "clean_masks": [
+        [
+          239,
+          648,
+          446,
+          679,
+          "all"
+        ],
+        [
+          230,
+          684,
+          528,
+          745,
+          "all"
+        ],
+        [
+          219,
+          750,
+          576,
+          775,
+          "all"
+        ],
+        [
+          271,
+          795,
+          545,
+          829,
+          "all"
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        844,
+        293
+      ],
+      "sha256": "691cc145474a662b05c52f25ef22760d7b6fec315e37cc03397f429b9e9dc0d4"
+    },
+    "profile-score": {
+      "source": "profile",
+      "crop": [
+        27,
+        862,
+        335,
+        948
+      ],
+      "clean_masks": [
+        [
+          128,
+          879,
+          300,
+          932
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        416,
+        116
+      ],
+      "sha256": "3b60c894fc2d07d280192fcfc64a8b77ae6a3e545d2bb1b7f8e12eefa0163f74"
+    },
+    "profile-stars": {
+      "source": "profile",
+      "crop": [
+        340,
+        862,
+        650,
+        948
+      ],
+      "clean_masks": [
+        [
+          443,
+          879,
+          629,
+          932
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        418,
+        116
+      ],
+      "sha256": "59cf90292aecab5d85bacf2cd13f9345eef1a1f3933d722061fb00dca9af7ac0"
+    },
+    "profile-finished": {
+      "source": "profile",
+      "crop": [
+        27,
+        953,
+        335,
+        1040
+      ],
+      "clean_masks": [
+        [
+          128,
+          968,
+          302,
+          1020
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        416,
+        117
+      ],
+      "sha256": "feaaa0529d0254cd95277b5239582ce37563a7c237d704dc27f7226d738e43bb"
+    },
+    "profile-ratio": {
+      "source": "profile",
+      "crop": [
+        340,
+        953,
+        650,
+        1040
+      ],
+      "clean_masks": [
+        [
+          443,
+          968,
+          624,
+          1020
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        418,
+        117
+      ],
+      "sha256": "8e0bf3af8c19e883a705298a4182898d067d37ae3e59575756e112d5532a3ab2"
+    },
+    "profile-levels": {
+      "source": "profile",
+      "crop": [
+        27,
+        1059,
+        334,
+        1152
+      ],
+      "clean_masks": [
+        [
+          116,
+          1082,
+          282,
+          1125
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        415,
+        125
+      ],
+      "sha256": "73d8f4e640fb3ec5e5e5c65eff521877765e5c134072f30795270a63155b735a"
+    },
+    "profile-ranking": {
+      "source": "profile",
+      "crop": [
+        340,
+        1059,
+        652,
+        1152
+      ],
+      "clean_masks": [
+        [
+          449,
+          1077,
+          631,
+          1129
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        421,
+        125
+      ],
+      "sha256": "c36425421dff75c6595f9cc0c49f2ffe9765bdf4d431e82e150bef04b7b30c5b"
+    },
+    "profile-footer": {
+      "source": "profile",
+      "crop": [
+        0,
+        1165,
+        675,
+        1280
+      ],
+      "clean_masks": [
+        [
+          221,
+          1175,
+          448,
+          1202
+        ]
+      ],
+      "alpha": null,
+      "size": [
+        911,
+        155
+      ],
+      "sha256": "b3f49e706f2ab8084bf14c1ca19b5981b465a1cd4e9f8871b6f05d8d92174f6d"
+    }
+  }
+}

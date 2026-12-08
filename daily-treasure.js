@@ -11,7 +11,7 @@
   const previous=document.activeElement;overlay.dataset.treasure='1';overlay.classList.add('kdTreasureOverlay');card.classList.add('kdTreasureCard');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');title.id='kdTreasureTitle';overlay.setAttribute('aria-labelledby',title.id);title.classList.add('kdTreasureRibbon');intro.classList.add('kdTreasureIntro');
   const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-kd-gold-low-motion')||(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4)||matchMedia('(update: slow)').matches;
   overlay.dataset.motion=quiet?'static':document.querySelector('#kdSplash,.kdSplash')?'pending':'short';overlay.dataset.rewardDay=String(reward.day);
-  const hero=document.createElement('div');hero.className='kdTreasureHero';hero.setAttribute('aria-hidden','true');const image=document.createElement('img');image.src='assets/temple-open-chest.webp';image.alt='';image.width=480;image.height=480;image.decoding='async';hero.append(image);
+  const hero=document.createElement('div');hero.className='kdTreasureHero';hero.setAttribute('aria-hidden','true');const image=document.createElement('img');image.src='assets/approved/daily-hero.webp';image.alt='';image.width=480;image.height=480;image.decoding='async';hero.append(image);
   const body=document.createElement('div');body.className='kdTreasureBody';
   prize.classList.add('kdTreasurePrize');prize.replaceChildren();
   for(const [value,label,kind] of [[reward.coins,'kristal','crystal'],[reward.hints,'ipucu kuponu','hint']]){

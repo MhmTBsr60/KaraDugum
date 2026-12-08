@@ -1,7 +1,7 @@
 /* Real-game presentation adapter, no reward claims or storage writes. */
 (()=>{
 'use strict';
-const art=(kind,cls='')=>{const img=document.createElement('img');img.className='kdTempleItem '+cls;img.src='assets/temple-'+kind+'.webp';img.alt='';img.draggable=false;img.decoding='async';return img;};
+const art=(kind,cls='')=>{const img=document.createElement('img');img.className='kdTempleItem '+cls;img.src='assets/approved/'+({ 'open-chest':'chest-hero',crystal:'daily-card-crystal',ticket:'daily-ticket'}[kind]||'daily-card-crystal')+'.webp';img.alt='';img.draggable=false;img.decoding='async';return img;};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
 function decorateChest(d,chest,claimed,today){
  d.classList.add('kdTempleChest');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','v9Heading');

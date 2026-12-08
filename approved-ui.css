@@ -1,0 +1,314 @@
+/* Owner-approved PNG-derived art. Every picture is an individually extracted
+   decoration; labels, states and click targets stay real HTML/SVG controls. */
+:root{--kd-approved-ink:#071522;--kd-approved-text:#f6e5bf;--kd-approved-trim:#d7ad6d}
+#kdShell:has(.kdApprovedShop),#kdShell:has(.kdApprovedSettings),#kdShell:has(.kdApprovedProfile){width:100%;max-width:540px;padding:0 0 12px;margin:auto;background:#061321;color:var(--kd-approved-text);min-height:100dvh;box-sizing:border-box}
+.kdApprovedShop,.kdApprovedSettings,.kdApprovedProfile{font-family:Georgia,'Times New Roman',serif;color:var(--kd-approved-text)}
+/* Shop */
+#kdShell .kdApprovedShopHeader{position:relative;display:block;width:100%;height:auto;aspect-ratio:675/134;background:url('assets/approved/shop-header.webp') center/100% auto no-repeat;margin:0;padding:0;min-height:66px}
+#kdShell .kdApprovedShopHeader .kdTitle{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#kdShell .kdApprovedShopHeader .kdTempleWalletBar{position:absolute;inset:0;min-height:0;width:100%;display:block}
+#kdShell .kdApprovedShopHeader .kdBack{position:absolute;top:57%;left:1%;width:12%;height:44px;min-width:44px;min-height:44px;color:transparent;background:none;border:0;box-shadow:none}
+#kdShell .kdApprovedShopHeader .kdTempleWallets{position:absolute;right:3%;top:70%;width:34%;max-width:none;gap:0;display:flex;justify-content:space-between;height:28%}
+#kdShell .kdApprovedShopHeader .kdRefWallet,#kdShell .kdApprovedShopHeader .kdTempleCouponWallet{display:block;width:48%;height:100%;background:none;border:0;box-shadow:none;padding:0;text-align:right}
+#kdShell .kdApprovedShopHeader .kdTempleWallets img,#kdShell .kdApprovedShopHeader .kdWalletAmount small{position:absolute;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
+#kdShell .kdApprovedShopHeader .kdWalletAmount,#kdShell .kdApprovedShopHeader .kdTempleCouponWallet b{display:block;margin-inline-start:auto;width:66%;font:700 clamp(9px,3.2vw,20px)/1.1 Georgia,serif;text-align:center;color:#fff3d1;white-space:nowrap}
+#kdShell .kdApprovedShop{padding:0 2%;gap:6px}
+#kdShell .kdApprovedShop .kdTempleTitle{aspect-ratio:525/101;width:85%;align-self:center;min-height:40px;background:url('assets/approved/shop-title.webp') center/100% auto no-repeat;border:0;box-shadow:none;font-size:clamp(19px,6vw,34px);padding:7px 9%;margin:0}
+#kdShell .kdApprovedShop .kdTempleTabs{gap:0}
+#kdShell .kdApprovedShop .kdTempleTabs>button,#kdShell .kdApprovedShop .kdTempleTabs>button.active{background:transparent url('assets/approved/shop-tab-off.webp') center/contain no-repeat;border:0;box-shadow:none;border-radius:0;aspect-ratio:284/67;min-height:44px}
+#kdShell .kdApprovedShop .kdTempleTabs>button.active{background-image:url('assets/approved/shop-tab-on.webp')}
+#kdShell .kdApprovedShop .kdTempleTabs>button::after,#kdShell .kdApprovedShop .kdTempleHero::after,#kdShell .kdApprovedShop .kdTemplePack::after,#kdShell .kdApprovedShop .kdTempleQuickCard::after{display:none}
+#kdShell .kdApprovedShop .kdTempleHero{position:relative;display:block;aspect-ratio:658/233;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:0;overflow:visible}
+#kdShell .kdApprovedShop .kdTempleHero>.kdApprovedHeroArt{display:block;width:100%;height:100%;object-fit:contain;filter:none}
+#kdShell .kdApprovedShop .kdTempleHeroCopy{position:absolute;inset:7% 5% 8% 53%;justify-content:center;gap:5%;padding:0;text-shadow:0 2px 2px #000}
+#kdShell .kdApprovedShop .kdTempleHeroCopy strong{font-size:clamp(12px,4.5vw,26px);line-height:1.04}
+#kdShell .kdApprovedShop .kdTempleHeroCopy small{font-size:clamp(8px,2.65vw,14px);line-height:1.22;padding:0}
+#kdShell .kdApprovedShop .kdRefBalanceLine{margin:0;font-size:10px;min-height:12px}
+#kdShell .kdApprovedShop .kdRefPackGrid{gap:4px}
+#kdShell .kdApprovedShop .kdTemplePack{aspect-ratio:628/106;min-height:51px;position:relative;display:grid;grid-template-columns:26% 35% 39%;gap:0;padding:0 2%;border:0;box-shadow:none;border-radius:0;background:transparent url('assets/approved/shop-pack.webp') center/100% auto no-repeat}
+#kdShell .kdApprovedShop .kdTemplePack>img{width:1px;height:1px;opacity:0}
+#kdShell .kdApprovedShop .kdTemplePack>strong{min-width:0;font:700 clamp(12px,4.8vw,25px)/1.1 Georgia,serif!important;text-align:center}
+#kdShell .kdApprovedShop .kdTemplePack button{justify-self:center;width:95%;height:100%;min-height:44px;color:#fff1d5;background:transparent;box-shadow:none;border:0;padding-inline-start:24%;font-size:clamp(15px,4.75vw,25px)}
+#kdShell .kdApprovedShop .kdTemplePack button img{width:1px;height:1px;opacity:0}
+#kdShell .kdApprovedShop .kdTempleQuickRewards{gap:3px}
+#kdShell .kdApprovedShop .kdTempleQuickCard{position:relative;isolation:isolate;min-height:130px;aspect-ratio:205/264;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5% 4% 3%;gap:0;border:0;box-shadow:none;border-radius:0;background:#081624 url('assets/approved/shop-free.webp') center top/100% auto no-repeat}
+#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-spin]{background-image:url('assets/approved/shop-wheel-teaser.webp')}
+#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-ad]{background-image:url('assets/approved/shop-ad.webp')}
+#kdShell .kdApprovedShop .kdTempleQuickCard>img,#kdShell .kdApprovedShop .kdWheelTeaserArt{position:absolute;opacity:0;width:1px;height:1px}
+#kdShell .kdApprovedShop .kdTempleQuickCard h3,#kdShell .kdApprovedShop .kdTempleQuickCard>strong{font:700 clamp(10px,3.3vw,18px)/1.08 Georgia,serif!important;text-align:center;overflow-wrap:anywhere;max-width:100%;margin:4% 0 auto}
+#kdShell .kdApprovedShop .kdTempleQuickCard>strong:has(small),#kdShell .kdApprovedShop .kdTempleQuickCard>b{margin:auto 0 1%;color:white;font-size:clamp(12px,3.7vw,20px);background:#061423b0;border-radius:3px;padding:1px 3px}
+#kdShell .kdApprovedShop .kdTempleQuickCard button,#kdShell .kdApprovedShop .kdTempleQuickCard .kdWheelCardAction,#kdShell .kdApprovedShop .kdTempleQuickCard[data-shop-ad]>span:last-child{min-height:36px;font-size:clamp(9px,2.5vw,13px);padding:2px 4px;background:#081623de;border:1px solid #d8a45a;color:#ffe0a2;box-shadow:none}
+#kdShell .kdApprovedShop .kdTempleQuickCard button:disabled{opacity:.65}
+#kdShell .kdApprovedShop .kdWheelTeaserCopy{display:none}
+#kdShell .kdApprovedShop .kdRefNotice{min-height:55px;background:url('assets/approved/shop-footer.webp') center top/100% auto no-repeat;padding:10px 8%;font-size:clamp(10px,3vw,16px);color:#ffe8b9}
+#kdShell .kdApprovedShop .kdRefTheme{background:#0a2134 url('assets/approved/shop-pack.webp') center/auto 100% no-repeat;background-blend-mode:soft-light}
+/* Daily login. The original top and bottom edges retain their aspect ratio,
+   the middle is built from actual day cards, not static screen data. */
+.kdDailyOverlay.kdTreasureOverlay{background:#03080f url('assets/approved/daily-bg.webp') center top/100% auto no-repeat}
+.kdTreasureOverlay .kdDailyCard.kdTreasureCard{width:min(96vw,calc(60dvh * .761),520px);height:60dvh;max-height:60dvh;padding:0 2.6% 3.5%;background:#07111b;border:0;gap:0;overflow:hidden}
+.kdTreasureCard::before{inset:0;background:#090f18 url('assets/approved/daily-bg.webp') center/100% auto repeat-y;clip-path:none;box-shadow:none}
+.kdTreasureCard::after{background:url('assets/approved/daily-bottom.webp') bottom center/100% auto no-repeat,url('assets/approved/daily-left.webp') center left/4.1% auto repeat-y,url('assets/approved/daily-right.webp') center right/4.1% auto repeat-y;z-index:0;opacity:1}
+.kdTreasureHero{position:relative;height:26%;flex:0 0 26%;margin-inline:-2.75%;width:105.5%;z-index:2;overflow:hidden}
+.kdTreasureHero img{width:100%;height:100%;object-fit:contain;filter:none;margin:0;mask:none;transform:none}
+.kdTreasureHero::before{display:none}
+.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{position:absolute;top:17.5%;left:3%;width:94%;height:8%;min-height:0;z-index:3;margin:0;padding:0 8%;font-size:clamp(9px,3.1vw,20px);line-height:1.1;background:none}
+.kdTreasureBody{position:relative;z-index:2;flex:1;min-height:0;gap:clamp(2px,.55dvh,6px);padding:0 1%;margin:0;overflow-y:auto;overflow-x:hidden}
+.kdTreasureOverlay .kdDailyCard p.kdTreasureIntro{margin:0;font-size:clamp(9px,2.9vw,17px);line-height:1.15}
+.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{min-height:60px;flex:1.3 0 0;background:none;overflow:hidden;padding:0}
+.kdTreasurePrizeItem{position:relative;height:100%;width:100%;background:url('assets/approved/daily-prize-crystal.webp') center/contain no-repeat}
+.kdTreasurePrizeItem:has(.kdTreasureIcon-hint){background:none}
+.kdTreasurePrizeItem .kdTreasureIcon-crystal{opacity:0}
+.kdTreasurePrizeItem .kdTreasureIcon-hint{background-image:url('assets/approved/daily-ticket.webp');width:45%;max-width:120px;filter:none;min-height:24px}
+.kdTreasurePrizeCopy{position:absolute;bottom:1%;left:17%;width:66%;height:24%;min-height:20px;background:transparent;border:0;padding:0 2px;text-shadow:0 1px 2px #000;display:flex;align-items:center;justify-content:center}
+.kdTreasurePrizeItem:has(.kdTreasureIcon-hint) .kdTreasurePrizeCopy{background:url('assets/approved/daily-amount-plaque.webp') center/contain no-repeat}
+.kdTreasureAmount{font-size:clamp(11px,3.3vw,19px);line-height:1.1}
+.kdTreasureUnit{font-size:clamp(8px,2.7vw,14px);line-height:1.04}
+.kdTreasureOverlay .kdDailyDays.kdTreasureDays{grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;min-height:65px;grid-template-rows:minmax(65px,1fr);flex:1 0 0}
+.kdTreasureDays .kdTreasureDay{background:url('assets/approved/daily-card.webp') center/100% auto no-repeat;border:0;border-radius:0;box-shadow:none;clip-path:none;padding:3px 2px 4px;grid-template-rows:auto minmax(0,1fr)}
+.kdTreasureDays .kdTreasureDay::before{display:none}
+.kdTreasureDays .kdTreasureDay.today{background-image:url('assets/approved/daily-card-current.webp')}
+.kdTreasureDays .kdTreasureDay .kdTreasureIcon-crystal{background-image:url('assets/approved/daily-card-crystal.webp')}
+.kdTreasureDays .kdTreasureDay[data-day="1"] .kdTreasureIcon-crystal,.kdTreasureDays .kdTreasureDay[data-day="4"] .kdTreasureIcon-crystal{background-image:url('assets/approved/daily-card-single.webp')}
+.kdTreasureDays .kdTreasureDay .kdTreasureIcon-hint{background-image:url('assets/approved/daily-ticket.webp')}
+.kdTreasureDays .kdTreasureGrand .kdTreasureIcon-crystal{background-image:url('assets/approved/daily-card-chest.webp')}
+.kdTreasureDayLabel{font-size:clamp(6px,1.85vw,10px);min-height:11px;line-height:1;gap:1px}
+.kdTreasureDays .kdTreasureDayReward i{width:100%;max-height:45px;min-height:10px;background-size:contain;filter:none}
+.kdTreasureDayStatus,.kdTreasureTodayCheck{top:15px;right:1px;font-size:8px}
+.kdTreasureDays .kdTreasureDayReward strong{font-size:clamp(9px,2.9vw,16px)}
+.kdTreasureRewardCopy .kdTreasureRewardUnit{font-size:clamp(5px,1.45vw,8px)}
+.kdTreasureWeekly{font-size:clamp(8px,2.7vw,13px);margin:0!important;padding:0;line-height:1.1;min-height:0}
+.kdTreasureOverlay .kdDailyClose.kdTreasureConfirm{background:url('assets/approved/daily-button.webp') center/contain no-repeat;border:0;color:#351600;min-height:44px;height:44px;font-size:clamp(14px,4.5vw,24px);width:68%;margin:0 auto}
+@media(max-height:430px) and (orientation:landscape){.kdTreasureOverlay .kdDailyCard.kdTreasureCard{width:min(90vw,520px);padding:0 2% 1%;height:60dvh}.kdTreasureHero{height:42px;flex-basis:42px}.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{top:23px;font-size:11px;height:14px}.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{min-height:76px}.kdTreasureBody{overflow:auto}}
+/* Daily chest. */
+.kdTempleChest .kdV9Card{padding:0 0 8px!important;gap:4px;background:#071422!important}
+.kdTempleChest .kdModernExtraHeader{width:100%;aspect-ratio:576/154;min-height:78px;background:url('assets/approved/chest-header.webp') center/100% auto no-repeat;margin:0!important}
+.kdTempleChest .kdModernExtraHeader .kdTempleBrand{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.kdTempleChest .kdModernExtraBack{top:48%;left:2%;color:transparent;background:none;border:0;box-shadow:none}
+.kdTempleChest #v9Heading{position:absolute;top:58%;width:80%;left:10%;margin:0!important;font-size:clamp(18px,5.8vw,32px);min-height:0}
+.kdTempleChest .kdModernExtraHero{position:relative;display:block;aspect-ratio:576/284;min-height:0;padding:0;margin:0!important}
+.kdTempleChest .kdModernExtraHero>.kdTempleItem{width:100%;height:100%;object-fit:contain;filter:none}
+.kdTempleChestTitle{position:absolute;left:51%;right:4%;top:27%;height:39%;display:grid;place-items:center;font-size:clamp(15px,4.8vw,29px)}
+.kdTempleChest .kdV9Row.kdTempleChestClaim,.kdTempleChest .kdV9Row.kdTempleChestBonus{width:95%;align-self:center;position:relative;aspect-ratio:552/189;min-height:95px;background:url('assets/approved/chest-claim.webp') center/100% auto no-repeat;border:0;box-shadow:none;border-radius:0;padding:0 7%;grid-template-columns:31% 33% 36%;gap:0}
+.kdTempleChest .kdV9Row.kdTempleChestClaim::after,.kdTempleChest .kdV9Row.kdTempleChestBonus::after,.kdTempleChest .kdChestDay::after{display:none}
+.kdTempleChest .kdV9Row>.kdModernRowIcon{opacity:0}
+.kdTempleChest .kdV9Row>span{align-items:center;text-align:center;gap:0;min-width:0}
+.kdTempleChest .kdV9Row>span small{font-size:clamp(8px,2.35vw,12px)}
+.kdTempleChest .kdV9Row>button,.kdTempleChest .kdV9Row>button:disabled{background:none;border:0;box-shadow:none;color:#ffe4a7;padding:0 3%;font-size:clamp(10px,3vw,16px);min-height:44px}
+.kdTempleChest .kdPanelSummary{position:relative;aspect-ratio:576/130;background:url('assets/approved/chest-streak.webp') center/100% auto no-repeat!important;margin:0!important;justify-content:center;gap:4px;padding:8px 0 0}
+.kdTempleChest .kdTempleStreakTitle{font-size:clamp(13px,4.8vw,25px)}
+.kdTempleChest .kdTempleStreakCount{border:0;background:none;font-size:clamp(11px,3.5vw,18px);padding:0}
+.kdTempleChest .kdChestDays{gap:1px;width:97%;margin:0 auto!important}
+.kdTempleChest .kdChestDay,.kdTempleChest .kdChestDay.done,.kdTempleChest .kdChestDay.next{position:relative;aspect-ratio:73/195;height:auto;min-height:84px;display:flex;justify-content:space-between;align-items:center;background:var(--chest-day) center/100% auto no-repeat;border:0;border-radius:0;box-shadow:none;padding:8% 2% 5%}
+.kdTempleChest .kdChestDay.done,.kdTempleChest .kdChestDay.next{filter:drop-shadow(0 0 3px #ffc86a)}
+.kdTempleChest .kdChestDay:nth-child(1){--chest-day:url('assets/approved/chest-day-1.webp')}
+.kdTempleChest .kdChestDay:nth-child(2){--chest-day:url('assets/approved/chest-day-2.webp')}
+.kdTempleChest .kdChestDay:nth-child(3){--chest-day:url('assets/approved/chest-day-3.webp')}
+.kdTempleChest .kdChestDay:nth-child(4){--chest-day:url('assets/approved/chest-day-4.webp')}
+.kdTempleChest .kdChestDay:nth-child(5){--chest-day:url('assets/approved/chest-day-5.webp')}
+.kdTempleChest .kdChestDay:nth-child(6){--chest-day:url('assets/approved/chest-day-6.webp')}
+.kdTempleChest .kdChestDay:nth-child(7){--chest-day:url('assets/approved/chest-day-7.webp')}
+.kdTempleChest .kdChestDay img{opacity:0;flex:1;min-height:15px}
+.kdTempleChest .kdTempleDayLabel{font-size:clamp(7px,2.3vw,12px);line-height:1.02;max-width:96%}
+.kdTempleChest .kdTempleDayAmount{font-size:clamp(10px,3.3vw,17px)}
+.kdTempleChest .kdTempleDayHint{font-size:clamp(6px,1.8vw,10px)}
+.kdTempleChest .kdTempleDayCheck{position:static;font-size:12px;line-height:1}
+.kdTempleChest .kdV9Row.kdTempleChestBonus{aspect-ratio:547/175;grid-template-columns:42% 58%;min-height:88px;background-image:url('assets/approved/chest-bonus.webp')}
+.kdTempleChest #v9Close{aspect-ratio:338/82;width:62%;min-height:44px;color:#2d1606;background:url('assets/approved/chest-return.webp') center/contain no-repeat;border:0;margin:0;font-size:clamp(12px,4.1vw,20px)}
+/* Wheel. Original rotating wheel artwork, real SVG label positions and pointer. */
+#kdWheelOverlay .kdTempleWheelCard{position:relative;display:flex;background:#071622;box-shadow:none;border:0;border-radius:0;padding:0 3% 8px;max-height:calc(100dvh - 6px);width:min(100%,540px);gap:4px}
+#kdWheelOverlay .kdTempleWheelCard::before{content:'';position:absolute;inset:0;background:url('assets/approved/wheel-side-left.webp') left center/5.2% auto repeat-y,url('assets/approved/wheel-side-right.webp') right center/5.2% auto repeat-y;opacity:1;border:0;pointer-events:none}
+#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{display:block;width:107%;aspect-ratio:675/270;background:url('assets/approved/wheel-header.webp') center/100% auto no-repeat;color:transparent;min-height:90px;flex-shrink:0;margin:0}
+#kdWheelOverlay .kdTempleWheelCard h2{position:absolute;top:12%;left:9%;width:82%;min-height:0;height:auto;font:700 clamp(18px,6vw,32px)/1 Georgia,serif;background:none;padding:0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStatus{position:relative;margin:-6% auto 0;min-height:17px;width:84%;background:#091823d9;font-size:clamp(9px,2.9vw,14px);z-index:2}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelClose{background:transparent;color:transparent;border:0;width:44px;height:44px;right:0;top:0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:min(100%,450px,50dvh);padding:0;margin:0 auto;aspect-ratio:1;position:relative}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPointer{width:11%;height:12%;color:transparent;background:url('assets/approved/wheel-pointer.webp') center/contain no-repeat;top:-1%;left:44.5%;transform:none;text-shadow:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelDisc{width:100%;height:auto;filter:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelValue{font-size:23px;fill:#ffe1a0}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize[data-coin="1"] .kdWheelUnit{display:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize[data-coin="0"] .kdWheelUnit{font-size:11px;fill:#fff2ce}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelResult{width:100%;aspect-ratio:608/102;background:url('assets/approved/wheel-result.webp') center/100% auto no-repeat;border:0;min-height:44px;box-shadow:none;font-size:clamp(13px,4.2vw,23px);padding:5% 12%}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin,#kdWheelOverlay .kdTempleWheelCard .kdWheelAd{width:84%;aspect-ratio:508/85;min-height:44px;background:url('assets/approved/wheel-ad.webp') center/contain no-repeat;border:0;color:#ffe5aa;padding:6px 12%;font-size:clamp(11px,3.8vw,20px)}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelAd{padding-inline-start:22%}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin:disabled,#kdWheelOverlay .kdTempleWheelCard .kdWheelAd:disabled{background:url('assets/approved/wheel-spin-off.webp') center/contain no-repeat;color:#dfddd6;border:0}
+#kdWheelOverlay .kdTempleWheelCard>small{width:106%;min-height:50px;padding:5px 10% 10px;background:url('assets/approved/wheel-footer.webp') center bottom/100% auto no-repeat;font-size:clamp(8px,2.4vw,12px);white-space:normal}
+@media(max-height:560px){#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{min-height:75px;aspect-ratio:675/190;background-size:contain}#kdWheelOverlay .kdTempleWheelCard h2{top:11%}#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:min(100%,44dvh,270px)}}
+/* Settings model B: live tab panels, locale selector and three aligned switches. */
+#kdShell .kdApprovedSettingsHeader{display:block;position:relative;width:100%;aspect-ratio:675/110;height:auto;min-height:52px;background:url('assets/approved/settings-header.webp') center/100% auto no-repeat;margin:0;padding:0;border:0}
+#kdShell .kdApprovedSettingsHeader .kdTitle{position:absolute;inset:37% 15% auto;transform:none;text-align:center;font-size:clamp(20px,6vw,35px);letter-spacing:.1em;color:#f5dfb5}
+#kdShell .kdApprovedSettingsHeader .kdBack{position:absolute;left:1%;top:14%;width:48px;height:44px;min-width:44px;min-height:44px;color:transparent;background:none;border:0;box-shadow:none}
+#kdShell .kdApprovedSettings{max-width:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0 3%}
+.kdApprovedSettingsTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}
+.kdApprovedSettingsTab{min-height:44px;min-width:0;border:0;background:url('assets/approved/settings-tab-off.webp') center/contain no-repeat;color:#e9d9b7;font:700 clamp(10px,3.2vw,17px)/1.1 system-ui,sans-serif;padding:0 3% 0 24%;overflow-wrap:anywhere}
+.kdApprovedSettingsTab[data-settings-tab="support"]{background-image:url('assets/approved/settings-tab-support.webp')}
+.kdApprovedSettingsTab.active{background-image:url('assets/approved/settings-tab-on.webp');color:#fff3d0}
+.kdApprovedSettingsPanel[hidden]{display:none!important}
+.kdApprovedSettingsPanel{display:flex;flex-direction:column;gap:10px;min-width:0}
+#kdShell .kdApprovedSettings .kdLanguageSetting{display:grid;grid-template-columns:13% minmax(0,38%) minmax(0,49%);min-height:52px;aspect-ratio:635/86;align-items:center;gap:0;padding:3% 3%;background:url('assets/approved/settings-language.webp') center/100% auto no-repeat;border:0;box-shadow:none;font-family:system-ui,sans-serif}
+#kdShell .kdApprovedSettings .kdLanguageSetting>.kdSettingIcon{visibility:hidden;background:none}
+#kdShell .kdApprovedSettings .kdLanguageSetting strong{font-size:clamp(11px,3.7vw,18px);overflow-wrap:anywhere}
+#kdShell .kdApprovedSettings .kdLanguageSetting small{display:none}
+#kdShell .kdApprovedSettings #kdLocaleSlot{min-width:0}
+#kdShell .kdApprovedSettings #kdLocaleSlot select{height:44px;width:100%;max-width:100%;font:500 clamp(10px,3.1vw,15px) system-ui,sans-serif!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 3px!important;color:#ffe9bb}
+.kdApprovedEffects{display:flex;flex-direction:column;gap:0}
+.kdApprovedEffectsTitle{display:grid;place-items:center;min-height:32px;aspect-ratio:636/64;background:url('assets/approved/settings-effects-heading.webp') center/100% auto no-repeat;font:600 clamp(12px,3.8vw,21px)/1.15 system-ui,sans-serif;letter-spacing:.05em;color:#ffeac9;margin:0;padding:1% 8%;text-align:center;overflow-wrap:anywhere}
+#kdShell .kdApprovedSettings .kdApprovedEffect{display:grid;grid-template-columns:12% minmax(0,50%) minmax(0,23%) minmax(0,15%);align-items:center;column-gap:0;row-gap:3px;position:relative;padding:2% 3%;margin:0;min-height:52px;border:0;border-radius:0;box-shadow:none;background:#081821 var(--effect-art) center/100% auto no-repeat;color:#f6e7ca;font-family:system-ui,sans-serif}
+#kdShell .kdApprovedSettings .kdApprovedEffect-audio{--effect-art:url('assets/approved/settings-audio.webp');aspect-ratio:636/142;grid-template-rows:1fr 1fr}
+#kdShell .kdApprovedSettings .kdApprovedEffect-haptic{--effect-art:url('assets/approved/settings-haptic.webp');aspect-ratio:636/88}
+#kdShell .kdApprovedSettings .kdApprovedEffect-light{--effect-art:url('assets/approved/settings-light.webp');aspect-ratio:636/102}
+#kdShell .kdApprovedSettings .kdApprovedEffect>.kdSettingIcon{visibility:hidden}
+#kdShell .kdApprovedSettings .kdApprovedEffect>div:nth-child(2){grid-column:2;min-width:0}
+#kdShell .kdApprovedSettings .kdApprovedEffect strong{font:500 clamp(11px,3.55vw,18px)/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+#kdShell .kdApprovedSettings .kdApprovedEffect-audio>div:nth-child(2) small,#kdShell .kdApprovedSettings .kdApprovedEffect-haptic>div:nth-child(2) small{display:none}
+#kdShell .kdApprovedSettings .kdApprovedEffect small{font:400 clamp(8px,2.7vw,13px)/1.2 system-ui,sans-serif;color:#cbbfae;overflow-wrap:anywhere}
+#kdShell .kdApprovedSettings .kdSettingToggle{grid-column:3;grid-row:1;position:relative;width:100%;min-width:0;height:44px;min-height:44px;padding:0 12%;justify-content:space-between;font-size:clamp(8px,2.8vw,13px);border:0;box-shadow:none;background:url('assets/approved/settings-toggle-off.webp') center/contain no-repeat;color:#f3e6c8}
+#kdShell .kdApprovedSettings .kdSettingToggle.on{background-image:url('assets/approved/settings-toggle-on.webp')}
+#kdShell .kdApprovedSettings .kdSettingToggle i{box-shadow:none;width:11px;height:11px;margin:0;background:#7f817d}
+#kdShell .kdApprovedSettings .kdSettingToggle.on i{background:transparent}
+#kdShell .kdApprovedSettings .kdSettingToggle:disabled{opacity:.55}
+#kdShell .kdApprovedSettings .kdVolumeRow{grid-row:2;grid-column:2/4;display:flex;flex-direction:row;align-items:center;gap:6px;padding:0;margin:0;min-width:0}
+#kdShell .kdApprovedSettings .kdVolumeRow label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#kdShell .kdApprovedSettings .kdVolumeRow input{order:0;min-width:0;width:100%;height:32px;accent-color:#24d0f7}
+#kdShell .kdApprovedSettings .kdVolumeRow output{order:1;white-space:nowrap;font:500 clamp(10px,3.1vw,16px) system-ui,sans-serif}
+#kdShell .kdApprovedSettings .kdFeedbackTry{grid-column:4;grid-row:1;min-width:0;min-height:44px;padding:1px;font:500 clamp(7px,2.5vw,12px)/1.12 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;background:#071a24;border:1px solid #dbb477;color:#ffedc4;box-shadow:none}
+#kdShell .kdApprovedSettings .kdApprovedEffect-audio .kdFeedbackTry{grid-row:2}
+#kdShell .kdApprovedSettings .kdModernThemeLink,#kdShell .kdApprovedSettings .kdApprovedTutorial{display:flex;align-items:center;justify-content:flex-start;padding:0 13% 0 16%;gap:0;width:100%;min-height:44px;aspect-ratio:632/80;background:url('assets/approved/settings-theme.webp') center/100% auto no-repeat;color:#ffebcc;box-shadow:none;border:0;border-radius:0;font:500 clamp(12px,3.8vw,20px)/1.2 system-ui,sans-serif;overflow-wrap:anywhere;text-align:start}
+#kdShell .kdApprovedSettings .kdApprovedTutorial{background-image:url('assets/approved/settings-tutorial.webp')}
+#kdShell .kdApprovedSettings .kdModernThemeLink>span:first-child,#kdShell .kdApprovedSettings .kdModernThemeLink b,#kdShell .kdApprovedSettings .kdModernThemeLink small{display:none}
+#kdShell .kdApprovedSettings .kdModernThemeLink strong{font:inherit}
+.kdApprovedSettings .kdModernFoot{margin:0 -3%;width:106%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;aspect-ratio:675/379;min-height:100px;padding:0 5% 4%;background:url('assets/approved/settings-footer.webp') center/100% auto no-repeat;color:#f4e1bc;font:500 11px system-ui,sans-serif;border:0;box-shadow:none}
+.kdApprovedSettings .kdModernFoot>span,.kdApprovedSettings .kdModernFoot>p{display:none}
+.kdApprovedSettings .kdModernFoot>small{font-size:clamp(8px,2.8vw,13px)}
+.kdApprovedSettings .kdPrivacyLinks{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
+.kdApprovedSettings .kdPrivacyLinks>*:not([hidden]),.kdApprovedAccountNav{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px;text-align:center;border:1px solid #c3a068;border-radius:6px;background:#0b2234;color:#fff0cf;text-decoration:none;font-size:14px;overflow-wrap:anywhere}
+.kdApprovedSettings .kdPrivacyLinks>[hidden]{display:none!important}
+/* Player center. Account and sync text remains the real state from the original engine. */
+#kdShell .kdApprovedProfileHeader{position:relative;display:block;height:auto;min-height:110px;aspect-ratio:675/225;width:100%;margin:0;background:url('assets/approved/profile-header.webp') center/100% auto no-repeat;border:0;padding:0}
+#kdShell .kdApprovedProfileHeader .kdTitle{position:absolute;top:79%;left:17%;width:66%;transform:none;text-align:center;font:700 clamp(14px,4.6vw,26px)/1.1 Georgia,serif;color:#ffe7b9;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfileHeader .kdBack{position:absolute;top:69%;left:2%;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:0;box-shadow:none;color:transparent}
+.kdApprovedProfileWallet{position:absolute;right:3%;top:51%;width:34%;height:17%;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.kdApprovedProfileBalance{display:block;text-align:right;padding-inline-end:7%;width:48%;font:700 clamp(11px,3.5vw,20px)/1.1 Georgia,serif;color:#fff0cc;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile{display:flex;flex-direction:column;max-width:none;gap:8px;padding:0 3%;margin:0}
+#kdShell .kdApprovedProfile .kdProfileIdentity{display:grid;grid-template-columns:24% minmax(0,49%) minmax(0,27%);grid-template-rows:auto auto;position:relative;align-items:center;gap:0;min-height:110px;aspect-ratio:628/178;padding:3% 5%;background:url('assets/approved/profile-identity.webp') center/100% auto no-repeat;border:0;box-shadow:none;border-radius:0}
+#kdShell .kdApprovedProfile .kdProfileIdentity .kdAvatar,#kdShell .kdApprovedProfile .kdProfileIdentity .kdAvatarPhoto{grid-column:1;grid-row:1/3;align-self:center;width:94%;height:auto;aspect-ratio:1;object-fit:contain;border:none;background:transparent;box-shadow:none;color:#eac16e}
+#kdShell .kdApprovedProfile .kdProfileIdentity .kdApprovedAvatar{color:transparent;background:url('assets/approved/profile-avatar.webp') center/contain no-repeat}
+#kdShell .kdApprovedProfile .kdProfileIdentity>div:nth-child(2){grid-column:2;grid-row:1;min-width:0;padding:0 3%;align-self:start}
+#kdShell .kdApprovedProfile .kdProfileIdentity h2{font:700 clamp(16px,5.1vw,26px)/1.08 Georgia,serif;overflow-wrap:anywhere;margin:0}
+#kdShell .kdApprovedProfile .kdProfileIdentity .kdEyebrow{display:none}
+#kdShell .kdApprovedProfile .kdProfileIdentity>div:nth-child(2)>small{font-size:clamp(8px,2.6vw,13px);line-height:1.15}
+#kdShell .kdApprovedProfile .kdProfileLevel{grid-column:3;grid-row:1;align-self:start;display:flex;flex-direction:row;gap:2px;justify-content:center;align-items:center;min-height:32px;width:100%;border:0;background:transparent;box-shadow:none;font:700 clamp(14px,4vw,23px) Georgia,serif;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdProfileLevel small{font-size:clamp(7px,2.2vw,11px)}
+#kdShell .kdApprovedProfile .kdModernXp{grid-row:2;grid-column:2/4;align-self:center;padding:0 3%;margin:0;background:none;border:0;box-shadow:none;display:flex;flex-direction:column;gap:2px;min-width:0}
+#kdShell .kdApprovedProfile .kdModernXp>div:first-child{font-size:clamp(8px,2.6vw,13px);gap:3px;line-height:1.1}
+#kdShell .kdApprovedProfile .kdModernXp small{font-size:clamp(8px,2.5vw,12px)}
+#kdShell .kdApprovedProfile .kdModernXp .kdXpTrack{height:7px;background:#071423;border:1px solid #c39b61;padding:0}
+#kdShell .kdApprovedProfile .kdModernXp .kdXpTrack>div{background:#26c2e6}
+#kdShell .kdApprovedProfile .kdProfileAccount{position:relative;display:grid;grid-template-columns:11% minmax(0,61%) minmax(0,28%);align-items:center;gap:3px;min-height:58px;aspect-ratio:623/72;margin:0;padding:2% 4%;background:url('assets/approved/profile-account.webp') center/100% auto no-repeat;border:0;box-shadow:none;color:#f8e7c6}
+.kdApprovedAccountCopy{grid-column:2;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kdApprovedAccountCopy strong{font-size:clamp(11px,3.7vw,20px);overflow-wrap:anywhere}
+.kdApprovedAccountCopy small{font-size:clamp(8px,2.7vw,14px);overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdModernLogin{grid-column:3;width:100%;min-width:0;min-height:44px;margin:0;padding:3px;font:600 clamp(8px,2.5vw,13px)/1.15 Georgia,serif;background:transparent;color:#ffe4af;border:0;box-shadow:none;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdProfileAccount p{grid-column:1/-1;padding:2px;margin:0;background:#071622dd;font-size:11px;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdCloudStatus{display:grid;grid-template-columns:12% minmax(0,59%) minmax(0,29%);align-items:center;gap:0;margin-top:-8px;padding:2% 4%;min-height:60px;aspect-ratio:623/64;background:#071624 url('assets/approved/profile-cloud.webp') center/100% auto no-repeat;border:0;box-shadow:none}
+#kdShell .kdApprovedProfile .kdCloudStatus>strong,#kdShell .kdApprovedProfile .kdCloudStatus>span,#kdShell .kdApprovedProfile .kdCloudStatus>small{grid-column:2;min-width:0;font-size:clamp(8px,2.65vw,13px);line-height:1.1;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdCloudStatus>strong{display:none}
+#kdShell .kdApprovedProfile .kdCloudStatus>button{grid-column:3;grid-row:1/3;min-height:44px;padding:2px;border:0;background:transparent;box-shadow:none;color:#ffe8b8;font:700 clamp(9px,2.8vw,14px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdCloudStatus>button:disabled{opacity:.65}
+#kdShell .kdApprovedProfile .kdProfileTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0}
+#kdShell .kdApprovedProfile .kdProfileTabs button,#kdShell .kdApprovedProfile .kdProfileTabs button.active{min-width:0;min-height:44px;background:url('assets/approved/profile-tab-off.webp') center/contain no-repeat;border:0;border-radius:0;box-shadow:none;font:600 clamp(9px,2.9vw,15px)/1.1 Georgia,serif;color:#ebd5b2;overflow-wrap:anywhere;padding:3px}
+#kdShell .kdApprovedProfile .kdProfileTabs button.active{background-image:url('assets/approved/profile-tab-on.webp');color:#fff2d0}
+#kdShell .kdApprovedProfile .kdGoalCard:not(.kdGoalComplete){display:flex;flex-direction:column;gap:3px;justify-content:center;min-height:130px;aspect-ratio:625/217;margin:0;padding:3% 7% 3% 33%;background:url('assets/approved/profile-goal.webp') center/100% auto no-repeat;border:0;box-shadow:none;color:#ffeaca}
+#kdShell .kdApprovedProfile .kdGoalCard h3{font-size:clamp(14px,4.5vw,25px);line-height:1.1;margin:0;color:#ffeaca}
+#kdShell .kdApprovedProfile .kdGoalCard .kdEyebrow,#kdShell .kdApprovedProfile .kdGoalCard p,#kdShell .kdApprovedProfile .kdGoalCard small{font-size:clamp(8px,2.8vw,14px);line-height:1.15;margin:0}
+#kdShell .kdApprovedProfile .kdGoalCard .kdGoalTrack{height:7px;margin:0}
+#kdShell .kdApprovedProfile .kdGoalCard button{min-height:44px;font:700 clamp(9px,3vw,16px)/1.12 Georgia,serif;background:transparent;color:#ffe8b8;border:0;box-shadow:none;padding:2px 5%;overflow-wrap:anywhere}
+#kdShell .kdApprovedProfile .kdModernMetricGrid{gap:3px;margin:0}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-height:52px;aspect-ratio:308/86;padding:2% 3% 2% 34%;background:var(--metric-art) center/100% auto no-repeat;border:0;box-shadow:none;color:#ffeecc}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div:nth-child(1){--metric-art:url('assets/approved/profile-score.webp')}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div:nth-child(2){--metric-art:url('assets/approved/profile-stars.webp')}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div:nth-child(3){--metric-art:url('assets/approved/profile-finished.webp')}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div:nth-child(4){--metric-art:url('assets/approved/profile-ratio.webp')}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div span,#kdShell .kdApprovedProfile .kdModernMetricGrid>div i{display:none}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div b{font-size:clamp(15px,4.8vw,24px);line-height:1.03}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div small{font-size:clamp(8px,2.8vw,14px);line-height:1.1;overflow-wrap:anywhere}
+.kdApprovedProfileActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#kdShell .kdApprovedProfile .kdApprovedProfileActions>button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;aspect-ratio:310/93;margin:0;padding:2% 8% 2% 27%;background:url('assets/approved/profile-levels.webp') center/100% auto no-repeat;border:0;box-shadow:none;color:#ffe8c1;font:700 clamp(10px,3.3vw,18px)/1.12 Georgia,serif;overflow-wrap:anywhere;text-align:center}
+#kdShell .kdApprovedProfile .kdApprovedProfileActions>button#kdProfileRanking{background-image:url('assets/approved/profile-ranking.webp');font-size:clamp(9px,3vw,17px)}
+#kdShell .kdApprovedProfile .kdApprovedProfileActions>button>span,#kdShell .kdApprovedProfile .kdApprovedProfileActions>button b,#kdShell .kdApprovedProfile .kdApprovedProfileActions>button small{display:none}
+#kdShell .kdApprovedProfile .kdModernSectionHeading:first-of-type{background:url('assets/approved/profile-footer.webp') center/100% auto no-repeat}
+#kdShell .kdApprovedProfile .kdModernStatsList>div,#kdShell .kdApprovedProfile .kdModernAchievementGrid article,#kdShell .kdApprovedProfile .kdProfileThemeGrid .kdRefTheme{background:#0c2032;border-color:#c4a067}
+@media (max-width:360px){#kdShell .kdApprovedSettings .kdApprovedEffect{grid-template-columns:11% minmax(0,43%) minmax(0,27%) minmax(0,19%)}#kdShell .kdApprovedSettings .kdFeedbackTry{font-size:9px}#kdShell .kdApprovedProfile .kdGoalCard:not(.kdGoalComplete){padding-right:5%}}
+@media (prefers-reduced-motion:reduce){.kdApprovedShop *, .kdApprovedSettings *, .kdApprovedProfile *{scroll-behavior:auto}}
+/* Override legacy state-specific important rules: the original art must not be
+   obscured by old brown control fills, and live controls must remain visible. */
+#kdShell :is(.kdApprovedShopHeader,.kdApprovedSettingsHeader,.kdApprovedProfileHeader) .kdBack{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;padding:0!important}
+#kdShell .kdApprovedSettings .kdLanguageSetting{overflow:visible!important;grid-template-rows:auto!important}
+#kdShell .kdApprovedSettings #kdLocaleSlot{grid-column:3!important;grid-row:1!important;min-width:0;padding:0!important;display:block!important}
+#kdShell .kdApprovedSettings #kdLanguageControl{margin:0!important;padding:0!important;width:100%;min-width:0;display:block!important}
+#kdShell .kdApprovedSettings #kdLangSelect{display:block!important;min-height:44px!important;height:44px!important;color:#fff2d1!important;appearance:none;line-height:1.15;white-space:normal}
+#kdShell .kdApprovedSettings .kdApprovedEffect{overflow:visible!important;min-height:60px;grid-template-columns:12% minmax(0,42%) minmax(0,26%) minmax(0,20%)!important;grid-auto-rows:minmax(44px,auto);padding:3px 4%!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect-audio{min-height:92px}
+#kdShell .kdApprovedSettings .kdApprovedEffect>.kdSettingIcon{grid-column:1!important;grid-row:1!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect>div:nth-child(2){grid-row:1!important;grid-column:2!important;margin:0!important}
+#kdShell .kdApprovedSettings .kdSettingToggle,#kdShell .kdApprovedSettings .kdSettingToggle.on{font:600 clamp(9px,2.7vw,14px)/1 system-ui,sans-serif!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;grid-column:3!important;grid-row:1!important;display:flex!important;justify-content:space-between;align-items:center;gap:2px!important;padding:0 11%!important;background:transparent url('assets/approved/settings-toggle-off.webp') center/contain no-repeat!important;border:0!important;box-shadow:none!important}
+#kdShell .kdApprovedSettings .kdSettingToggle.on{background:transparent url('assets/approved/settings-toggle-on.webp') center/contain no-repeat!important}
+#kdShell .kdApprovedSettings .kdSettingToggle>i{flex:0 0 10px;width:10px!important;height:10px!important}
+#kdShell .kdApprovedSettings .kdSettingToggle.on>i{background:transparent!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect .kdVolumeRow{display:flex!important;grid-column:2/4!important;grid-row:2!important;margin:0!important;padding:0!important;border:0!important;min-height:44px;gap:5px!important;flex-direction:row!important;align-items:center}
+#kdShell .kdApprovedSettings .kdApprovedEffect .kdVolumeRow input{min-width:0!important;min-height:44px!important;height:44px!important;width:80%!important;margin:0!important;flex:1;appearance:auto;accent-color:#27d0ef!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect .kdVolumeRow output{display:block!important;position:static!important;font-size:11px!important;white-space:nowrap;flex:0 0 auto}
+#kdShell .kdApprovedSettings .kdApprovedEffect .kdFeedbackTry{display:block!important;grid-column:4!important;grid-row:1!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:2px!important;align-self:center!important;font-size:10px!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect-audio .kdFeedbackTry{grid-row:2!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect-light small{display:block!important}
+#kdShell .kdApprovedProfile .kdProfileIdentity{display:grid!important;gap:0!important;align-items:center!important;min-height:114px;padding:4% 4%!important;grid-template-columns:24% minmax(0,48%) minmax(0,28%)!important;grid-template-rows:minmax(35px,auto) minmax(44px,auto)!important}
+#kdShell .kdApprovedProfile .kdProfileIdentity .kdAvatar,#kdShell .kdApprovedProfile .kdProfileIdentity .kdAvatarPhoto{position:static!important;transform:none!important;margin:0!important;align-self:center!important;justify-self:center!important;width:95%!important;height:auto!important;aspect-ratio:1;grid-column:1!important;grid-row:1/3!important}
+#kdShell .kdApprovedProfile .kdProfileIdentity>div:nth-child(2){grid-row:1!important;grid-column:2!important;align-self:center!important;margin:0!important}
+#kdShell .kdApprovedProfile .kdProfileLevel{position:static!important;grid-row:1!important;grid-column:3!important;padding:0!important;font-size:18px!important;align-self:center}
+#kdShell .kdApprovedProfile .kdModernXp{position:static!important;grid-column:2/4!important;grid-row:2!important;width:100%!important;padding:0 3%!important;gap:3px!important;min-height:0!important}
+#kdShell .kdApprovedProfile .kdModernXp>div{margin:0!important}
+#kdShell .kdApprovedProfile .kdModernXp small{margin:0!important;line-height:1!important;display:block!important}
+#kdShell .kdApprovedProfile .kdModernXp .kdXpTrack{height:7px!important;min-height:7px!important;overflow:hidden}
+#kdShell .kdApprovedProfile .kdProfileAccount .kdModernLogin{background:transparent!important;border:0!important;color:#ffe4b9!important;box-shadow:none!important;min-height:44px!important;font-size:10px!important}
+#kdShell .kdApprovedProfile .kdProfileTabs{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div{overflow:visible!important;padding:3px 4px 3px 33%!important;gap:1px!important;min-height:56px!important}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div b,#kdShell .kdApprovedProfile .kdModernMetricGrid>div small{position:static!important;margin:0!important;transform:none!important;line-height:1.05!important}
+#kdShell .kdApprovedProfile .kdApprovedProfileActions>button#kdProfileRanking{background:transparent url('assets/approved/profile-ranking.webp') center/100% auto no-repeat!important;color:#ffe8c1!important;margin:0!important;border-radius:0!important}
+#kdWheelOverlay .kdTempleWheelCard h2{top:min(21.5vw,116px);margin:0!important;line-height:1.05!important;text-align:center}
+#kdWheelOverlay .kdTempleWheelCard>small{padding-bottom:24px;min-height:66px}
+.kdTreasureIcon-crystal{background-image:url('assets/approved/daily-main-crystal.webp')!important}
+.kdTreasureIcon-hint{background-image:url('assets/approved/daily-ticket.webp')!important}
+.kdTreasureDays .kdTreasureDay .kdTreasureIcon-crystal{background-image:url('assets/approved/daily-card-crystal.webp')!important}
+.kdTreasureDays .kdTreasureDay[data-day="1"] .kdTreasureIcon-crystal,.kdTreasureDays .kdTreasureDay[data-day="4"] .kdTreasureIcon-crystal{background-image:url('assets/approved/daily-card-single.webp')!important}
+.kdTreasureDays .kdTreasureGrand .kdTreasureIcon-crystal,.kdTreasureGrandChest{background-image:url('assets/approved/daily-card-chest.webp')!important}
+#kdShell .kdApprovedShop .kdTempleQuickCard h3{white-space:normal!important;width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+#kdShell .kdApprovedProfile .kdModernMetricGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0;width:100%;box-sizing:border-box}
+#kdShell .kdApprovedProfile .kdModernMetricGrid>div{width:100%!important;min-width:0!important;max-width:100%;box-sizing:border-box;aspect-ratio:auto!important}
+#kdShell .kdApprovedSettings .kdApprovedEffects,#kdShell .kdApprovedSettings .kdApprovedEffect{width:100%!important;max-width:100%;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect-light{padding-inline:4%!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect{justify-items:stretch!important;align-items:center!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect .kdSettingToggle{margin:0!important;justify-self:stretch!important}
+#kdShell .kdApprovedSettings .kdApprovedEffect-light .kdSettingToggle{transform:none!important}
+html[dir="rtl"] :is(.kdApprovedShopHeader,.kdApprovedShop,.kdApprovedSettingsHeader,.kdApprovedSettings,.kdApprovedProfileHeader,.kdApprovedProfile,.kdTempleChest,.kdTreasureCard,.kdTempleWheelCard){direction:ltr}
+html[dir="rtl"] :is(.kdApprovedShop,.kdApprovedSettings,.kdApprovedProfile,.kdTempleChest,.kdTreasureCard,.kdTempleWheelCard) :is(strong,small,h1,h2,h3,p,button,select,.kdTreasureUnit,.kdTreasureDayLabel){unicode-bidi:plaintext}
+#kdShell .kdApprovedSettings .kdApprovedEffect{column-gap:0!important;row-gap:3px!important}
+@media(max-height:430px) and (orientation:landscape){.kdTreasureHero{width:100%;margin-inline:0}.kdTreasureOverlay .kdDailyCard.kdTreasureCard{padding-inline:3%}}
+#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{color:transparent!important;text-shadow:none!important}
+#kdWheelOverlay .kdTempleWheelCard h2{display:block!important;height:auto!important;line-height:1.05!important;min-height:0!important}
+#kdWheelOverlay .kdTempleWheelCard h2>span{display:none!important}
+#kdWheelOverlay .kdTempleWheelCard>small{padding-bottom:32px!important}
+.kdTreasurePrizeItem{background:none;isolation:isolate}
+.kdTreasurePrizeItem:has(.kdTreasureIcon-crystal)::before{content:'';position:absolute;inset:0;z-index:-1;background:url('assets/approved/daily-prize-crystal.webp') center/contain no-repeat;mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent);pointer-events:none}
+.kdTreasureOverlay .kdDailyDays.kdTreasureDays{align-items:center;gap:1px}
+.kdTreasureDays .kdTreasureDay{height:auto;min-height:0!important;aspect-ratio:73/147;align-self:center;max-height:100%;padding:3px 1px 3px;align-content:stretch;overflow:hidden}
+.kdTreasureDays .kdTreasureDayReward{min-height:0;max-height:100%;justify-content:space-between}
+.kdTreasureDays .kdTreasureDayReward i{max-height:37px;min-height:10px}
+.kdTreasureDays .kdTreasureDayLabel{min-height:10px;line-height:1;font-size:clamp(6px,1.8vw,10px)}
+.kdTreasureDays .kdTreasureRewardCopy{gap:0}
+.kdTreasureDays .kdTreasureRewardCopy .kdTreasureRewardUnit{font-size:clamp(5px,1.4vw,8px)}
+.kdTreasureDays .kdTreasureDayReward strong{line-height:1}
+#kdShell .kdApprovedSettingsTab[data-settings-tab="game"]{background-image:url('assets/approved/settings-tab-on.webp')}
+#kdShell .kdApprovedSettingsTab[data-settings-tab="game"]:not(.active){filter:brightness(.7)}
+#kdShell .kdApprovedSettingsTab[data-settings-tab="account"]{background-image:url('assets/approved/settings-tab-off.webp')}
+#kdShell .kdApprovedSettingsTab[data-settings-tab="support"]{background-image:url('assets/approved/settings-tab-support.webp')}
+#kdShell .kdApprovedSettingsTab.active:not([data-settings-tab="game"]){filter:drop-shadow(0 0 3px #42d5f1);color:#eafcff}
+#kdShell .kdApprovedProfile .kdApprovedProfileFooter{aspect-ratio:675/115;display:flex;align-items:flex-start;justify-content:center;background:url('assets/approved/profile-footer.webp') center/100% auto no-repeat;text-align:center;padding:3% 3% 0;min-height:48px}

@@ -39,10 +39,10 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  await p.evaluate(()=>{window.kdAppBackground=true});assert.equal(await p.evaluate(()=>kdReview.canPresent()),false);await p.evaluate(()=>{window.kdAppBackground=false});
  await p.evaluate(()=>kdExitDialog.open());assert.equal(await p.evaluate(()=>kdReview.canPresent()),false);await p.evaluate(()=>kdExitDialog.close());
  await p.evaluate(()=>{kdSelectLevel(6);kdNavigate('game');kdLearning.leave();kdOnboarding.leave();const s=kdLessonPreview(),i=s.flags.fixed.findIndex(v=>!v);document.querySelector('#board>.tile[data-i="'+i+'"]').click()});assert.equal(await p.evaluate(()=>kdReview.canPresent()),false);
- await p.evaluate(()=>kdNavigate('settings'));const before=await p.evaluate(()=>({...localStorage}));await p.locator('[data-review-store]').click();assert.equal(await p.evaluate(()=>reviewFixture.manual),1);assert.deepEqual(await p.evaluate(()=>({...localStorage})),before,'Manual rating link must not change any balance or save');
+ await p.evaluate(()=>kdNavigate('settings'));await p.locator('[data-settings-tab=support]').click();const before=await p.evaluate(()=>({...localStorage}));await p.locator('[data-review-store]').click();assert.equal(await p.evaluate(()=>reviewFixture.manual),1);assert.deepEqual(await p.evaluate(()=>({...localStorage})),before,'Manual rating link must not change any balance or save');
  const languages=await p.evaluate(()=>Object.keys(kdLocalization.languages));assert.equal(languages.length,25);let layouts=0;
  for(const code of languages){
-  await p.evaluate(code=>{localStorage.setItem('kd6_lang',code);window.kdLocalization.refresh?.();kdNavigate('settings')},code);
+  await p.evaluate(code=>{localStorage.setItem('kd6_lang',code);window.kdLocalization.refresh?.();kdNavigate('settings')},code);await p.locator('[data-settings-tab=support]').click();
   // Translation observer handles new settings nodes without restarting or modifying the board.
   await p.clock.runFor(100);
   const expected=await p.evaluate(code=>kdTranslate('Oyunu Değerlendir',code),code);
