@@ -1,0 +1,169 @@
+/* Premium navy temple reward surfaces. Image files are text-free decorative art; all UI stays live. */
+:root{--kd-temple-gold:#eec47b;--kd-temple-ink:#071529;--kd-temple-edge:#ac772f;
+ --kd-temple-panel:radial-gradient(ellipse at 50% 0,#173b58b8,transparent 76%),linear-gradient(155deg,#0b2035f2,#040d1af5);
+ --kd-temple-trim:linear-gradient(145deg,#fff1b2,#9a5d1e 22%,#f2cb7d 47%,#65330e 78%,#ffda85)}
+.kdTempleItem{display:block;max-width:100%;object-fit:contain;min-width:0;min-height:0;pointer-events:none}
+.kdTempleBrand,.kdTempleTitle{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#ffe5aa;text-align:center;text-shadow:0 2px 2px #000,0 0 12px #f2b14b39}
+.kdTempleBrand{font-size:clamp(18px,5vw,26px);letter-spacing:.08em;margin:0 auto}
+.kdTempleTitle{box-sizing:border-box;display:grid;place-items:center;min-height:47px;margin:0;padding:7px 12%;font-size:clamp(20px,6vw,34px);line-height:1.04;overflow-wrap:anywhere;background:url('assets/daily-vault-ribbon.webp') center/100% 100% no-repeat}
+.kdTempleShop .kdTempleHero,.kdTemplePack,.kdTempleQuickCard,.kdTempleChestClaim,.kdTempleChestBonus,.kdTempleTabs>button,.kdTempleChest .kdChestDay{
+ position:relative;isolation:isolate;box-sizing:border-box;border:1px solid var(--kd-temple-gold);border-radius:9px;background:var(--kd-temple-panel);box-shadow:inset 0 0 0 2px #9b692a99,inset 0 0 0 4px #060f1b,0 4px 9px #0009
+}
+.kdTempleShop .kdTempleHero::after,.kdTemplePack::after,.kdTempleQuickCard::after,.kdTempleChestClaim::after,.kdTempleChestBonus::after,.kdTempleChest .kdChestDay::after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border:2px solid transparent;border-image:url('assets/daily-vault-frame-top.webp') 16 stretch;opacity:.48;border-radius:inherit
+}
+/* Shop: genuine, separate tab panels. */
+#kdShell:has(.kdTempleShop){max-width:540px;min-height:100dvh;margin:auto;padding:10px clamp(8px,3vw,18px) 16px;background:#071221 url('assets/temple-night.webp') center top/100% auto no-repeat;color:#fbe5bd}
+#kdShell .kdTempleShopHeader{height:auto;min-height:0;display:flex;flex-direction:column;gap:3px;margin:0 auto 3px;padding:0;position:relative}
+#kdShell .kdTempleShopHeader .kdTitle{position:static;transform:none;max-width:none;width:100%;margin:0 auto;text-align:center;font:700 clamp(20px,6vw,32px)/1.1 Georgia,serif!important;text-shadow:0 2px 2px black,0 0 10px #e5ae5188;letter-spacing:.05em!important;color:#ffdb92}
+.kdTempleWalletBar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px}
+#kdShell .kdTempleShopHeader .kdBack{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #e8b972;border-radius:8px;background:var(--kd-temple-panel);color:#ffe3ac;font-size:25px}
+.kdTempleWallets{display:flex;align-items:stretch;gap:5px;min-width:0;max-width:calc(100% - 50px)}
+#kdShell .kdTempleShopHeader .kdRefWallet,.kdTempleCouponWallet{display:flex;align-items:center;justify-content:center;gap:4px;position:static;max-width:none;width:auto;min-width:0;padding:3px 8px;border:1px solid #e4b776;border-radius:8px;background:var(--kd-temple-panel);color:#ffe8ba;box-shadow:inset 0 0 0 2px #7c512b}
+#kdShell .kdTempleShopHeader .kdRefWallet .kdBlueCrystal,.kdTempleCouponWallet img{width:25px;height:31px;flex:0 0 auto}
+#kdShell .kdTempleShopHeader .kdWalletAmount{display:flex;flex-direction:column;align-items:center;min-width:0;font-size:clamp(11px,3.4vw,19px)}
+#kdShell .kdTempleShopHeader .kdWalletAmount>span{max-width:none;width:auto;white-space:nowrap;font-size:inherit}
+#kdShell .kdTempleShopHeader .kdWalletAmount small{font-size:7px;line-height:1}
+.kdTempleCouponWallet b{font:700 clamp(12px,3.5vw,19px) Georgia,serif;overflow-wrap:anywhere}
+#kdShell .kdTempleShop{padding:0;display:flex;flex-direction:column;gap:7px;margin:0 auto;min-width:0}
+.kdTempleTabs{display:flex;gap:6px;margin:0}
+#kdShell .kdTempleTabs>button{flex:1;min-width:0;min-height:44px;padding:4px 8px;font:700 clamp(12px,3.6vw,20px)/1.1 Georgia,serif;color:#e5c896;overflow-wrap:anywhere}
+#kdShell .kdTempleTabs>button.active{border-color:#ffe1a0;background:radial-gradient(ellipse,#0e658c,#061d37);color:#fff4d0;box-shadow:inset 0 0 0 2px #b68a45,inset 0 0 10px #08c6ff80,0 0 8px #ffc66b60}
+.kdTempleTabPanel[hidden]{display:none!important}.kdTempleTabPanel{display:flex;flex-direction:column;gap:7px;min-width:0}
+#kdShell .kdTempleShop .kdTempleHero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:5px;overflow:hidden;padding:8px;min-height:clamp(114px,33vw,178px);aspect-ratio:auto;height:auto;margin:0}
+#kdShell .kdTempleHero>.kdTempleItem{width:100%;height:clamp(100px,30vw,165px);filter:drop-shadow(0 0 7px #22a8ff59)}
+.kdTempleHeroCopy{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;gap:6px;color:#ffe4a7}
+.kdTempleHeroCopy strong{font:700 clamp(15px,4.5vw,25px)/1.08 Georgia,serif;overflow-wrap:anywhere}
+.kdTempleHeroCopy small{font:italic clamp(9px,2.9vw,15px)/1.2 Georgia,serif;overflow-wrap:anywhere;color:#f6e7c6}
+#kdShell .kdTempleShop .kdRefBalanceLine{margin:0;min-height:12px;font-size:9px;text-align:center;color:#d5c9ae}
+#kdShell .kdTempleShop .kdRefPackGrid{display:grid;grid-template-columns:1fr;gap:7px;margin:0}
+#kdShell .kdTempleShop .kdTemplePack{display:grid;grid-template-columns:minmax(38px,20%) minmax(0,1fr) minmax(90px,34%);align-items:center;gap:8px;padding:6px 10px;min-height:clamp(57px,14vw,77px);height:auto;margin:0}
+#kdShell .kdTemplePack>.kdTempleItem{width:100%;height:44px}
+#kdShell .kdTemplePack>strong{font:700 clamp(15px,4.5vw,24px)/1.12 Georgia,serif!important;color:#fff0c8;text-align:start;overflow-wrap:anywhere;margin:0}
+#kdShell .kdTemplePack button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:0;width:100%;padding:3px 5px;margin:0;border:1px solid #e8c482;border-radius:7px;background:linear-gradient(140deg,#1d3952,#050c18);color:#ffe9b6;font:700 clamp(15px,4.8vw,22px) Georgia,serif;box-shadow:inset 0 0 0 2px #876238}
+#kdShell .kdTemplePack button img{width:23px;height:30px;flex-shrink:0}
+#kdShell .kdTemplePack button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kdTempleQuickRewards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#kdShell .kdTempleShop .kdTempleQuickCard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;padding:8px 5px;min-height:clamp(132px,38vw,185px);height:auto;margin:0;min-width:0;text-align:center;color:#ffebbe!important}
+#kdShell .kdTempleQuickCard h3,#kdShell .kdTempleQuickCard>strong{font:700 clamp(11px,3.1vw,17px)/1.08 Georgia,serif;color:#ffe5ae;margin:0;overflow-wrap:anywhere}
+#kdShell .kdTempleQuickCard>.kdTempleItem,#kdShell .kdTempleQuickCard>.kdExpansionSlot{width:100%;max-width:92px;height:clamp(53px,17vw,78px);min-height:0;object-fit:contain;flex:1 0 auto;aspect-ratio:auto}
+#kdShell .kdTempleQuickCard>.kdExpansionSlot>.kdExpansionCrop{object-fit:contain}
+#kdShell .kdTempleQuickCard>strong:has(small),#kdShell .kdTempleQuickCard>b{font:700 17px/1 Georgia,serif;color:#ffe8b3;white-space:normal}
+#kdShell .kdTempleQuickCard small{font-size:8px;color:#d8c9a8;line-height:1.12;overflow-wrap:anywhere}
+#kdShell .kdTempleQuickCard button,#kdShell .kdTempleQuickCard .kdWheelCardAction,#kdShell .kdTempleQuickCard[data-shop-ad]>span:last-child{display:grid;place-items:center;min-height:38px;min-width:0;width:100%;max-width:100%;padding:4px 3px;border:1px solid #d9a85d;border-radius:6px;background:linear-gradient(135deg,#f0c379,#b46c26);color:#201103;font:700 clamp(9px,2.7vw,12px)/1.12 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+#kdShell .kdTempleQuickCard button:disabled{background:#1c2230;color:#c0c3c3;border-color:#8f7751}
+#kdShell .kdTempleQuickCard .kdWheelTeaserCopy{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;text-align:center;min-width:0}
+#kdShell .kdTempleQuickCard .kdReadyTag{position:static;max-width:100%;font-size:7px;color:#ffe0a0;overflow-wrap:anywhere}
+#kdShell .kdTempleShop .kdShopRewards{margin:0;gap:4px;padding:4px}
+#kdShell .kdTempleShop #kdShop-themes{padding:0}
+#kdShell .kdTempleShop .kdRefThemeGrid{gap:9px;margin:0}
+#kdShell .kdTempleShop .kdRefTheme{background:var(--kd-temple-panel);border-color:#c79a54}
+#kdShell .kdTempleShop .kdRefNotice{margin:0;padding:6px 8px;text-align:center;color:#f1d9a9;font:italic 12px/1.25 Georgia,serif;overflow-wrap:anywhere}
+
+/* Login vault: the seven real reward cards form one horizontal strip. */
+.kdDailyOverlay.kdTreasureOverlay{background:linear-gradient(#020914ed,#000814e6),url('assets/temple-night.webp') center/cover}
+.kdTreasureOverlay .kdDailyCard.kdTreasureCard{width:min(96vw,520px);--frame-band:clamp(15px,3.1dvh,28px);padding-inline:clamp(10px,4vw,21px)}
+.kdTreasureCard::before{background:radial-gradient(ellipse at 50% 32%,#153757,#061522 52%,#020b15)}
+.kdTreasureHero{height:23%;overflow:visible}
+.kdTreasureHero img{width:auto;max-width:100%;height:100%;transform:none;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 0 7px #e2b65b80)}
+.kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{min-height:clamp(26px,4dvh,49px);font-size:clamp(11px,3.7vw,21px);padding:5px 9%}
+.kdTreasureOverlay .kdDailyCard p.kdTreasureIntro{font-family:Georgia,serif}
+.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{background:transparent;clip-path:none;flex:1.35 0 0;min-height:48px;padding:0;overflow:visible}
+.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize::before{display:none}
+.kdTreasurePrizeItem{display:flex;flex-direction:column;align-items:center;container-type:size;gap:0;height:100%;width:100%}
+.kdTreasurePrizeItem i{width:min(55%,180px);height:auto;flex:1;min-height:0;background-size:contain;filter:drop-shadow(0 0 8px #0c9bff70)}
+.kdTreasurePrizeCopy{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;width:min(75%,260px);height:auto;padding:3px 9px;min-height:26px;border:1px solid #edc57f;border-radius:6px;background:var(--kd-temple-panel);box-sizing:border-box}
+.kdTreasureAmount{font-size:clamp(14px,4.8vw,25px)}
+.kdTreasureUnit{font-size:clamp(9px,2.9vw,14px);line-height:1.05}
+.kdTreasureIcon-crystal{background-image:url('assets/temple-crystal.webp')}
+.kdTreasureIcon-hint{background-image:url('assets/temple-ticket.webp')}
+.kdTreasureGrandChest{background-image:url('assets/temple-open-chest.webp')}
+.kdTreasureOverlay .kdDailyDays.kdTreasureDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(60px,1fr);gap:3px;flex:1 0 0;min-height:62px}
+.kdTreasureDays .kdTreasureDay{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center;padding:3px 2px 3px;gap:0}
+.kdTreasureDays .kdTreasureDay::before{background:var(--kd-temple-panel)}
+.kdTreasureDays .kdTreasureDay.today::before{background:radial-gradient(ellipse at 50% 40%,#a773286b,#35250b 90%)}
+.kdTreasureDayLabel,.kdTreasureGrand .kdTreasureDayLabel{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;padding:0;width:100%;gap:1px;font-size:clamp(6px,1.95vw,11px);line-height:1.05;text-align:center;grid-column:1;grid-row:1;min-height:13px}
+.kdTreasureDays .kdTreasureDayReward,.kdTreasureDay[data-reward-kind="hint"] .kdTreasureDayReward{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;container-type:normal;height:100%;min-height:0;grid-column:1;grid-row:2}
+.kdTreasureDays .kdTreasureDayReward i{flex:1;width:100%;height:auto;min-height:13px;max-height:50px;background-size:contain}
+.kdTreasureDays .kdTreasureDayReward strong,.kdTreasureRewardCopy strong{font:700 clamp(10px,3.1vw,17px)/1 Georgia,serif;padding:0!important;flex-shrink:0}
+.kdTreasureRewardCopy{height:auto;flex:0 0 auto;gap:1px}
+.kdTreasureRewardCopy .kdTreasureRewardUnit{font-size:clamp(6px,1.7vw,9px);line-height:1.04;text-align:center;overflow-wrap:anywhere}
+.kdTreasureDays .kdTreasureGrand{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-inline:2px}
+.kdTreasureGrandChest{display:none}
+.kdTreasureGrand .kdTreasureDayReward .kdTreasureIcon-crystal{background-image:url('assets/temple-open-chest.webp')}
+.kdTreasureDayStatus,.kdTreasureTodayCheck{inset-block-start:17px;inset-inline-end:2px;width:9px;height:9px;font-size:8px;pointer-events:none}
+.kdTreasureTodayCheck{inset-block-start:17px}
+.kdTreasureDay.future .kdTreasureDayReward{opacity:1}
+.kdTreasureOverlay .kdDailyClose.kdTreasureConfirm{width:84%;align-self:center;height:clamp(44px,5.6dvh,64px)}
+@media(max-height:610px){.kdTreasureHero{height:14%}.kdTreasureOverlay .kdDailyDays.kdTreasureDays{min-height:58px;grid-template-rows:minmax(58px,1fr)}.kdTreasurePrizeItem i{width:min(45%,100px)}.kdTreasurePrizeCopy{min-height:22px;padding:1px 6px}}
+@media(max-height:430px) and (orientation:landscape){.kdTreasureHero{height:42px}.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize{min-height:76px}}
+
+/* Chest overlay uses existing row events/disabled state and existing seven-day streak. */
+.kdTempleChest.kdModernOverlay{background:#030a12!important}
+.kdTempleChest .kdV9Card{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;max-width:540px!important;min-height:100dvh!important;box-sizing:border-box;padding:12px clamp(10px,3vw,20px) 15px!important;background:#071322 url('assets/temple-night.webp') center top/100% auto no-repeat!important;color:#ffe2a5}
+.kdTempleChest .kdModernExtraHeader{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;order:0;margin:0!important;padding:0!important}
+.kdTempleChest .kdModernExtraBack{position:absolute;left:0;top:22px;width:44px;height:44px;min-height:44px;background:var(--kd-temple-panel);border-color:#e9ba78;color:#ffe4aa;z-index:2}
+.kdTempleChest #v9Heading{font:700 clamp(18px,5vw,30px)/1.05 Georgia,serif;margin:0 38px!important;text-align:center;color:#ffe3a6;overflow-wrap:anywhere}
+.kdTempleChest .kdModernExtraHero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:5px;min-height:clamp(125px,37vw,190px);height:auto;margin:0!important;padding:3px;background:transparent!important;border:0!important;box-shadow:none!important;order:1}
+.kdTempleChest .kdModernExtraHero>.kdTempleItem{width:100%;height:clamp(120px,36vw,185px);filter:drop-shadow(0 0 10px #0f98f755)}
+.kdTempleChestTitle{font:700 clamp(17px,5.4vw,31px)/1.08 Georgia,serif;color:#ffe0a0;text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 3px #000}
+.kdTempleChest #v9Intro{display:none}
+.kdTempleChest #v9Rows{display:contents}
+.kdTempleChest .kdV9Row.kdTempleChestClaim,.kdTempleChest .kdV9Row.kdTempleChestBonus{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr) minmax(73px,29%);align-items:center;gap:6px;padding:10px 7px;margin:0;min-height:88px;background:var(--kd-temple-panel)}
+.kdTempleChest .kdTempleChestClaim{order:2}
+.kdTempleChest .kdV9Row>.kdModernRowIcon{background:transparent;border:none;box-shadow:none;width:100%;height:70px}
+.kdTempleChest .kdV9Row>.kdModernRowIcon img{width:100%;height:100%}
+.kdTempleChest .kdV9Row>span{min-width:0;display:flex;flex-direction:column;align-items:start;gap:2px;overflow-wrap:anywhere;color:#ffe2a8}
+.kdTempleChestAmount{font:700 clamp(18px,5.9vw,30px)/1 Georgia,serif;color:#fff0c7}
+.kdTempleChestUnit{font:700 clamp(12px,3.7vw,19px)/1.1 Georgia,serif;color:#f4dab0}
+.kdTempleChest .kdV9Row>span small{font-size:clamp(8px,2.5vw,12px);line-height:1.2;color:#dbd4c5;overflow-wrap:anywhere;margin:0}
+.kdTempleChest .kdV9Row>button{width:100%;min-height:44px;min-width:0;padding:5px 4px;border:1px solid #d7b174;background:linear-gradient(145deg,#efca87,#a96b29);color:#23150a;white-space:normal;overflow-wrap:anywhere;font:700 clamp(9px,2.9vw,13px)/1.2 Georgia,serif}
+.kdTempleChest .kdV9Row>button:disabled{background:linear-gradient(140deg,#454641,#222824);color:#e3d9bd;border-color:#c5a26f;opacity:1}
+.kdTempleChest .kdPanelSummary{display:flex;flex-direction:column;align-items:center;text-align:center;order:3;gap:3px;margin:0;padding:4px;background:transparent!important;border:0!important}
+.kdTempleStreakTitle{font:700 clamp(13px,4.25vw,23px)/1.13 Georgia,serif;color:#ffe3a6;text-align:center;overflow-wrap:anywhere}
+.kdTempleChest .kdTempleStreakCount{font:700 15px Georgia,serif;color:#fae4b2;background:var(--kd-temple-panel);border:1px solid #c49751;border-radius:5px;padding:4px 20px}
+.kdTempleChest .kdChestDays{order:4;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0!important;padding:0;min-width:0}
+.kdTempleChest .kdChestDay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;height:clamp(90px,26vw,130px);min-height:0;padding:5px 1px;color:#ffe5b9;min-width:0;font-family:Georgia,serif}
+.kdTempleChest .kdChestDay.done,.kdTempleChest .kdChestDay.next{border-color:#fff0ac;background:radial-gradient(#95703655,#102035);box-shadow:inset 0 0 0 2px #d7a04e,0 0 6px #f6ba4855}
+.kdTempleChest .kdTempleDayLabel{font-size:clamp(7px,2.05vw,10px);line-height:1;text-align:center;overflow-wrap:anywhere}
+.kdTempleChest .kdChestDay img{width:85%;height:clamp(28px,8vw,41px);flex-shrink:0}
+.kdTempleChest .kdTempleDayAmount{font:700 clamp(10px,3vw,16px)/1 Georgia,serif;margin:0;color:#fce6b9}
+.kdTempleChest .kdTempleDayHint{font-size:clamp(6px,1.8vw,9px);line-height:1;overflow-wrap:anywhere;text-align:center;color:#ffe2a2}
+.kdTempleChest .kdTempleDayCheck{position:absolute;top:3px;right:2px;font-size:9px;color:#fff1ad}
+.kdTempleChest .kdV9Row.kdTempleChestBonus{order:5;grid-template-columns:minmax(0,32%) minmax(0,1fr);min-height:72px}
+.kdTempleChest .kdTempleChestBonus>button{display:none}
+.kdTempleChest .kdTempleBonusCopy{font:italic clamp(10px,3vw,14px)/1.15 Georgia,serif}
+.kdTempleChest #v9Close{order:6;align-self:center;width:90%;min-height:46px;margin:2px 0 0;padding:7px;color:#30190a;border:0;background:transparent url('assets/daily-vault-button.webp') center/100% 100% no-repeat;font:800 clamp(14px,4.4vw,21px)/1 Georgia,serif;overflow-wrap:anywhere}
+@media(max-height:660px){.kdTempleChest .kdV9Card{gap:5px}.kdTempleChest .kdModernExtraHero>.kdTempleItem{height:100px}.kdTempleChest .kdModernExtraHero{min-height:100px}.kdTempleChest .kdV9Row.kdTempleChestClaim{min-height:72px}.kdTempleChest .kdV9Row.kdTempleChestBonus{min-height:62px}.kdTempleChest .kdV9Row>.kdModernRowIcon{height:52px}.kdTempleChest .kdChestDay{height:80px}}
+
+/* Wheel: actual SVG wedges/rotations, no baked labels or reward values. */
+#kdWheelOverlay{background:#020711f2;padding:5px}
+#kdWheelOverlay .kdTempleWheelCard{width:min(100%,520px);max-width:520px;max-height:calc(100dvh - 10px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px clamp(14px,4.5vw,28px) 15px;border:1px solid #d8ad61;border-radius:13px;background:#071425 url('assets/temple-night.webp') center/cover no-repeat;box-shadow:inset 0 0 0 2px #a8773980,0 16px 60px #000b;overflow-y:auto}
+#kdWheelOverlay .kdTempleWheelCard::before{content:'';position:absolute;inset:0;pointer-events:none;border:12px solid transparent;border-image:url('assets/daily-vault-frame-top.webp') 16 stretch;opacity:.5}
+#kdWheelOverlay .kdTempleWheelCard>*{flex-shrink:0;max-width:100%}
+#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{margin:0 auto 1px;padding-inline:25px}
+#kdWheelOverlay .kdTempleWheelCard h2{display:grid;place-items:center;width:100%;min-height:42px;margin:0;padding:6px 11%;font:700 clamp(16px,5vw,29px)/1.05 Georgia,serif;background:url('assets/daily-vault-ribbon.webp') center/100% 100% no-repeat;color:#ffe5ad;overflow-wrap:anywhere}
+#kdWheelOverlay .kdWheelClose{right:8px;top:8px;min-width:44px;min-height:44px;border:1px solid #f8d28a;border-radius:50%;background:#0b1624;color:#ffe5aa;font-size:27px;z-index:4}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStatus{min-height:0;margin:0;font:600 clamp(11px,3vw,15px)/1.2 Georgia,serif;color:#f2e2c3;overflow-wrap:anywhere;text-align:center}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:min(100%,410px,49dvh);max-width:100%;padding-top:10px;overflow:visible; margin:5px auto 3px;aspect-ratio:1}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelDisc{width:100%;height:auto;filter:drop-shadow(0 0 4px #e8b55655)}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPointer{top:-3px;z-index:3;color:#ffdb80;text-shadow:0 2px 1px #592909,0 0 4px #f2be6b;font-size:33px}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelValue{fill:#ffedba;font:750 19px Georgia,serif;paint-order:stroke fill;stroke:#08101b;stroke-width:.65px}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelUnit{fill:#ffedc4;font:650 10px Georgia,serif}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize{fill:#eddfc1;font:700 14px Georgia,serif}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelResult{width:100%;min-height:30px;display:grid;place-items:center;padding:4px 9px;margin:0;font:700 clamp(13px,4vw,20px)/1.15 Georgia,serif;color:#ffe4aa;overflow-wrap:anywhere;border:1px solid #dfbd78;border-radius:7px;background:var(--kd-temple-panel)}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelResult:empty{display:none}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin,#kdWheelOverlay .kdTempleWheelCard .kdWheelAd{width:100%;min-height:44px;margin:0;padding:6px 13px;border:0;background:transparent url('assets/daily-vault-button.webp') center/100% 100% no-repeat;color:#2a1808;font:700 clamp(12px,3.9vw,18px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelSpin:disabled,#kdWheelOverlay .kdTempleWheelCard .kdWheelAd:disabled{background:linear-gradient(140deg,#333a43,#1c232b);border:1px solid #97825d;color:#d0c9ba;border-radius:8px;opacity:1}
+#kdWheelOverlay .kdTempleWheelCard>small{margin:0;font:italic 10px/1.25 Georgia,serif;color:#e2d0a7;overflow-wrap:anywhere}
+#kdWheelOverlay .kdTempleWheelCard>button[hidden]{display:none!important}
+@media(max-height:610px){#kdWheelOverlay .kdTempleWheelCard{padding-block:7px;gap:4px}#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:min(100%,44dvh);margin:1px auto}#kdWheelOverlay .kdTempleWheelCard h2{min-height:33px}#kdWheelOverlay .kdTempleWheelCard .kdTempleBrand{font-size:17px}#kdWheelOverlay .kdTempleWheelCard>small{font-size:9px}}
+@media(orientation:landscape) and (max-height:500px){#kdWheelOverlay .kdTempleWheelCard{max-width:520px;overflow-y:auto}#kdWheelOverlay .kdTempleWheelCard .kdWheelStage{width:min(265px,100%,53dvh)}}
+/* Keep award typography inside its plaque even in very short landscape viewports. */
+@media(max-height:430px){.kdTreasureOverlay .kdDailyPrize.kdTreasurePrize .kdTreasureAmount{font-size:clamp(12px,3.6dvh,18px);line-height:1.12}.kdTreasurePrizeCopy{min-height:24px;padding-block:2px}}
+#kdShell .kdTemplePack .kdRefQuantity,#kdShell .kdTempleShop .kdRefTheme strong{white-space:normal!important;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+/* The old locale mask concealed baked Turkish image text; new art has no lettering. */
+html:not([lang="tr"]) #kdShell .kdTempleHero::after{inset:3px;background:none;pointer-events:none}
+.kdTempleHeroCopy{min-height:0;padding-block:3px;box-sizing:border-box;overflow-wrap:anywhere}
+.kdTempleHeroCopy strong{line-height:1.25;min-width:0;max-width:100%;padding-block:2px}
+.kdTempleHeroCopy small{line-height:1.35;min-width:0;max-width:100%;padding-block:2px}

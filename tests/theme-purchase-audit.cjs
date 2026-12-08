@@ -58,7 +58,7 @@ async function newPage(browser, balance=1500) {
   return page;
 }
 
-const shop = page => page.evaluate(() => kdNavigate('shop'));
+const shop = page => page.evaluate(() => {kdNavigate('shop');document.querySelector('[data-shop-section=themes]').click()});
 const theme = (page,id) => page.locator(`[data-shop-theme="${id}"]`);
 const snapshot = (page,id='emerald') => page.evaluate(id => purchaseRaw([
   'kd64_coins', 'kd64_shopTheme_'+id, 'kd64_shopActiveTheme', 'kd64_hintCoupons', 'kd64_level',
@@ -74,7 +74,7 @@ const still = async (page, before, id) => assert.deepEqual(await snapshot(page,i
 const account = async (page, name) => page.evaluate(name => {
   kdCloud.activate(name);
   kdCloud.receive(KdCloudModel.merge(null,kdCloud.exportFull()));
-  kdNavigate('shop');
+  kdNavigate('shop');document.querySelector('[data-shop-section=themes]').click();
 }, name);
 
 async function choices(browser) {
@@ -253,7 +253,7 @@ async function simultaneousAccount(browser) {
   await second.evaluate(before=>{
     kdCloud.activate('shared-theme-account');
     kdCloud.receive(before);
-    kdNavigate('shop');
+    kdNavigate('shop');document.querySelector('[data-shop-section=themes]').click();
   },before);
   await Promise.all([first,second].map(async page=>{
     await theme(page,'emerald').click();

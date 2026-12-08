@@ -36,11 +36,11 @@ const amounts=[5,10,0,15,20,0,50],coupons=[0,0,1,0,0,1,0];
     function gap(selector,parent){const r=document.createRange();r.selectNodeContents(q(selector));const a=r.getBoundingClientRect(),b=q(parent).getBoundingClientRect();return Math.min(a.left-b.left,b.right-a.right,a.top-b.top,b.bottom-a.bottom);}
     return {top:card.top/innerHeight,bottom:(innerHeight-card.bottom)/innerHeight,prize:gap('.kdTreasureUnit','.kdTreasurePrize'),amount:gap('.kdTreasureAmount','.kdTreasurePrize'),
      coupon3:gap('[data-day="3"] .kdTreasureRewardUnit','[data-day="3"]'),coupon6:gap('[data-day="6"] .kdTreasureRewardUnit','[data-day="6"]'),
-     heroMask:getComputedStyle(q('.kdTreasureHero img')).maskImage,icons:[...q('.kdTreasureCard').querySelectorAll('.kdTreasureIcon-crystal,.kdTreasureIcon-hint,.kdTreasureGrandChest')].every(el=>getComputedStyle(el).backgroundImage.includes('daily-vault-')),svg:q('.kdTreasureCard').querySelectorAll('svg').length};
+     heroLoaded:q('.kdTreasureHero img').naturalWidth>0,icons:[...q('.kdTreasureCard').querySelectorAll('.kdTreasureIcon-crystal,.kdTreasureIcon-hint,.kdTreasureGrandChest')].every(el=>getComputedStyle(el).backgroundImage.includes('temple-')),svg:q('.kdTreasureCard').querySelectorAll('svg').length};
    });
    assert(Math.abs(layout.top-.2)<.002&&Math.abs(layout.bottom-.2)<.002,JSON.stringify({day,size,layout}));
    assert(Math.min(layout.prize,layout.amount,layout.coupon3,layout.coupon6)>=1.5,JSON.stringify({day,size,layout}));
-   assert(layout.heroMask.includes('gradient')&&layout.icons&&layout.svg===0,JSON.stringify({day,size,layout}));
+   assert(layout.heroLoaded&&layout.icons&&layout.svg===0,JSON.stringify({day,size,layout}));
    report.v6Layouts.push({day,size,...layout});
   }await p.close();
  }
@@ -54,7 +54,7 @@ const amounts=[5,10,0,15,20,0,50],coupons=[0,0,1,0,0,1,0];
  for(const language of locales){for(const day of [3,7]){const p=await page(root,day,language);for(const size of sizes){await p.setViewportSize(size);const layout=await p.evaluate(()=>{
    const c=document.querySelector('.kdTreasureCard'),items=[...document.querySelectorAll('.kdTreasureDay')],buttons=[...document.querySelectorAll('.kdTreasureConfirm')];const texts=[...c.querySelectorAll('h2,p,.kdTreasureAmount,.kdTreasureUnit,.kdTreasureDayUnit,.kdTreasureRewardUnit,.kdTreasureWeekly')];
    return {pageOverflow:document.documentElement.scrollWidth-innerWidth,cardOverflow:c.scrollWidth-c.clientWidth,rows:[...new Set(items.map(e=>Math.round(e.getBoundingClientRect().top)))].length,textOverflow:texts.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>({text:e.textContent,width:e.clientWidth,scroll:e.scrollWidth})),buttonHeight:buttons[0].getBoundingClientRect().height,calendarOverflow:items.filter(e=>e.scrollWidth>e.clientWidth+1).length,internalVerticalScroll:c.scrollHeight>c.clientHeight+1,heading:c.querySelector('h2').textContent,unit:c.querySelector('.kdTreasureUnit').textContent,motion:document.querySelector('.kdTreasureOverlay').dataset.motion};
-  });assert(layout.pageOverflow<=1,JSON.stringify({language,day,size,layout}));assert(layout.cardOverflow<=1,JSON.stringify({language,day,size,layout}));assert.equal(layout.rows,3);assert.equal(layout.calendarOverflow,0,JSON.stringify({language,day,size,layout}));assert.deepEqual(layout.textOverflow,[],JSON.stringify({language,day,size,layout}));assert(layout.buttonHeight>=44);assert.equal(layout.motion,'static');if(language!=='tr'&&day===3)assert.notEqual(layout.unit,'ipucu kuponu',language);
+  });assert(layout.pageOverflow<=1,JSON.stringify({language,day,size,layout}));assert(layout.cardOverflow<=1,JSON.stringify({language,day,size,layout}));assert.equal(layout.rows,1);assert.equal(layout.calendarOverflow,0,JSON.stringify({language,day,size,layout}));assert.deepEqual(layout.textOverflow,[],JSON.stringify({language,day,size,layout}));assert(layout.buttonHeight>=44);assert.equal(layout.motion,'static');if(language!=='tr'&&day===3)assert.notEqual(layout.unit,'ipucu kuponu',language);
   report.layouts.push({language,day,size,internalVerticalScroll:layout.internalVerticalScroll});
   if(language==='tr'&&day===3&&size.width===320)await p.screenshot({path:path.join(out,'small-android-320x568.png'),animations:'disabled'});
   }await p.close();}}
@@ -64,7 +64,7 @@ const amounts=[5,10,0,15,20,0,50],coupons=[0,0,1,0,0,1,0];
  await existing.evaluate(()=>{
   document.querySelector('.kdDailyClose').click();
   localStorage.setItem('kd64_shopTheme_emerald','true');
-  kdNavigate('shop');document.querySelector('[data-shop-theme="emerald"]').click();
+  kdNavigate('shop');document.querySelector('[data-shop-section=themes]').click();document.querySelector('[data-shop-theme="emerald"]').click();
   kdSelectLevel(6);kdNavigate('game');kdOnboarding.leave();kdLearning.leave();kdSetPaused(true);
  });
  await existing.clock.runFor(100);
