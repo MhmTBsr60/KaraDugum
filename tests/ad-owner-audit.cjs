@@ -2,8 +2,8 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.png')?'image/png':file.endsWith('.webp')?'image/webp':'text/html');res.end(fs.readFileSync(file));});
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}),errors=[];try{
- async function page(){const p=await browser.newPage({viewport:{width:390,height:844},locale:'tr-TR',reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.addInitScript(()=>{
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}),errors=[],dialogs=[];try{
+ async function page(){const p=await browser.newPage({viewport:{width:390,height:844},locale:'tr-TR',reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>{dialogs.push(d.message());d.accept()});await p.addInitScript(()=>{
   window.adRequests=[];window.acks=[];window.remote={};window.sdkPlayerId='';
   window.KaraNative={upload(){},achievements(){},ackReward:purpose=>acks.push(purpose),
    syncSave(raw){const incoming=JSON.parse(raw),uid=incoming.full.account;remote[uid]={...incoming,full:KdCloudModel.merge(remote[uid]?.full,incoming.full)};kdNativeEvent('cloudSave',remote[uid])},
@@ -27,6 +27,22 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  // Test older APK bridges as well as guest requests before their first account binding.
  await p.evaluate(()=>{delete KaraNative.rewardedAccountRequest;sdkPlayerId='bob'});const legacy=await coins(p),legacyBefore=await wallet(p);assert(legacy.id.startsWith('legacy_'));await deliver(p,legacy);assert.equal((await wallet(p)).coins,legacyBefore.coins+15);
  const guest=await page();await guest.evaluate(()=>{delete KaraNative.rewardedAd;delete KaraNative.rewardedHint});const g=await coins(guest);assert.equal(g.owner,'');const guestBefore=await wallet(guest);await deliver(guest,g);assert.equal((await wallet(guest)).coins,guestBefore.coins+15);await user(guest,'guest_owner');const adopted=await wallet(guest);await deliver(guest,g);assert.deepEqual(await wallet(guest),adopted);await user(guest,'other_owner');const other=await wallet(guest);await deliver(guest,g);assert.deepEqual(await wallet(guest),other,'A guest receipt stays with its first bound account');
+ // A TEST failure with a diagnostic payload must remain a failure, and expose the SDK reason.
+ const failedBefore=await wallet(p);
+ await p.evaluate(()=>{KaraNative.rewardedAccountRequest=(kind,id)=>kdNativeEvent('accountAdUnavailable',{purpose:kind+':'+id,diagnostic:'TEST: UMP 2: network (30s)'});kdNavigate('shop')});
+ await p.locator('[data-shop-ad]').click();
+ assert.deepEqual(await wallet(p),failedBefore);
+ assert(dialogs.at(-1).includes('TEST: UMP 2: network (30s)'),'TEST diagnostic should reach the actual shop failure alert');
+ // An unrelated shop failure must not erase a pending wheel or hint request.
+ await p.evaluate(()=>{localStorage.setItem('kd64_wheelAdPending',JSON.stringify({id:'pending-wheel',date:new Date().toLocaleDateString('en-CA'),at:Date.now()}));window.kdHintAdPending=true;});
+ await p.locator('[data-shop-ad]').click();
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('kd64_wheelAdPending')).id),'pending-wheel');
+ assert.equal(await p.evaluate(()=>kdHintAdPending),true);
+ await p.evaluate(()=>kdNativeEvent('accountAdUnavailable',{purpose:'hint:failed-hint'}));
+ assert.equal(await p.evaluate(()=>kdHintAdPending),false);
+ assert.deepEqual(await wallet(p),failedBefore);
+ await p.evaluate(()=>localStorage.removeItem('kd64_wheelAdPending'));
+
  // Native-start errors must leave the actual shop/hint UI usable and pay nothing.
  await p.evaluate(()=>{KaraNative.rewardedAccountRequest=()=>{throw Error('simulated bridge failure')}});const failedShop=await wallet(p);await p.evaluate(()=>kdNavigate('shop'));await p.locator('[data-shop-ad]').click();assert.deepEqual(await wallet(p),failedShop);
  await guest.evaluate(()=>{KaraNative.rewardedAccountRequest=()=>{throw Error('simulated bridge failure')};kdSelectLevel(1);kdNavigate('game')});await guest.locator('[data-onboard-skip]').click();for(let i=0;i<3;i++)await guest.locator('#hint').click();const failedHint=await wallet(guest);await guest.locator('#hint').click();assert.equal(await guest.evaluate(()=>kdHintAdPending),false);assert.deepEqual(await wallet(guest),failedHint);assert.match(await guest.locator('#status').innerText(),/Reklam başlatılamadı/);

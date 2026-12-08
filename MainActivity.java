@@ -83,6 +83,9 @@ public class MainActivity extends Activity {
     private boolean adsInitializing, adsInitialized, interstitialInProgress;
     private int adGeneration;
     private volatile String uiLanguage = NativeStrings.language(java.util.Locale.getDefault().getLanguage());
+    private final AdLoadGate consentRetryGate = new AdLoadGate();
+    private final AdLoadGate adsInitRetryGate = new AdLoadGate();
+    private String consentFailure = "", rewardedFailure = "", adsInitFailure = "";
     private final AdLoadGate rewardedLoadGate = new AdLoadGate();
     private final AdLoadGate interstitialLoadGate = new AdLoadGate();
     private android.app.Dialog privacyDialog;
@@ -223,6 +226,8 @@ public class MainActivity extends Activity {
         if (!audienceAnswered || selected.band() != audience.band()) {
             discardLoadedAds();
             if (consentGate != null) { consentGate.destroy(); consentGate = null; }
+            consentRetryGate.loaded(); rewardedLoadGate.loaded(); interstitialLoadGate.loaded();
+            consentFailure = ""; rewardedFailure = "";
             authGeneration++; signedIn = false; currentPlayerId = "";
             checkingSignIn = false; manualSigningIn = false;
             pendingInteractiveLogin = false;
@@ -274,8 +279,7 @@ public class MainActivity extends Activity {
             else if (pendingInteractiveLogin) { pendingInteractiveLogin = false; signIn(); }
             else checkSignIn();
         }
-        if (audience.allowAds() && consentGate == null) initializeConsent();
-        else if (adsAllowed()) initializeAds();
+        if (audience.allowAds()) initializeConsent();
         sendAudienceState();
     }
     private void prepareGamesLifecycle() {
@@ -295,23 +299,28 @@ public class MainActivity extends Activity {
         }
     }
     private void initializeConsent() {
-        if (!audience.allowAds()) return;
+        if (!audience.allowAds() || audienceDialog != null || gamesStartupPending || isFinishing() || isDestroyed()) return;
+        if (consentGate != null) {
+            if (adsAllowed()) initializeAds();
+            else if (consentRetryGate.canAttempt(android.os.SystemClock.elapsedRealtime())) consentGate.retry();
+            return;
+        }
         final ConsentInformation information = UserMessagingPlatform.getConsentInformation(this);
         consentGate = new AdConsentGate(new AdConsentGate.Driver() {
             @Override public void update(Runnable success, AdConsentGate.Completion failure) {
                 information.requestConsentInfoUpdate(MainActivity.this, new ConsentRequestParameters.Builder()
                     .setTagForUnderAgeOfConsent(audience.restrictedAds()).build(),
-                    success::run, error -> failure.complete(error.getMessage()));
+                    success::run, error -> failure.complete("UMP " + error.getErrorCode() + ": " + error.getMessage()));
             }
             @Override public void requiredForm(AdConsentGate.Completion completion) {
                 // Child requests were tagged in the SDK update; never ask them for adult consent.
                 if (audience.restrictedAds()) { completion.complete(null); return; }
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(MainActivity.this,
-                    error -> completion.complete(error == null ? null : error.getMessage()));
+                    error -> completion.complete(error == null ? null : "UMP " + error.getErrorCode() + ": " + error.getMessage()));
             }
             @Override public void optionsForm(AdConsentGate.Completion completion) {
                 UserMessagingPlatform.showPrivacyOptionsForm(MainActivity.this,
-                    error -> completion.complete(error == null ? null : error.getMessage()));
+                    error -> completion.complete(error == null ? null : "UMP " + error.getErrorCode() + ": " + error.getMessage()));
             }
             @Override public boolean canRequestAds() { return information.canRequestAds(); }
             @Override public boolean privacyRequired() {
@@ -329,9 +338,17 @@ public class MainActivity extends Activity {
                     send("adReady", "false");
                 }
                 sendPrivacyState();
-                if (allowed) initializeAds();
+                if (allowed) {
+                    consentFailure = "";
+                    consentRetryGate.loaded();
+                    initializeAds();
+                }
             }
-            @Override public void failed(String message) { Log.w(TAG, "Consent: " + message); }
+            @Override public void failed(String message) {
+                consentFailure = message;
+                consentRetryGate.failed(android.os.SystemClock.elapsedRealtime());
+                Log.w(TAG, "Consent: " + message);
+            }
         });
         consentGate.start();
     }
@@ -341,17 +358,28 @@ public class MainActivity extends Activity {
     private void initializeAds() {
         if (!adsAllowed()) return;
         if (adsInitialized) { loadRewarded(); loadInterstitial(); return; }
-        if (adsInitializing) return;
+        if (adsInitializing || !adsInitRetryGate.canAttempt(android.os.SystemClock.elapsedRealtime())) return;
         adsInitializing = true;
         sendAudienceState();
-        MobileAds.initialize(this, status -> runOnUiThread(() -> {
-            if (isFinishing() || isDestroyed()) return;
+        try {
+            MobileAds.initialize(this, status -> runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                adsInitializing = false;
+                adsInitialized = true;
+                adsInitFailure = "";
+                adsInitRetryGate.loaded();
+                Log.i(TAG, "Mobile Ads initialization callback received");
+                sendAudienceState();
+                loadRewarded();
+                loadInterstitial();
+            }));
+        } catch (RuntimeException failure) {
             adsInitializing = false;
-            adsInitialized = true;
+            adsInitFailure = failure.getClass().getSimpleName();
+            adsInitRetryGate.failed(android.os.SystemClock.elapsedRealtime());
+            Log.w(TAG, "Mobile Ads initialization failed", failure);
             sendAudienceState();
-            loadRewarded();
-            loadInterstitial();
-        }));
+        }
     }
     private void sendPrivacyState() {
         try {
@@ -835,8 +863,37 @@ public class MainActivity extends Activity {
         if(pendingSave!=null) { String next=pendingSave; pendingSave=null; syncSave(next); }
     }
     private void rewardUnavailable(String purpose) {
+        rewardUnavailable(purpose, "BUSY");
+    }
+    private void rewardUnavailable(String purpose, String reason) {
+        Log.w(TAG, "Rewarded unavailable: " + reason);
+        if (BuildConfig.ADS_TEST_MODE)
+            Toast.makeText(this, "TEST reklam: " + reason, Toast.LENGTH_LONG).show();
         if (purpose.startsWith("double:")) send("doubleAdUnavailable", JSONObject.quote(purpose.substring(7)));
-        else send("adUnavailable", "null");
+        else if (purpose.startsWith("wheel:")) send("wheelAdUnavailable", JSONObject.quote(purpose.substring(6)));
+        else if (purpose.startsWith("coins:") || purpose.startsWith("hint:")) {
+            try {
+                JSONObject data = new JSONObject();
+                data.put("purpose", purpose);
+                if (BuildConfig.ADS_TEST_MODE) data.put("diagnostic", "TEST: " + reason);
+                send("accountAdUnavailable", data.toString());
+            } catch (Exception failure) { Log.w(TAG, "Reward failure payload", failure); }
+        } else send("adUnavailable", BuildConfig.ADS_TEST_MODE ? JSONObject.quote("TEST: " + reason) : "null");
+    }
+    private String rewardedUnavailableReason() {
+        if (!audience.allowAds() || audienceDialog != null) return "AGE";
+        if (gamesStartupPending) return "GAMES_STARTUP";
+        if (consentGate == null) return "UMP_NOT_STARTED";
+        if (consentGate.busy()) return "UMP_PENDING";
+        if (!consentGate.canRequestAds()) {
+            long remaining = consentRetryGate.remainingMs(android.os.SystemClock.elapsedRealtime());
+            return consentFailure.isEmpty() ? "UMP_NOT_ALLOWED" : consentFailure + " (" + ((remaining + 999) / 1000) + "s)";
+        }
+        if (interstitialInProgress || rewardedInProgress) return "BUSY";
+        if (!adsInitialized) return adsInitFailure.isEmpty() ? "SDK_INITIALIZING" : "SDK_INIT " + adsInitFailure;
+        if (rewardedLoading) return "LOADING";
+        long remaining = rewardedLoadGate.remainingMs(android.os.SystemClock.elapsedRealtime());
+        return remaining > 0 ? rewardedFailure + " (" + ((remaining + 999) / 1000) + "s)" : "NOT_READY";
     }
     private void sendEarnedReward(String purpose,String owner) {
         if(purpose.startsWith("coins:")||purpose.startsWith("hint:")) {
@@ -918,19 +975,40 @@ public class MainActivity extends Activity {
         if (!adsAllowed() || !adsInitialized || rewardedLoading || rewardedInProgress || interstitialInProgress || rewardedAd != null || !rewardedLoadGate.canAttempt(android.os.SystemClock.elapsedRealtime())) return;
         final int generation = adGeneration;
         rewardedLoading = true;
-        RewardedAd.load(this, BuildConfig.REWARDED_AD_UNIT_ID, createAdRequest(), new RewardedAdLoadCallback() {
-            @Override public void onAdLoaded(RewardedAd ad) { if (generation != adGeneration || !adsAllowed()) return; rewardedLoadGate.loaded(); rewardedLoading = false; rewardedAd = ad; send("adReady", "true"); }
-            @Override public void onAdFailedToLoad(LoadAdError error) { if (generation != adGeneration || !adsAllowed()) return; rewardedLoadGate.failed(android.os.SystemClock.elapsedRealtime()); rewardedLoading = false; rewardedAd = null; send("adReady", "false"); Log.w(TAG, "Rewarded load: " + error); }
-        });
+        try {
+            RewardedAd.load(this, BuildConfig.REWARDED_AD_UNIT_ID, createAdRequest(), new RewardedAdLoadCallback() {
+                @Override public void onAdLoaded(RewardedAd ad) {
+                    if (generation != adGeneration || !adsAllowed()) return;
+                    rewardedLoadGate.loaded(); rewardedLoading = false; rewardedAd = ad; rewardedFailure = "";
+                    send("adReady", "true");
+                    Log.i(TAG, "Rewarded ad loaded");
+                }
+                @Override public void onAdFailedToLoad(LoadAdError error) {
+                    if (generation != adGeneration || !adsAllowed()) return;
+                    rewardedLoadFailed(error.getDomain() + "/" + error.getCode() + ": " + error.getMessage());
+                }
+            });
+        } catch (RuntimeException failure) {
+            if (generation == adGeneration) rewardedLoadFailed(failure.getClass().getSimpleName());
+        }
+    }
+    private void rewardedLoadFailed(String message) {
+        rewardedLoadGate.failed(android.os.SystemClock.elapsedRealtime());
+        rewardedLoading = false; rewardedAd = null; rewardedFailure = message;
+        send("adReady", "false");
+        Log.w(TAG, "Rewarded load: " + message);
     }
     private void showRewarded() {
         final String purpose = rewardPurpose.equals("coins")||rewardPurpose.equals("hint") ? rewardPurpose+":"+java.util.UUID.randomUUID().toString() : rewardPurpose;
         showRewarded(purpose, currentPlayerId);
     }
     private void showRewarded(final String purpose, final String rewardOwner) {
-        if (rewardedInProgress) return;
-        if (!adsAllowed() || !adsInitialized || interstitialInProgress) { rewardUnavailable(purpose); return; }
-        if (rewardedAd == null) { rewardUnavailable(purpose); loadRewarded(); return; }
+        if (rewardedInProgress) { rewardUnavailable(purpose); return; }
+        if (!adsAllowed() || !adsInitialized || interstitialInProgress || rewardedAd == null) {
+            rewardUnavailable(purpose, rewardedUnavailableReason());
+            initializeConsent();
+            return;
+        }
         rewardedInProgress = true; sendAudienceState();
         RewardedAd ad = rewardedAd;
         rewardedAd = null;
@@ -941,10 +1019,10 @@ public class MainActivity extends Activity {
             @Override public void onAdDismissedFullScreenContent() {
                 adCadence.fullScreenShown(android.os.SystemClock.elapsedRealtime());
                 rewardedInProgress = false; sendAudienceState();
-                if (!rewardEarned[0]) rewardUnavailable(purpose);
+                if (!rewardEarned[0]) rewardUnavailable(purpose, "CANCELLED");
                 loadRewarded();
             }
-            @Override public void onAdFailedToShowFullScreenContent(AdError error) { rewardedInProgress = false; sendAudienceState(); rewardUnavailable(purpose); loadRewarded(); }
+            @Override public void onAdFailedToShowFullScreenContent(AdError error) { rewardedInProgress = false; sendAudienceState(); rewardUnavailable(purpose, "SHOW " + error.getDomain() + "/" + error.getCode()); loadRewarded(); }
         });
         try {
             ad.show(this, reward -> {
@@ -955,7 +1033,7 @@ public class MainActivity extends Activity {
         } catch (RuntimeException error) {
             rewardedInProgress = false; sendAudienceState();
             Log.e(TAG, "Rewarded display failed", error);
-            rewardUnavailable(purpose);
+            rewardUnavailable(purpose, "SHOW " + error.getClass().getSimpleName());
             loadRewarded();
         }
     }
@@ -963,10 +1041,18 @@ public class MainActivity extends Activity {
         if (!audience.allowInterstitials() || !adsAllowed() || !adsInitialized || interstitialLoading || interstitialInProgress || rewardedInProgress || interstitialAd != null || !interstitialLoadGate.canAttempt(android.os.SystemClock.elapsedRealtime())) return;
         final int generation = adGeneration;
         interstitialLoading = true;
-        InterstitialAd.load(this, BuildConfig.INTERSTITIAL_AD_UNIT_ID, createAdRequest(), new InterstitialAdLoadCallback() {
-            @Override public void onAdLoaded(InterstitialAd ad) { if (generation != adGeneration || !adsAllowed()) return; interstitialLoadGate.loaded(); interstitialLoading = false; interstitialAd = ad; }
-            @Override public void onAdFailedToLoad(LoadAdError error) { if (generation != adGeneration || !adsAllowed()) return; interstitialLoadGate.failed(android.os.SystemClock.elapsedRealtime()); interstitialLoading = false; interstitialAd = null; Log.w(TAG, "Interstitial load: " + error); }
-        });
+        try {
+            InterstitialAd.load(this, BuildConfig.INTERSTITIAL_AD_UNIT_ID, createAdRequest(), new InterstitialAdLoadCallback() {
+                @Override public void onAdLoaded(InterstitialAd ad) { if (generation != adGeneration || !adsAllowed()) return; interstitialLoadGate.loaded(); interstitialLoading = false; interstitialAd = ad; }
+                @Override public void onAdFailedToLoad(LoadAdError error) { if (generation != adGeneration || !adsAllowed()) return; interstitialLoadGate.failed(android.os.SystemClock.elapsedRealtime()); interstitialLoading = false; interstitialAd = null; Log.w(TAG, "Interstitial load: " + error.getDomain() + "/" + error.getCode() + ": " + error.getMessage()); }
+            });
+        } catch (RuntimeException failure) {
+            if (generation == adGeneration) {
+                interstitialLoadGate.failed(android.os.SystemClock.elapsedRealtime());
+                interstitialLoading = false; interstitialAd = null;
+                Log.w(TAG, "Interstitial load threw", failure);
+            }
+        }
     }
     private void onLevelCompletedForAds(int level) {
         if (level < 3 || level > 300) return;

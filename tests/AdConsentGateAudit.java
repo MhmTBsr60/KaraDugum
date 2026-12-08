@@ -58,6 +58,28 @@ public final class AdConsentGateAudit {
             offline.failure.complete("offline");
             check(g.canRequestAds()==cached && !g.busy(), "Update failure honors only SDK cached permission");
         }
+        // Reproduce the 124 startup failure and retry within the same Activity.
+        Driver retry = new Driver(); Observer retryObserver = new Observer();
+        AdConsentGate retryGate = new AdConsentGate(retry, retryObserver);
+        retryGate.start();
+        Runnable staleSuccess = retry.success;
+        AdConsentGate.Completion staleFailure = retry.failure;
+        retry.failure.complete("UMP 2: network");
+        check(!retryGate.canRequestAds() && !retryGate.busy(), "Failed first update blocks ads");
+        check(retryGate.retry() && retry.updates == 2 && !retryGate.retry(), "Exactly one retry after failure");
+        staleSuccess.run(); staleFailure.complete("late");
+        check(retryGate.busy() && retry.forms == 0, "Old update callbacks cannot finish or authorize retry");
+        retry.success.run(); retry.form.complete("UMP 4: form timeout");
+        AdConsentGate.Completion staleForm = retry.form;
+        check(!retryGate.canRequestAds() && retryGate.retry(), "Failed required form can recover");
+        retry.success.run(); staleForm.complete(null);
+        check(retryGate.busy() && !retryGate.canRequestAds(), "Old form callback cannot finish retry");
+        retry.allowed = true; retry.form.complete(null);
+        check(retryGate.canRequestAds() && !retryGate.retry(), "Retry requires actual SDK authorization");
+        Driver denied = new Driver(); AdConsentGate deniedGate = new AdConsentGate(denied, new Observer());
+        deniedGate.start(); denied.success.run(); denied.form.complete(null);
+        check(!deniedGate.canRequestAds() && !deniedGate.retry(), "Successful SDK response without authorization is respected");
+
         Driver outside = new Driver(); Observer outsideObserver = new Observer();
         AdConsentGate outsideGate = new AdConsentGate(outside,outsideObserver); outsideGate.start(); outside.success.run(); outside.allowed=true; outside.form.complete(null);
         check(outsideGate.canRequestAds() && !outsideGate.privacyRequired() && !outsideGate.openOptions(), "No unnecessary options entry point outside required regions");

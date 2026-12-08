@@ -1152,7 +1152,7 @@ window.kdNativeEvent=function(event,payload){
    }
   }catch(e){console.error('Reklam ödülü',e)}return;
  }
- if(event==='adUnavailable'){window.kdHintAdPending=false;pending=null;window.kdRefreshWinRewards();alert('Reklam şu anda hazır değil.');return}
+ if(event==='adUnavailable'){window.kdHintAdPending=false;pending=null;window.kdRefreshWinRewards();const message='Reklam şu anda hazır değil.';alert(typeof payload==='string'&&payload.startsWith('TEST: ')?(window.kdTranslate?.(message)||message)+'\n'+payload:message);return}
  if(typeof original==='function')return original.apply(this,arguments);
 };
 })();</script><script src="reward-receipts.js"></script><style id="kd-reward-badge-style">

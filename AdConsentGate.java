@@ -16,8 +16,8 @@ public final class AdConsentGate {
     }
     private final Driver driver;
     private final Observer observer;
-    private boolean started, destroyed, allowed, required;
-    private int optionsSequence;
+    private boolean started, destroyed, allowed, required, retryable;
+    private int optionsSequence, updateSequence;
     private int phase; // 0: idle, 1: info update, 2: required form, 3: options form
 
     public AdConsentGate(Driver driver, Observer observer) {
@@ -33,17 +33,29 @@ public final class AdConsentGate {
     public void start() {
         if (started || destroyed) return;
         started = true;
+        update();
+    }
+
+    /** A failed first visit can recover without restarting or inventing consent. */
+    public boolean retry() {
+        if (destroyed || !started || phase != 0 || !retryable || canRequestAds()) return false;
+        update();
+        return true;
+    }
+    private void update() {
+        retryable = false;
+        final int sequence = ++updateSequence;
         phase = 1;
         publish();
         try {
             driver.update(() -> {
-                if (destroyed || phase != 1) return;
+                if (destroyed || phase != 1 || sequence != updateSequence) return;
                 required = driver.privacyRequired();
                 phase = 2;
                 publish();
-                try { driver.requiredForm(error -> finish(2, error)); }
+                try { driver.requiredForm(error -> { if (sequence == updateSequence) finish(2, error); }); }
                 catch (RuntimeException error) { finish(2, error.getMessage()); }
-            }, error -> finish(1, error));
+            }, error -> { if (sequence == updateSequence) finish(1, error); });
         } catch (RuntimeException error) { finish(1, error.getMessage()); }
     }
     public boolean openOptions() {
@@ -61,6 +73,7 @@ public final class AdConsentGate {
         allowed = driver.canRequestAds();
         required = driver.privacyRequired();
         phase = 0;
+        retryable = error != null && !allowed;
         if (error != null) observer.failed(error);
         publish();
     }

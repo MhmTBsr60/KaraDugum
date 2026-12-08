@@ -221,6 +221,14 @@ function creditFor(owner,key,delta,points=null){if(!owner||owner===uid){const ex
 function statusCard(){return `<section class="kdCloudStatus" role="status"><strong>☁ BULUT KAYDI</strong><span>${status}</span><small>${lastSync?'Son eşitleme: '+new Date(lastSync).toLocaleString():'Google hesabınla eşitle.'}</small><button data-cloud-sync="1" ${uid&&window.kdSignedIn&&navigator.onLine!==false?'':'disabled'}>ŞİMDİ EŞİTLE</button></section>`;}
 function renderStatus(){const card=document.querySelector('.kdCloudStatus');if(card){const host=document.createElement('div');host.innerHTML=statusCard();card.replaceWith(host.firstElementChild);}}
 function bind(){const previous=window.kdNativeEvent;window.kdNativeEvent=function(event,payload){if(event==='user'&&payload?.uid){activate(payload.uid);awaitingOwner=false;reconnectNeeded=false;clearTimeout(reconnectTimer);}else if(event==='user'&&!payload){awaitingOwner=false;status='Çevrimdışı: değişiklikler cihazda korunuyor.';renderStatus();}if(event==='cloudSave'&&payload){try{const remote=typeof payload==='string'?JSON.parse(payload):payload;if(remote.full){if(remote.full.account!==uid)return;if(receive(remote.full)&&remote.recoverySlot===true){status='Güvenli bulut kaydı güncel; eski kayıt korundu.';renderStatus();}}}catch(e){status='Bulut kayıt okunamadı; yerel kayıt korundu.';renderStatus();return;}}
+if(event==='accountAdUnavailable'){
+ const purpose=String(payload?.purpose||'');
+ if(!/^(coins|hint):[a-zA-Z0-9_-]{1,100}$/.test(purpose))return;
+ if(purpose.startsWith('hint:'))window.kdHintAdPending=false;
+ const message='Reklam şu anda hazır değil.';
+ alert(typeof payload?.diagnostic==='string'&&payload.diagnostic.startsWith('TEST: ')?(window.kdTranslate?.(message)||message)+'\n'+payload.diagnostic:message);
+ return;
+}
 if(event==='accountAdReward'){const [kind]=String(payload?.purpose||'').split(':');if(['coins','hint'].includes(kind)&&typeof payload.purpose==='string'){const owners=read('kdCloud_rewardOwners',{}),rewardOwner=owners[payload.purpose]||payload.owner||uid||'guest';owners[payload.purpose]=rewardOwner;put('kdCloud_rewardOwners',owners);const delta=kind==='coins'?{coins:15}:{hintCoupons:1};if(model){if(!creditFor(rewardOwner==='guest'?uid:rewardOwner,'ad:'+payload.purpose,delta))return;window.KaraNative?.ackReward?.(payload.purpose);if(kind==='hint'&&rewardOwner===uid)window.kdHintAdPending=false;window.kdRefreshEconomy?.();window.kdCloudSync?.();return;}if(rewardOwner!=='guest')return;guestReward(payload.purpose,kind);window.KaraNative?.ackReward?.(payload.purpose);return;}}
 if(event==='adReward'&&model&&(payload==='coins'||payload==='hint'))return;
 if(event==='error'&&status.includes('eşitleniyor')){status='Eşitleme bekliyor; yerel kayıt korundu.';renderStatus();}const result=previous?.apply(this,arguments);if(event==='cloudSave'&&model)window.kdRestoreCloudBoard?.();return result;};}

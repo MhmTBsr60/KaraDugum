@@ -8,6 +8,7 @@ public final class AdLoadGateAudit {
         AdLoadGate video = new AdLoadGate(), transition = new AdLoadGate();
         check(video.canAttempt(1000), "Initial request is allowed");
         video.failed(1000);
+        check(video.remainingMs(1000)==30000 && video.remainingMs(30999)==1 && video.remainingMs(31000)==0, "Remaining retry time is monotonic and nonnegative");
         for (int i = 0; i < 30000; i++) check(!video.canAttempt(1000 + i), "Repeated events must not spam requests");
         check(video.canAttempt(31000), "A foreground event can recover after initial failure");
         check(transition.canAttempt(1000), "Ad formats have independent failure state");

@@ -35,3 +35,13 @@ console.log('PASS: explicit test/live ad builds; absent/malformed/sample/wrong-p
 const configureBody=java.slice(java.indexOf('private void configureAudienceAds()'),java.indexOf('private AdRequest createAdRequest()'));
 assert.equal((configureBody.match(/setMaxAdContentRating/g)||[]).length,1);
 assert(configureBody.indexOf('setMaxAdContentRating')<configureBody.indexOf('if (audience.restrictedAds())'),'G cap must apply to adult and restricted requests');
+
+// Recovery must still respect the original permission gate and keep reward delivery inside the SDK earned callback.
+assert(java.includes('consentRetryGate.canAttempt(android.os.SystemClock.elapsedRealtime())) consentGate.retry()'));
+assert(java.includes('error.getDomain() + "/" + error.getCode()'));
+assert(java.includes('else if (purpose.startsWith("wheel:")) send("wheelAdUnavailable"'));
+const show=java.slice(java.indexOf('private void showRewarded(final String purpose, final String rewardOwner)'),java.indexOf('private void loadInterstitial()'));
+assert.equal((show.match(/recordReward\(/g)||[]).length,1);
+assert(show.includes('ad.show(this, reward -> {'));
+assert(show.includes('if (rewardEarned[0]) return;'));
+assert(show.includes('if (!rewardEarned[0]) rewardUnavailable(purpose, "CANCELLED")'));

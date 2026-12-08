@@ -8,6 +8,7 @@ public final class AdLoadGate {
     private long delay = INITIAL_DELAY_MS;
 
     public boolean canAttempt(long now) { return now >= retryAfter; }
+    public long remainingMs(long now) { return Math.max(0, retryAfter - now); }
     public void failed(long now) {
         retryAfter = now + delay;
         delay = Math.min(MAX_DELAY_MS, delay * 2);
