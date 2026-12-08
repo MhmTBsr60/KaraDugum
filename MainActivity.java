@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private boolean rewardedInProgress = false;
     private boolean rewardedLoading = false;
     private WebView view;
+    private PlayReviewController playReview;
     private TapLightOverlay tapLightOverlay;
     private volatile String tapLightDebug = "{}";
     private boolean backHandling = false;
@@ -985,7 +986,36 @@ public class MainActivity extends Activity {
         try { ad.show(this); }
         catch (RuntimeException e) { interstitialInProgress = false; sendAudienceState(); Log.w(TAG,"Interstitial display failed",e); loadInterstitial(); }
     }
+    private boolean reviewAdult() {
+        return audienceAnswered && audience.band() == AudiencePolicy.Band.ADULT;
+    }
+    private boolean reviewSafe() {
+        return reviewAdult() && uiFeedbackForeground && view != null && view.hasWindowFocus()
+            && !audienceOptionsBusy() && !manualSigningIn && !checkingSignIn && !pendingInteractiveLogin && !backHandling;
+    }
+    private PlayReviewController reviewController() {
+        if (playReview == null) playReview = new PlayReviewController(this, () -> view, this::reviewSafe);
+        return playReview;
+    }
+    private void openStoreListing() {
+        if (isFinishing() || isDestroyed()) return;
+        try {
+            Intent store = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.orynexa.karadugum"));
+            store.setPackage("com.android.vending");
+            startActivity(store);
+        } catch (RuntimeException unavailable) {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.orynexa.karadugum"))); }
+            catch (RuntimeException ignored) { /* no store/browser available */ }
+        }
+    }
     public class Bridge {
+        @JavascriptInterface public void recordReviewCompletion(int level) {
+            runOnUiThread(() -> { if (reviewAdult() && !isFinishing() && !isDestroyed()) reviewController().recordNewLevel(level); });
+        }
+        @JavascriptInterface public void requestAutoReview() {
+            runOnUiThread(() -> { if (reviewSafe()) reviewController().maybeRequest(); });
+        }
+        @JavascriptInterface public void openReviewStore() { runOnUiThread(() -> openStoreListing()); }
         @JavascriptInterface public String appVersion() { return BuildConfig.VERSION_NAME; }
         @JavascriptInterface public boolean feedbackAudioAllowed() {
             AudioManager manager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);

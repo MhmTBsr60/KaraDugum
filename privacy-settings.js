@@ -32,7 +32,7 @@ window.kdNativeEvent=function(event,payload){
   if(payload&&typeof payload.band==='string'&&Object.hasOwn(bandLabels,payload.band)&&typeof payload.accountsAllowed==='boolean'&&typeof payload.busy==='boolean'&&(!payload.accountsAllowed||payload.band==='adult')){
    const changed=!audience.received||audience.band!==payload.band||audience.accountsAllowed!==payload.accountsAllowed||audience.busy!==payload.busy;
    audience.received=true;audience.band=payload.band;audience.accountsAllowed=payload.accountsAllowed;audience.busy=payload.busy;
-   refresh();if(changed)window.kdRefreshAccountViews?.();
+   refresh();if(changed){window.kdRefreshAccountViews?.();window.kdReview?.schedule();}
   }
   return;
  }
@@ -42,7 +42,7 @@ window.kdNativeEvent=function(event,payload){
    state.required=payload.required;state.busy=payload.busy;state.formOpen=payload.formOpen===true;
    window.kdAdPrivacyBusy=state.formOpen;
    if(previousForm!==state.formOpen)window.kdSetPaused?.(state.formOpen||document.hidden||!!window.kdAppBackground||document.getElementById('kdGame')?.hidden);
-   refresh();
+   refresh();if(previousForm!==state.formOpen)window.kdReview?.schedule();
   }
   return;
  }

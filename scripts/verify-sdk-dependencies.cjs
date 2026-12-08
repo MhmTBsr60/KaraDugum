@@ -8,7 +8,8 @@ const SDK_PINS = Object.freeze({
   'androidx.fragment:fragment': '1.9.1',
   'com.google.android.ump:user-messaging-platform': '4.0.0',
   'com.google.android.gms:play-services-ads': '25.5.0',
-  'com.google.android.gms:play-services-games-v2': '22.1.0'
+  'com.google.android.gms:play-services-games-v2': '22.1.0',
+  'com.google.android.play:review': '2.0.2'
 });
 const RELEASE = Object.freeze({
   applicationId: 'com.orynexa.karadugum',

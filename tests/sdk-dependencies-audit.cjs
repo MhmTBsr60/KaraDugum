@@ -31,7 +31,7 @@ function rejects(edit, pattern) {
 const accepted = fixture();
 const original = JSON.stringify(accepted);
 const summary = verify(accepted);
-assert.equal(summary.moduleCount, 5);
+assert.equal(summary.moduleCount, 6);
 assert.equal(summary.edgeCount, 2);
 assert.equal(summary.versionName, '6.50');
 assert.equal(summary.versionCode, 110);
