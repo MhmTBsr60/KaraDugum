@@ -1,0 +1,179 @@
+/* Approved A gameplay atmosphere, cut from the original PNG. The five other
+   themes retain their own existing stone/pipe/frame colours. */
+html[data-kd-theme="gold"] #kdGame {
+ background:#081727 url('assets/gameplay-a/game-texture.webp') center/100% auto repeat;
+}
+html[data-kd-theme="gold"] #kdGame::before {
+ inset:0;z-index:-1;border:0;border-radius:0;box-shadow:none;
+ background:url('assets/gameplay-a/game-top.webp') top center/76% 19px no-repeat,
+ url('assets/gameplay-a/game-floor.webp') bottom center/100% 26px no-repeat,
+ url('assets/gameplay-a/game-left.webp') left center/13% 100% no-repeat,
+ url('assets/gameplay-a/game-right.webp') right center/13% 100% no-repeat;
+ opacity:1;pointer-events:none;
+}
+html[data-kd-theme="gold"] #kdGame>.kdTop {background:none;gap:4px;padding-inline:12px}
+html[data-kd-theme="gold"] #kdGame>.kdTop .kdBack {border:1px solid #bd944c;background:#061827;border-radius:10px;color:#ffe8ad}
+html[data-kd-theme] #kdGame>.kdTop .kdTitle {min-width:0;line-height:1.18;text-align:center;overflow-wrap:anywhere;letter-spacing:0}
+html[data-kd-theme="gold"] #kdGame main>.stats .stat {background:linear-gradient(155deg,#0a2234,#061421);border:1px solid #cb9d53;border-radius:12px;box-shadow:inset 0 0 1px #e5ca96}
+html[data-kd-theme="gold"] #kdGame #kdModeRule {background:#091d2d!important;border-color:#c29b58!important}
+html[data-kd-theme="gold"] #kdGame #board {background:#09121a;border-color:#b78f4a!important;box-shadow:none}
+html[data-kd-theme="gold"] #kdGame #board>.kdBoardOrnament {
+ inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);box-sizing:border-box;
+ border:8px solid transparent;border-image:url('assets/gameplay-a/game-board-frame.webp') 36 24 36 24 stretch;
+ opacity:1;pointer-events:none;
+}
+html[data-kd-theme="gold"] #kdGame #board>.kdBoardOrnament>*{visibility:hidden}
+html[data-kd-theme="gold"] #kdGame main>.kdGameActions button {
+ color:#ffe9be;background:transparent url('assets/gameplay-a/game-blue-button.webp') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important
+}
+html[data-kd-theme="gold"] #kdGame main>.kdGameActions :is(#hint,#new) {color:#261805;background-image:url('assets/gameplay-a/game-gold-button.webp')!important}
+html[data-kd-theme="gold"] #kdGame .kdGameActions #hint::before {background-image:url('assets/gameplay-a/game-bulb.webp');filter:none}
+html[data-kd-theme="gold"] #kdGame main>.status {color:#ffdd99;text-shadow:0 1px 2px #000}
+@media (orientation:landscape) and (max-height:550px) {
+ html[data-kd-theme="gold"] #kdGame::before {background-size:76% 15px,100% 19px,8% 100%,8% 100%}
+}
+
+/* The original A result decoration is separated into header, side columns,
+   footer, star, five value plaques, condition frame and action surfaces.
+   All dynamic fields remain live HTML. Daily challenge and timeout dialogs
+   are intentionally unaffected. */
+html body #modal.kdWinModal:has(.kdWinApprovedA) {padding:4px!important}
+html body #modal.kdWinModal .dialog:has(.kdWinApprovedA) {
+ width:min(100%,440px);max-height:100%!important;padding:0!important;overflow:hidden!important;
+ border:0;border-radius:0;box-shadow:none;background:transparent;container-type:inline-size;
+}
+#modal.kdWinModal .kdWinApprovedA {
+ --win-side:10.8%; --win-header:clamp(70px,32cqw,126px);--win-footer:clamp(26px,14cqw,53px);
+ box-sizing:border-box;position:relative;width:100%;max-height:calc(var(--kd-available-height) - 8px);
+ display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:0 var(--win-side)!important;
+ background:url('assets/gameplay-a/win-side-left.webp') left center/12.4% 100% no-repeat,
+ url('assets/gameplay-a/win-side-right.webp') right center/12.4% 100% no-repeat,
+ #0b1929 url('assets/gameplay-a/win-texture.webp') center/76% auto repeat-y;
+ color:#ffe8b5;overflow:hidden;direction:ltr;
+}
+.kdWinApprovedA .kdWinAHeader,.kdWinApprovedA .kdWinAFooter {
+ margin-inline:calc(-1 * var(--win-side) / (1 - .216));flex:none;
+ background:center/100% 100% no-repeat;pointer-events:none;
+}
+.kdWinApprovedA .kdWinAHeader {height:var(--win-header);background-image:url('assets/gameplay-a/win-header.webp')}
+.kdWinApprovedA .kdWinAFooter {height:var(--win-footer);background-image:url('assets/gameplay-a/win-footer.webp')}
+#modal.kdWinModal .kdWinApprovedA .kdWinClose {
+ top:calc(var(--win-header)*.39 - 22px)!important;right:calc(8% - 22px)!important;
+ min-width:44px;min-height:44px;width:44px;height:44px;line-height:44px;color:transparent;border:0;background:transparent;box-shadow:none;
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinHeading {
+ flex:none;margin:0!important;padding:0 3px!important;line-height:1.1!important;
+ color:#ffe5aa;font:700 clamp(15px,6.0cqw,27px)/1.1 Georgia,serif!important;overflow-wrap:anywhere;
+ letter-spacing:0;text-shadow:0 2px 4px #000;
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinStars {
+ display:flex;align-items:center;justify-content:center;gap:4px;height:clamp(38px,20cqw,80px);flex:none;
+ margin:0;filter:none;padding-inline:8%;background:url('assets/gameplay-a/win-laurel-left.webp') left center/10% 100% no-repeat,
+ url('assets/gameplay-a/win-laurel-right.webp') right center/10% 100% no-repeat;
+}
+.kdWinApprovedA .kdWinStars span {display:block;width:30%;height:100%;font-size:0!important;background:url('assets/gameplay-a/win-star.webp') center/contain no-repeat;color:transparent}
+.kdWinApprovedA .kdWinStars .off {filter:grayscale(1) brightness(.42)}
+#modal.kdWinModal .kdWinApprovedA .kdWinRibbon {
+ flex:none;align-self:center;display:grid;place-items:center;width:70%;min-height:25px;height:clamp(25px,10cqw,42px);
+ background:url('assets/gameplay-a/win-ribbon.webp') center/100% 100% no-repeat;
+ border:0;transform:none;margin:0;padding:1px 8%;font:700 clamp(11px,4.6cqw,19px)/1.05 Georgia,serif;overflow-wrap:anywhere;
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinStats {grid-template-columns:repeat(5,minmax(0,1fr));flex:none;gap:2px;margin:0}
+#modal.kdWinModal .kdWinApprovedA .kdWinStat {
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:64px;
+ height:clamp(64px,24cqw,105px);padding:0 4% 8%!important;background:transparent center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;
+}
+.kdWinApprovedA .kdWinStat:nth-child(1){background-image:url('assets/gameplay-a/win-stat-score.webp')!important}
+.kdWinApprovedA .kdWinStat:nth-child(2){background-image:url('assets/gameplay-a/win-stat-moves.webp')!important}
+.kdWinApprovedA .kdWinStat:nth-child(3){background-image:url('assets/gameplay-a/win-stat-time.webp')!important}
+.kdWinApprovedA .kdWinStat:nth-child(4){background-image:url('assets/gameplay-a/win-stat-xp.webp')!important}
+.kdWinApprovedA .kdWinStat:nth-child(5){background-image:url('assets/gameplay-a/win-stat-crystal.webp')!important}
+.kdWinApprovedA .kdWinStat i {display:none}
+#modal.kdWinModal .kdWinApprovedA .kdWinStat strong {display:block;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;font:700 clamp(9px,3.25cqw,15px)/1.02 system-ui;color:#fff3d7}
+#modal.kdWinModal .kdWinApprovedA .kdWinStat small {margin:1px 0 0;color:#f7dfb3;font:600 clamp(7px,2.2cqw,10px)/1.05 system-ui;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.kdWinApprovedA .kdWinDetails {min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.kdWinApprovedA .kdStarFeedback {
+ position:relative;display:grid;grid-template-columns:1fr;gap:3px;
+ background:#0a1d30;border:7px solid transparent;border-image:url('assets/gameplay-a/win-check-frame.webp') 22 stretch;
+ margin:0;padding:4px 6px;text-align:start;font:500 clamp(10px,3.5cqw,15px)/1.15 system-ui;color:#f9e5c5;
+}
+.kdWinApprovedA .kdStarFeedback>strong {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.kdWinApprovedA .kdStarFeedback span {display:flex;align-items:center;gap:5px;overflow-wrap:anywhere;color:#f9e5c5}
+.kdWinApprovedA .kdConditionMark {flex:0 0 17px;width:17px;height:17px;font-style:normal;font-weight:800;display:grid;place-items:center;color:#ffb0a2;border:1px solid #bf704a;border-radius:3px;background:#3a191d}
+.kdWinApprovedA .met .kdConditionMark {background:url('assets/gameplay-a/win-check.webp') center/100% 100%;color:transparent;border:0}
+.kdWinApprovedA .kdWinMessage {
+ flex:none;margin:0;padding:1px 11%;background:url('assets/gameplay-a/win-congrats-left.webp') left center/12% 100% no-repeat,
+ url('assets/gameplay-a/win-congrats-right.webp') right center/12% 100% no-repeat;
+ border:0;color:#ffe1a5;min-height:24px;text-align:center;
+}
+.kdWinApprovedA .kdWinMessage strong {font:italic 700 clamp(16px,6cqw,25px)/1.04 Georgia,serif}
+.kdWinApprovedA .kdWinMessage span {font:500 clamp(8px,2.3cqw,11px)/1.12 system-ui;margin:1px 0 0}
+.kdWinApprovedA .kdWinOffer {position:relative;flex:none;min-height:44px;display:grid;grid-template-rows:auto auto;gap:1px}
+.kdWinApprovedA .kdWinOffer .kdDoubleStatus {margin:0;font:600 clamp(9px,2.65cqw,12px)/1.1 system-ui;overflow-wrap:anywhere;text-align:center}
+.kdWinApprovedA .kdWinDouble {width:100%;min-height:44px;flex:none;display:block;margin:0!important;padding:4px 12% 4px 24%!important;border:0;box-shadow:none;background:url('assets/gameplay-a/win-ad.webp') center/100% 100% no-repeat!important;color:#241505;font:800 clamp(10px,3.5cqw,16px)/1.1 system-ui;overflow-wrap:anywhere}
+.kdWinApprovedA .kdWinDouble[hidden]{display:none}
+.kdWinApprovedA .kdWinDouble[data-ad-unavailable="true"] {filter:grayscale(.8);opacity:.65}
+.kdWinApprovedA .kdWinActions {display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:none}
+#modal.kdWinModal .kdWinApprovedA .kdWinActions button {
+ min-width:0;min-height:44px;margin:0!important;padding:3px 7%!important;border:0;box-shadow:none;
+ color:#fff0cb;font:700 clamp(10px,3.5cqw,16px)/1.08 system-ui;white-space:normal;overflow-wrap:anywhere;
+ background:transparent center/100% 100% no-repeat;
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinReplay {background-image:url('assets/gameplay-a/win-replay.webp')}
+#modal.kdWinModal .kdWinApprovedA .kdWinNext {background-image:url('assets/gameplay-a/win-next.webp')}
+.kdWinApprovedA button:focus-visible {outline:2px solid #fff0b5;outline-offset:-3px}
+html[dir="rtl"] .kdWinApprovedA :is(.kdWinHeading,.kdWinRibbon,.kdWinStat,.kdStarFeedback,.kdWinMessage,.kdWinDouble,.kdWinActions button,.kdJourneyPrize) {direction:rtl}
+@media(max-height:700px) and (orientation:portrait) {
+ #modal.kdWinModal .kdWinApprovedA {--win-header:clamp(62px,14dvh,92px);--win-footer:clamp(21px,5dvh,34px);gap:2px}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStars {height:clamp(34px,10dvh,60px)}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStat {height:clamp(62px,12dvh,84px)}
+ .kdWinApprovedA .kdWinMessage span {display:none}
+ .kdWinApprovedA .kdStarFeedback {gap:2px;padding:2px 4px}
+}
+@media (orientation:landscape) and (max-height:550px) {
+ html body #modal.kdWinModal .dialog:has(.kdWinApprovedA) {width:min(100%,720px)}
+ #modal.kdWinModal .kdWinApprovedA {
+  --win-side:5%;--win-header:50px;--win-footer:20px;padding:0 5%!important;gap:3px 7px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:50px auto auto minmax(0,1fr) auto auto 20px;align-items:center;
+ }
+ .kdWinApprovedA .kdWinAHeader {grid-row:1;grid-column:1/-1;background-size:auto 100%;margin:0}
+ #modal.kdWinModal .kdWinApprovedA .kdWinClose {top:3px!important;right:3px!important;background:#102435;border:1px solid #ad8644;color:#ffe2a4}
+ #modal.kdWinModal .kdWinApprovedA .kdWinHeading {grid-row:2;grid-column:1;font-size:19px!important}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStars {grid-row:3;grid-column:1;height:42px}
+ #modal.kdWinModal .kdWinApprovedA .kdWinRibbon {grid-row:4;grid-column:1;align-self:start;justify-self:center;height:24px;font-size:14px}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStats {grid-row:5;grid-column:1}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStat {height:66px;min-height:62px;padding-bottom:5%!important}
+ .kdWinApprovedA .kdWinDetails {grid-row:2/5;grid-column:2;align-self:stretch}
+ .kdWinApprovedA .kdWinMessage {grid-row:5;grid-column:2}
+ .kdWinApprovedA .kdWinOffer {grid-row:6;grid-column:1}
+ .kdWinApprovedA .kdWinActions {grid-row:6;grid-column:2}
+ .kdWinApprovedA .kdWinAFooter {grid-row:7;grid-column:1/-1;background-size:auto 100%;margin:0}
+ .kdWinApprovedA .kdStarFeedback {font-size:12px}
+ .kdWinApprovedA .kdWinMessage strong {font-size:18px}
+ .kdWinApprovedA .kdWinMessage span {font-size:10px}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStat strong {font-size:12px}
+ #modal.kdWinModal .kdWinApprovedA .kdWinStat small {font-size:9px}
+}
+/* Continuous stone field, not repeated floor strips or sample button edges. */
+html[data-kd-theme="gold"] #kdGame {
+ background:#081727 url('assets/gameplay-a/game-texture.webp') center/100% 100% no-repeat;
+}
+html[data-kd-theme="gold"] #kdGame::before {
+ background-size:76% 19px,100% 26px,13% calc(100% - 26px),13% calc(100% - 26px);
+ background-position:top center,bottom center,left top,right top;
+}
+#modal.kdWinModal .kdWinApprovedA {
+ background-image:url('assets/gameplay-a/win-side-left.webp'),url('assets/gameplay-a/win-side-right.webp'),url('assets/gameplay-a/win-texture.webp');
+ background-size:11.7% calc(100% - var(--win-header) - var(--win-footer)),10.6% calc(100% - var(--win-header) - var(--win-footer)),100% 100%;
+ background-position:left 0 top var(--win-header),right 0 top var(--win-header),center;
+ background-repeat:no-repeat;background-color:#081a2b;
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinReplay {background-image:url('assets/gameplay-a/win-replay.webp')!important}
+#modal.kdWinModal .kdWinApprovedA .kdWinNext {background-image:url('assets/gameplay-a/win-next.webp')!important}
+@media (orientation:landscape) and (max-height:550px) {
+ html[data-kd-theme="gold"] #kdGame::before {background-size:76% 15px,100% 19px,8% calc(100% - 19px),8% calc(100% - 19px)}
+ .kdWinApprovedA .kdWinAHeader {background-image:url('assets/gameplay-a/win-header-compact.webp')}
+ #modal.kdWinModal .kdWinApprovedA .kdWinClose {border:0;background:transparent url('assets/gameplay-a/win-close.webp') center/contain no-repeat;color:transparent}
+}
+#modal.kdWinModal .kdWinApprovedA .kdWinNext {padding-right:17%!important}

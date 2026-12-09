@@ -1,0 +1,162 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "level": 4,
+    "n": 4,
+    "before": 303,
+    "after": 303
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "level": 16,
+    "n": 5,
+    "before": 303,
+    "after": 303
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "level": 31,
+    "n": 6,
+    "before": 303,
+    "after": 303
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "level": 76,
+    "n": 7,
+    "before": 285,
+    "after": 287
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "level": 151,
+    "n": 8,
+    "before": 285,
+    "after": 287
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "level": 4,
+    "n": 4,
+    "before": 372,
+    "after": 372
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "level": 16,
+    "n": 5,
+    "before": 372,
+    "after": 372
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "level": 31,
+    "n": 6,
+    "before": 372,
+    "after": 372
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "level": 76,
+    "n": 7,
+    "before": 372,
+    "after": 372
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "level": 151,
+    "n": 8,
+    "before": 372,
+    "after": 372
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "level": 4,
+    "n": 4,
+    "before": 411,
+    "after": 411
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "level": 16,
+    "n": 5,
+    "before": 411,
+    "after": 411
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "level": 31,
+    "n": 6,
+    "before": 411,
+    "after": 411
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "level": 76,
+    "n": 7,
+    "before": 411,
+    "after": 411
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "level": 151,
+    "n": 8,
+    "before": 411,
+    "after": 411
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "level": 4,
+    "n": 4,
+    "before": 311.703125,
+    "after": 311.703125
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "level": 16,
+    "n": 5,
+    "before": 311.703125,
+    "after": 311.703125
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "level": 31,
+    "n": 6,
+    "before": 311.703125,
+    "after": 311.703125
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "level": 76,
+    "n": 7,
+    "before": 309,
+    "after": 309
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "level": 151,
+    "n": 8,
+    "before": 309,
+    "after": 309
+  }
+]

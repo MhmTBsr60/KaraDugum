@@ -1,0 +1,625 @@
+{
+  "originals": {
+    "KARA-DUGUM-OYUN-A.png": {
+      "sha256": "becc06f8da919a4fcb202885806212b4c75d8f8b28c84ea852f0afe7c0733af9",
+      "size": [
+        589,
+        840
+      ]
+    },
+    "KARA-DUGUM-SONUC-A.png": {
+      "sha256": "4bd9fb20a5cfaf40395c89bb837a9a297b3b1b1db2b277e69baf0be1c8171d0f",
+      "size": [
+        459,
+        1062
+      ]
+    }
+  },
+  "assets": {
+    "game-left": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        13,
+        3,
+        77,
+        711
+      ],
+      "clean_masks": [],
+      "size": [
+        64,
+        708
+      ],
+      "sha256": "efbc9273b3e5a4ed0ad350f693c2585b31f75d3042727e136cab503b95646d7f"
+    },
+    "game-right": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        513,
+        3,
+        576,
+        711
+      ],
+      "clean_masks": [],
+      "size": [
+        63,
+        708
+      ],
+      "sha256": "9ff2373b0d4af25122f77e0fb8ee024762b55a84f6093881448bb55a9e92557d"
+    },
+    "game-top": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        77,
+        0,
+        514,
+        21
+      ],
+      "clean_masks": [],
+      "size": [
+        437,
+        21
+      ],
+      "sha256": "43997f21bfdf3b9a582523ab575ee1b61be6c646ebf61f3dfdba3665f5749d11"
+    },
+    "game-floor": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        13,
+        805,
+        576,
+        828
+      ],
+      "clean_masks": [],
+      "size": [
+        563,
+        23
+      ],
+      "sha256": "efb38280a60eea928cf39fe28a8dfe7835fb1857b0c7ecd54a432e32fd0b9663"
+    },
+    "game-texture": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        200,
+        213,
+        260,
+        230
+      ],
+      "clean_masks": [],
+      "size": [
+        60,
+        17
+      ],
+      "sha256": "412acf01176afc5724a4648490cc83caedacd0c1d10d46da93a88fb26909530b"
+    },
+    "game-board-frame": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        83,
+        220,
+        510,
+        656
+      ],
+      "clean_masks": [],
+      "size": [
+        427,
+        436
+      ],
+      "sha256": "0001d5cf1f1bd390b08c5392bbeccbe883a90dd81a700f6b58b7a93b48e17f09"
+    },
+    "game-gold-button": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        432,
+        713,
+        558,
+        801
+      ],
+      "clean_masks": [
+        [
+          [
+            14,
+            9,
+            113,
+            76
+          ],
+          "dark"
+        ]
+      ],
+      "size": [
+        126,
+        88
+      ],
+      "sha256": "5803ada95a2a9c5fb5344c5014949456fdedca00d0dfe05b03ef5c55048333f5"
+    },
+    "game-blue-button": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        169,
+        713,
+        294,
+        801
+      ],
+      "clean_masks": [
+        [
+          [
+            14,
+            9,
+            112,
+            76
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        125,
+        88
+      ],
+      "sha256": "6c73dcac7830a8b1653f0262e750542ce006b648c7353108ca960c95693e6d3e"
+    },
+    "game-bulb": {
+      "source": "KARA-DUGUM-OYUN-A.png",
+      "crop": [
+        83,
+        723,
+        117,
+        763
+      ],
+      "clean_masks": [],
+      "size": [
+        34,
+        40
+      ],
+      "sha256": "921e24b302225952b0d2bff447f5cf1c04ddcd05e5ee7efd3f03a62b3b6dc6d2"
+    },
+    "win-header": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        8,
+        0,
+        452,
+        183
+      ],
+      "clean_masks": [],
+      "size": [
+        444,
+        183
+      ],
+      "sha256": "b4c21b214cd1230604714b7d446cbe6e3bd242129c6a935fc6569aa9e0f87e54"
+    },
+    "win-header-compact": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        8,
+        0,
+        452,
+        183
+      ],
+      "clean_masks": [],
+      "size": [
+        444,
+        183
+      ],
+      "sha256": "e836575e3a55f835e250194730c8bea721ffceefaf352cda51946df5a8a31dcb",
+      "source_patch": {
+        "from": [
+          11,
+          48,
+          62,
+          98
+        ],
+        "to": [
+          382,
+          48,
+          433,
+          98
+        ],
+        "mirrored": true
+      }
+    },
+    "win-close": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        391,
+        49,
+        441,
+        99
+      ],
+      "clean_masks": [],
+      "size": [
+        50,
+        50
+      ],
+      "sha256": "b64681a5c5644772b133173ba2d15b08544c8574ed8dedcfd84ae921b6242b03"
+    },
+    "win-side-left": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        10,
+        183,
+        61,
+        963
+      ],
+      "clean_masks": [],
+      "size": [
+        51,
+        780
+      ],
+      "sha256": "aae2f8b0cd728b5e80a79a47046d1b6f2d2e57cefa472dfa073bd1b8d5799b19"
+    },
+    "win-side-right": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        404,
+        183,
+        451,
+        963
+      ],
+      "clean_masks": [],
+      "size": [
+        47,
+        780
+      ],
+      "sha256": "ec4c6e7de4d0569897c9c6a36bf2bb4cafe3256e538af59e583e4ab7a76ab4af"
+    },
+    "win-footer": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        8,
+        961,
+        452,
+        1048
+      ],
+      "clean_masks": [],
+      "size": [
+        444,
+        87
+      ],
+      "sha256": "df6e46bc20e9989446ca164fc1b7d4a7e3fb789aa4e3814623a99176880fc562"
+    },
+    "win-texture": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        94,
+        590,
+        128,
+        665
+      ],
+      "clean_masks": [],
+      "size": [
+        34,
+        75
+      ],
+      "sha256": "28bb81a02b72726e8cb95a9d3f2139b1880220325f9ad8518d8e0ccffb7f3629"
+    },
+    "win-star": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        190,
+        261,
+        279,
+        349
+      ],
+      "clean_masks": [],
+      "size": [
+        89,
+        88
+      ],
+      "sha256": "ffeeab5c92f34e6d162713e779c5256332637a4901a215993735abee2834f80f"
+    },
+    "win-laurel-left": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        72,
+        281,
+        109,
+        371
+      ],
+      "clean_masks": [],
+      "size": [
+        37,
+        90
+      ],
+      "sha256": "d87189cc823936a0830a4d79df4e565f7a7a9bdbae0ce0ed9e675a952c08237a"
+    },
+    "win-laurel-right": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        361,
+        281,
+        388,
+        371
+      ],
+      "clean_masks": [],
+      "size": [
+        27,
+        90
+      ],
+      "sha256": "a6c501a4e45c8f24027f1569735a83ca795e62ea8d188c946d8ae30ca9e36711"
+    },
+    "win-ribbon": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        136,
+        366,
+        331,
+        412
+      ],
+      "clean_masks": [
+        [
+          [
+            23,
+            7,
+            174,
+            40
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        195,
+        46
+      ],
+      "sha256": "cb6c70f91c446c8170c1e2fb3d52b22add28a9a249d8405c6a177c8b9996d228"
+    },
+    "win-stat-score": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        62,
+        425,
+        130,
+        532
+      ],
+      "clean_masks": [
+        [
+          [
+            8,
+            53,
+            60,
+            102
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        68,
+        107
+      ],
+      "sha256": "b51d3cb780b97dc90171e98ab2747a0414d2513848dde4c6015726886767b7f2"
+    },
+    "win-stat-moves": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        133,
+        425,
+        199,
+        532
+      ],
+      "clean_masks": [
+        [
+          [
+            8,
+            53,
+            58,
+            102
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        66,
+        107
+      ],
+      "sha256": "d7aef9abb3fceeaf8c6f7beeed11868d09e750f928481326773338cdc92e582a"
+    },
+    "win-stat-time": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        202,
+        425,
+        267,
+        532
+      ],
+      "clean_masks": [
+        [
+          [
+            8,
+            53,
+            57,
+            102
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        65,
+        107
+      ],
+      "sha256": "b5bb8af427c9b9c1a60c40e019209d494f9ee4b3c7d2b589cdf0b00c3ba28eaa"
+    },
+    "win-stat-xp": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        269,
+        425,
+        335,
+        532
+      ],
+      "clean_masks": [
+        [
+          [
+            8,
+            53,
+            58,
+            102
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        66,
+        107
+      ],
+      "sha256": "91a47799b4f98b91f04e63c4483bbff80fcbf9ec0381d9bc068cb19438b92208"
+    },
+    "win-stat-crystal": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        337,
+        425,
+        404,
+        532
+      ],
+      "clean_masks": [
+        [
+          [
+            8,
+            53,
+            59,
+            102
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        67,
+        107
+      ],
+      "sha256": "dc573bb718fafaeb1ba205d61b0b24ba50cd326ab9fbeddf54cc700fda716ca8"
+    },
+    "win-check-frame": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        63,
+        545,
+        399,
+        708
+      ],
+      "clean_masks": [],
+      "size": [
+        336,
+        163
+      ],
+      "sha256": "9db35d357d201204f11321c0ef5d4b3209fdc51ee4111a4f69bf6bf9d0f9b8d9"
+    },
+    "win-check": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        135,
+        564,
+        165,
+        593
+      ],
+      "clean_masks": [],
+      "size": [
+        30,
+        29
+      ],
+      "sha256": "841a3e50f20feb5e453e7306c995e1cd5928fa55920c24cde6844b33bc3a05d1"
+    },
+    "win-congrats-left": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        87,
+        717,
+        139,
+        781
+      ],
+      "clean_masks": [],
+      "size": [
+        52,
+        64
+      ],
+      "sha256": "971cf4dc22bff81454635dfe0c97a727aba687e9c9d604065b4cc2db88177626"
+    },
+    "win-congrats-right": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        335,
+        716,
+        375,
+        781
+      ],
+      "clean_masks": [],
+      "size": [
+        40,
+        65
+      ],
+      "sha256": "5668b964cdf49654fd29bec1438cd4a071e8dcc69d48a418aaf3fca45559916d"
+    },
+    "win-ad": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        51,
+        791,
+        413,
+        864
+      ],
+      "clean_masks": [
+        [
+          [
+            96,
+            12,
+            342,
+            59
+          ],
+          "dark"
+        ]
+      ],
+      "size": [
+        362,
+        73
+      ],
+      "sha256": "e58e88db6c30009e6e6a797e846b983e3cf5c0cb85cf2135f00d42433b7d03b6"
+    },
+    "win-replay": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        61,
+        879,
+        224,
+        955
+      ],
+      "clean_masks": [
+        [
+          [
+            25,
+            9,
+            144,
+            65
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        163,
+        76
+      ],
+      "sha256": "bc5850599169772d6f3926389b698b83d09e4917d1818fa2746df2532a21c83d"
+    },
+    "win-next": {
+      "source": "KARA-DUGUM-SONUC-A.png",
+      "crop": [
+        232,
+        879,
+        405,
+        955
+      ],
+      "clean_masks": [
+        [
+          [
+            24,
+            9,
+            143,
+            65
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        173,
+        76
+      ],
+      "sha256": "e3c09d6df115d1892dce700b3f8ef87b01f0cd886440acc9232d86a6a14f0395"
+    }
+  }
+}
