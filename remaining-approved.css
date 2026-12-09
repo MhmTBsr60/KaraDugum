@@ -1,0 +1,143 @@
+/* Decorative crops of the approved remaining-screen PNGs. All labels and
+   numbers remain DOM text; no full screenshot is used as a control. */
+:root {
+ --kd-remaining-frame:url('assets/remaining-approved/dialog-frame.webp');
+ --kd-remaining-paper:url('assets/approved/settings-texture.webp');
+ --kd-remaining-gold:#f6d59a;
+}
+#kdShell:has(.kdDailyHub),#kdShell:has(.kdWorkshop):not(:has([data-active-workshop])) {
+ background:#071521 var(--kd-remaining-paper) center/auto 300px;
+}
+#kdShell :is(.kdDailyHub,.kdWorkshop) {padding:8px 8px 16px;color:#f4e1ba;min-width:0}
+#kdShell :is(.kdDailyHub,.kdWorkshop) :is(h2,h3,p,button,small,strong) {overflow-wrap:anywhere}
+#kdShell .kdDailyHero {padding:0;border:none;background:none;overflow:visible;text-align:center}
+.kdDailyHero>img {display:block;width:100%;height:auto;border-radius:11px}
+#kdShell .kdDailyHero>p {margin:8px 0;font:600 13px/1.4 Georgia,serif}
+#kdShell .kdDailyIntro {margin:6px 0 9px;text-align:center;font-size:12px}
+#kdShell .kdDailyStart,.kdLearningContinue,.kdOnboardingCard .kdOnboardingPrimary {
+ background:#b77d27 url('assets/gameplay-a/game-gold-button.webp') center/100% 100% no-repeat;
+ border:0;border-radius:0;color:#201204;font:700 14px/1.2 Georgia,serif;min-height:44px;
+ padding:10px 15px;box-shadow:none;
+}
+#kdShell :is(.kdDailyFirstReward,.kdDailyGrowth,.kdDailyBadgeGrid article,.kdDailyMetrics article,.kdDailyHistory,.kdWorkshopHero,.kdWorkshopGroup,.kdWorkshopCards>button) {
+ background:#0a1b2a var(--kd-remaining-paper) center/auto 180px;
+ border:7px solid transparent;border-image:url('assets/approved/settings-frame.webp') 16 / 7px stretch;
+ border-radius:0;box-shadow:none;min-width:0;
+}
+#kdShell .kdDailyFirstReward {margin:10px 0;padding:8px 9px 8px 59px;background: url('assets/remaining-approved/daily-victory.webp') 9px center/42px auto no-repeat,var(--kd-remaining-paper) center/auto 180px #0a1b2a}
+#kdShell .kdDailyGrowth {padding:8px;margin:10px 0}
+#kdShell :is(.kdDailyFirstReward,.kdDailyGrowth) h3 {font:700 17px/1.2 Georgia,serif;margin:5px 0;text-align:center;color:var(--kd-remaining-gold)}
+#kdShell .kdDailyBadgeGrid {gap:6px;margin:8px 0}
+#kdShell .kdDailyBadgeGrid article {position:relative;text-align:start;padding:6px}
+#kdShell .kdDailyBadgeGrid article>span {display:block;width:30px;height:30px;color:transparent;background:url('assets/remaining-approved/daily-chain.webp') center/contain no-repeat}
+#kdShell .kdDailyBadgeGrid article:nth-child(2)>span {background-image:url('assets/remaining-approved/daily-calendar.webp')}
+#kdShell .kdDailyBadgeGrid article strong {margin:2px 0}
+#kdShell .kdDailyCalendar {grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+#kdShell .kdDailyCalendar>div {background:#091b2a;border-color:#826639;min-height:25px;font-size:11px;color:#d2c39f}
+#kdShell .kdDailyCalendar>div.completed {background:#24442b;color:#ffe6a8}
+#kdShell .kdDailyCalendar>div.today {background:#104276;outline-color:#2ed7ff;color:white}
+#kdShell .kdDailyMetrics {margin:10px 0;gap:6px}
+#kdShell .kdDailyMetrics article {padding:8px}
+#kdShell .kdDailyMetrics strong {margin:5px 0;font-size:24px}
+#kdShell .kdWorkshopHero {padding:10px;display:flow-root}
+#kdShell .kdWorkshopGear {float:inline-end;width:42%;height:auto;margin:0 0 4px 5px;border-radius:4px}
+#kdShell .kdWorkshopHero h2 {font:700 clamp(17px,5vw,23px)/1.2 Georgia,serif;margin:2px 0 6px;color:#f5d89b}
+#kdShell .kdWorkshopHero p {margin:5px 0}
+#kdShell .kdWorkshopGroup {padding:7px;margin:10px 0}
+#kdShell .kdWorkshopGroup h3 {text-align:center;color:#f5d89b;font:700 19px/1.2 Georgia,serif;margin:0 0 5px}
+#kdShell .kdWorkshopGroup p {margin:4px 0 8px;text-align:center;font-size:11px}
+#kdShell .kdWorkshopCards {gap:4px}
+#kdShell .kdWorkshopCards>button {padding:3px;gap:4px;text-align:center;align-items:center;min-height:44px}
+.kdWorkshopPreview {display:block;width:100%;height:auto;aspect-ratio:72/57;object-fit:contain}
+#kdShell .kdWorkshopCards button>span {color:#d6c5a3}
+#kdShell .kdWorkshopCards button>small {color:#f3d09a;font-size:10px}
+.kdLearningCard,.kdOnboardingCard {
+ border:12px solid transparent;border-image:var(--kd-remaining-frame) 30 / 12px stretch;
+ border-radius:0;background:#081521 var(--kd-remaining-paper) center/auto 260px;
+ color:#f9e8c7;box-shadow:0 12px 38px #0009;text-align:center;
+ padding:10px 12px;
+}
+.kdLearningCard .kdEyebrow {font:700 13px/1.3 Georgia,serif;color:#f0cb8a;padding-inline:32px;text-align:center}
+.kdLearningCard h2 {margin:8px 24px 6px;font:700 23px/1.15 Georgia,serif}
+.kdLearningClose {top:0;right:0;background:#071828;color:#f0cb8a}
+.kdStarGoals {display:grid;gap:8px}
+.kdStarGoals>section {border:1px solid #b08c4c;border-radius:9px;padding:8px;text-align:start;background:#07131bbd}
+.kdStarGoals h3 {margin:0 0 4px;font:700 15px/1.2 Georgia,serif}
+.kdStarGoals p {font-size:12px;line-height:1.35;margin:2px 0}
+.kdOnboardingCard .kdTutorialCopy>.kdEyebrow {font:700 13px/1.2 Georgia,serif;color:#f0cb8a}
+.kdOnboardingCard h2 {font:700 clamp(18px,5.4vw,24px)/1.2 Georgia,serif;margin:6px 0}
+.kdOnboardingCard .kdOnboardingSecondary {background:#081827 url('assets/gameplay-a/game-blue-button.webp') center/100% 100% no-repeat;border:0;border-radius:0;color:#ffeac8}
+.kdOnboardingCard .kdTutorialNavigation {gap:4px;margin-top:8px}
+.kdOnboardingCard .kdTutorialNavigation button {font:700 12px/1.2 Georgia,serif;min-height:44px;padding:5px}
+#kdShell [data-settings-panel]:not([data-settings-panel=game]) .kdPrivacyLinks>*:not([hidden]),#kdShell .kdApprovedAccountNav,#kdShell .kdSettingsAccountStatus,#kdShell .kdSettingsAccountLive .kdCloudStatus {
+ border:7px solid transparent;border-image:url('assets/approved/settings-frame.webp') 16 / 7px stretch;
+ background:#0a1b2a var(--kd-remaining-paper) center/auto 180px;
+ color:#ffe7bd;min-height:48px;border-radius:0;box-shadow:none;
+}
+#kdShell .kdSettingsAccountLive {display:grid;gap:7px}
+#kdShell .kdSettingsAccountStatus {display:grid;gap:4px;padding:9px 9px 9px 53px;background:url('assets/remaining-approved/games.webp') 6px center/39px auto no-repeat,var(--kd-remaining-paper) center/auto 180px #0a1b2a}
+#kdShell .kdSettingsAccountStatus small {color:#d2cbbd;font-size:12px}
+#kdShell .kdSettingsAccountLive .kdCloudStatus {margin:0;padding:8px;overflow-wrap:anywhere}
+#kdShell .kdSettingsAccountLive .kdCloudStatus button {min-height:44px;white-space:normal}
+#kdShell [data-settings-panel=support] .kdPrivacyLinks>*:not([hidden]),#kdShell [data-settings-panel=account] .kdPrivacyLinks>*:not([hidden]) {justify-content:flex-start;text-align:start;padding:10px 10px 10px 49px;background:var(--settings-link-icon,url('assets/remaining-approved/privacy.webp')) 6px center/32px auto no-repeat,var(--kd-remaining-paper) center/auto 180px #0a1b2a}
+#kdShell [data-privacy-policy] {--settings-link-icon:url('assets/remaining-approved/policy.webp')}
+#kdShell [data-review-store] {--settings-link-icon:url('assets/remaining-approved/review.webp')}
+#kdShell [data-settings-panel=support]:after {content:"";display:block;flex:0 0 auto;aspect-ratio:272/308;background:url('assets/remaining-approved/settings-temple.webp') center/contain no-repeat}
+#kdShell .kdRegionShortcuts .kdDailyLevelLink {padding-inline-start:42px;background-image:url('assets/remaining-approved/shortcut-daily.webp'),var(--kd-remaining-paper);background-position:7px center,center;background-size:31px auto,auto 180px;background-repeat:no-repeat,repeat}
+#kdShell .kdRegionShortcuts .kdDailyLevelLink[data-go=workshop] {background-image:url('assets/remaining-approved/shortcut-workshop.webp'),var(--kd-remaining-paper)}
+/* Medal list, keeping original medals, rewards, progress and tap handlers. */
+#kdShell .kdAchievementPage .kdModernAchievementGrid {grid-template-columns:1fr!important;gap:5px!important}
+#kdShell .kdAchievementPage .kdModernAchievementGrid article {grid-template-columns:46px minmax(0,1fr) minmax(78px,31%);grid-template-rows:auto auto auto;align-items:center;justify-items:stretch;text-align:start;padding:3px 5px;gap:3px 5px}
+#kdShell .kdAchievementPage article .kdAchievementMedal {grid-column:1;grid-row:1/4;width:44px;height:44px;object-fit:contain;align-self:center}
+#kdShell .kdAchievementPage article strong {grid-column:2;grid-row:1;font-size:13px;overflow-wrap:anywhere}
+#kdShell .kdAchievementPage article .kdAchievementCount {grid-column:2;grid-row:2;font-size:11px}
+#kdShell .kdAchievementPage article .kdMetricTrack {grid-column:2;grid-row:3;height:5px}
+#kdShell .kdAchievementPage article small {grid-column:3;grid-row:1;font-size:10px}
+#kdShell .kdAchievementPage article button {grid-column:3;grid-row:2/4;font-size:10px;min-height:44px;white-space:normal;padding:3px}
+html[dir=rtl] #kdShell .kdSettingsAccountStatus,html[dir=rtl] #kdShell [data-settings-panel] .kdPrivacyLinks>*:not([hidden]) {direction:rtl;text-align:right;padding:10px 49px 10px 10px;background-position:right 6px center,center}
+@media(max-width:350px) {
+ #kdShell .kdDailyCalendar {grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+ .kdOnboardingCard,.kdLearningCard {border-width:9px;padding:8px}
+ #kdShell .kdWorkshopCards>button {border-width:4px;padding:2px}
+ #kdShell .kdAchievementPage .kdModernAchievementGrid article {grid-template-columns:35px minmax(0,1fr) minmax(70px,31%)}
+ #kdShell .kdAchievementPage article .kdAchievementMedal {width:34px;height:34px}
+}
+/* Shared title plaque from the approved daily hub. The title itself is always live. */
+#kdShell:has(.kdDailyHub)>.kdTop,#kdShell:has(.kdWorkshop):not(:has([data-active-workshop]))>.kdTop {
+ position:relative;display:block;width:100%;height:auto;aspect-ratio:267/88;padding:0;margin:0;
+ background:url('assets/remaining-approved/hub-header.webp') center/100% 100% no-repeat;
+ border:0;box-shadow:none;flex:none;
+}
+#kdShell:has(.kdDailyHub)>.kdTop .kdTitle,#kdShell:has(.kdWorkshop):not(:has([data-active-workshop]))>.kdTop .kdTitle {
+ position:absolute;inset:53% 15% 5%;display:grid;place-items:center;color:#ffe4ac;
+ font:700 clamp(13px,4.4vw,21px)/1.1 Georgia,serif;text-align:center;overflow-wrap:anywhere;
+ letter-spacing:0;padding:2px;white-space:normal;
+}
+#kdShell:has(.kdDailyHub)>.kdTop .kdBack,#kdShell:has(.kdWorkshop):not(:has([data-active-workshop]))>.kdTop .kdBack {
+ position:absolute;left:2.5%;top:9%;width:44px;height:44px;min-height:44px;min-width:44px;
+ background:transparent;border:0;box-shadow:none;color:transparent;z-index:1;
+}
+#kdShell .kdAchievementPage .kdModernAchievementGrid {grid-auto-rows:max-content;scroll-snap-type:y proximity}
+#kdShell .kdAchievementPage .kdModernAchievementGrid article {height:auto!important;min-height:74px;align-content:center}
+#kdShell [data-settings-panel=support]:after {display:none}
+#kdShell .kdApprovedSettings:has([data-settings-panel=support]:not([hidden])) .kdModernFoot {
+ background-image:url('assets/remaining-approved/settings-temple.webp');background-size:contain;background-position:center bottom 26px;background-repeat:no-repeat;min-height:100px;
+}
+/* Use actual source icons as separate decoration rather than layering them
+   behind a competing shorthand from the earlier panel styles. */
+#kdShell .kdDailyFirstReward {position:relative;padding-inline-start:55px}
+#kdShell .kdDailyFirstReward::before {content:"";position:absolute;inset-inline-start:7px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:url('assets/remaining-approved/daily-victory.webp') center/contain no-repeat}
+#kdShell .kdDailyCalendar {grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#kdShell .kdDailyCalendar>div {min-height:23px}
+#kdShell .kdDailyHero>img {max-height: min(27dvh,190px);object-fit:contain}
+#kdShell .kdDailyFirstReward {padding-block:4px}
+#kdShell .kdDailyBadgeGrid article strong {font-size:12px}
+#kdShell [data-settings-panel]:not([data-settings-panel=game]) .kdPrivacyLinks>*:not([hidden]) {
+ position:relative;display:flex!important;align-items:center;font:600 14px/1.3 Georgia,serif!important;
+ padding-inline-start:49px!important;padding-inline-end:12px!important;white-space:normal!important;background-image:var(--kd-remaining-paper)!important;
+}
+#kdShell [data-settings-panel]:not([data-settings-panel=game]) .kdPrivacyLinks>*:not([hidden])::before {
+ content:"";position:absolute;inset-inline-start:5px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:var(--settings-link-icon,url('assets/remaining-approved/privacy.webp')) center/contain no-repeat;
+}
+#kdShell .kdAchievementPage .kdModernAchievementGrid article strong {font-size:clamp(12px,3.4vw,15px)!important;text-align:start}
+#kdShell .kdAchievementPage .kdModernAchievementGrid article small {font-size:clamp(10px,2.6vw,12px)!important}

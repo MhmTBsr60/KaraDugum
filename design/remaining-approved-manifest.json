@@ -1,0 +1,257 @@
+{
+  "daily-hero.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      68,
+      94,
+      282,
+      191
+    ],
+    "sha256": "5b6f51be8d070e5476a2f16e22246f017db1b55adfc9d057be533b7cb6064ac6"
+  },
+  "daily-victory.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      65,
+      282,
+      107,
+      317
+    ],
+    "sha256": "a1d5ae36cf8aafe1cb357d9a1fc7547036dd0dea7e174e8957cc2bf7f0522e56"
+  },
+  "daily-chain.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      68,
+      389,
+      94,
+      420
+    ],
+    "sha256": "8c233d5ab9a799d47251b554edbaed1389e100c8b12673ab74ba2d114990857f"
+  },
+  "daily-calendar.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      186,
+      389,
+      214,
+      420
+    ],
+    "sha256": "6dab45d100407a59d9a58e02058e36bb1d584558ad9bb2e88ada9f3f739dde7a"
+  },
+  "workshop-gear.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      472,
+      103,
+      587,
+      193
+    ],
+    "sha256": "e169158c3fbdb85b0e3a014a401c71c03e58239950a3286087fc5fad1412e7a5"
+  },
+  "workshop-1.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      350,
+      262,
+      422,
+      319
+    ],
+    "sha256": "80e03a221c8e5da6575733d7a65fa90a7932c20151209fd209c1f38261297c6b"
+  },
+  "workshop-2.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      430,
+      262,
+      502,
+      319
+    ],
+    "sha256": "c7dfa1e63df8d15b80584d21c503d57cede89d904af3c23276736bec0c97c7c3"
+  },
+  "workshop-3.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      510,
+      262,
+      582,
+      319
+    ],
+    "sha256": "039f98c812ac302e812fb37562dcd6f555b5b511e42e8d9afff2e63f1a0965ae"
+  },
+  "workshop-4.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      350,
+      409,
+      422,
+      466
+    ],
+    "sha256": "21f96b07f3ce89a167529833d21a03016b1b2d03139efa3782b0b872f31cf085"
+  },
+  "workshop-5.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      430,
+      409,
+      502,
+      466
+    ],
+    "sha256": "05aed43bb60a39ca3a2e755d9c1d8ed9cf9d579f07dfda5b43b8953d1a844a15"
+  },
+  "workshop-6.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      510,
+      409,
+      582,
+      466
+    ],
+    "sha256": "67c1e1f224015c21208e55fdc599b1807c903c66a201b7ce7ca40c311ea18a2b"
+  },
+  "dialog-frame.webp": {
+    "source": "02-Yildiz-Hedefleri-Ogretici.png",
+    "source_sha256": "6d02b91c9497b455ec9b0c6922ef6712ff530bafb9b5ce2b0d82833b0d4c2b0a",
+    "crop_640": [
+      63,
+      149,
+      278,
+      434
+    ],
+    "sha256": "490a60657621e7a580d8981aac8a5c4daa52b43d1c5d412e829cc61988882c2e",
+    "processing": "transparent interior; only perimeter rendered by nine-slice"
+  },
+  "account.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      50,
+      165,
+      86,
+      197
+    ],
+    "sha256": "fa9692a3c477501cb6d97c1ad05524b691dd4ac94e9b4b6904ccefbc438f22a3"
+  },
+  "games.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      50,
+      227,
+      86,
+      259
+    ],
+    "sha256": "1c8b1d0c10ad727143bb77572fcc40b62be3acd495369393737e13e04fe04392"
+  },
+  "cloud.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      50,
+      289,
+      86,
+      321
+    ],
+    "sha256": "69159b28df073073fe67c36ff50cf6c0f5f0fbe03911a2cf3366286cc6df69d4"
+  },
+  "privacy.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      49,
+      349,
+      86,
+      379
+    ],
+    "sha256": "27c96b3381c32fdb45bfb822a0f1d29b32a9d46b3eee52ef6f3b05d7fd26d53e"
+  },
+  "policy.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      350,
+      122,
+      386,
+      152
+    ],
+    "sha256": "51ae5610e8b5e8361afc78964a0314bc3aa7be789266802e4325ad014dd89a26"
+  },
+  "review.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      350,
+      184,
+      386,
+      214
+    ],
+    "sha256": "4b94770420466bc173766b0551c4846a6738560efedab1a52dbb93bd6c059191"
+  },
+  "settings-temple.webp": {
+    "source": "04-Ayarlar-Hesap-Destek.png",
+    "source_sha256": "a5cb000b2cdc561d3f38ef14e2843567f317408dc3959501930f0ffc7154406e",
+    "crop_640": [
+      334,
+      229,
+      606,
+      537
+    ],
+    "sha256": "7025a870e624a6474c3213b476724f196e16bc444c32310330d964ccb06ff01a"
+  },
+  "shortcut-daily.webp": {
+    "source": "03-Bolumler-Basarimlar.png",
+    "source_sha256": "b518fb8451f1dcea9fa2ee668f8142c2d2fd3c2aa0d141384518b5af428d0aa1",
+    "crop_640": [
+      69,
+      424,
+      103,
+      451
+    ],
+    "sha256": "49c7a5744f8e3b009ffe462d96758a7802113017d058e2250fd6b58b288f1f4a"
+  },
+  "shortcut-workshop.webp": {
+    "source": "03-Bolumler-Basarimlar.png",
+    "source_sha256": "b518fb8451f1dcea9fa2ee668f8142c2d2fd3c2aa0d141384518b5af428d0aa1",
+    "crop_640": [
+      158,
+      424,
+      192,
+      451
+    ],
+    "sha256": "39cbc1d13ec190b9405ba6a97acfdf3dee8ce79a8f2b598a748d309f6753898a"
+  },
+  "shortcut-goal.webp": {
+    "source": "03-Bolumler-Basarimlar.png",
+    "source_sha256": "b518fb8451f1dcea9fa2ee668f8142c2d2fd3c2aa0d141384518b5af428d0aa1",
+    "crop_640": [
+      247,
+      424,
+      281,
+      451
+    ],
+    "sha256": "57cebd8cb68f7edcc95aa98d5b8550c68610ee47514d34df3432642be9b66566"
+  },
+  "hub-header.webp": {
+    "source": "01-Gunun-Bulmacasi-Mekanik-Atolyesi.png",
+    "source_sha256": "abc1c9caf9c6bcbd0582c11e0cd09876d6e8c3ebe470f8be3fcd233f5c6b59ff",
+    "crop_640": [
+      41,
+      5,
+      308,
+      93
+    ],
+    "sha256": "31a0714529d6a85917261b6fa587b29ddda44c7cc5e020ea69926d53685deeb2",
+    "processing": "printed title removed by inpainting; branded header and back icon preserved"
+  }
+}

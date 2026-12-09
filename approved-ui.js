@@ -18,7 +18,7 @@ function settings(shell){
  const accountBtn=node('button','kdApprovedAccountNav','OYUNCU MERKEZİ');accountBtn.type='button';accountBtn.dataset.go='profile';panels.account.append(accountBtn);
  const accountLinks=node('nav','kdPrivacyLinks'),supportLinks=node('nav','kdPrivacyLinks');
  if(links){for(const e of Array.from(links.children)){if(e.matches('[data-age-options],[data-delete-account]'))accountLinks.append(e);else supportLinks.append(e);}}
- panels.account.append(accountLinks);panels.support.append(supportLinks);screen.replaceChildren(tabs,...Object.values(panels),foot||node('div','kdModernFoot'));
+ const live=screen.querySelector('.kdSettingsAccountLive');if(live){live.hidden=false;panels.account.append(live);}panels.account.append(accountLinks);panels.support.append(supportLinks);screen.replaceChildren(tabs,...Object.values(panels),foot||node('div','kdModernFoot'));
  function choose(id,focus=false){if(!panels[id])return;settingsTab=id;for(const tab of tabs.children){const active=tab.dataset.settingsTab===id;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus({preventScroll:true});}for(const [key,panel] of Object.entries(panels))panel.hidden=key!==id;}
  tabs.addEventListener('click',e=>{const t=e.target.closest('[data-settings-tab]');if(t)choose(t.dataset.settingsTab,true);});
  tabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const list=labels.map(v=>v[0]),i=list.indexOf(settingsTab);e.preventDefault();choose(e.key==='Home'?list[0]:e.key==='End'?list[2]:list[(i+(e.key==='ArrowRight'?1:2))%3],true);});
