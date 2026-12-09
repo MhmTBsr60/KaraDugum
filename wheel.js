@@ -48,14 +48,14 @@ function prizeText(label,x,y){
  if(!parts)return escape(label);
  // Filipino plural markers are optional after a number; omit them in the compact label.
  const unit=window.kdLocalization?.language?.()==='tl'?parts[2].replace(/^mga\s+/i,''):parts[2];
- return `<tspan class="kdWheelValue" x="${x}" y="${y-5}">${escape(parts[1])} </tspan><tspan class="kdWheelUnit" x="${x}" y="${y+12}" ${unit.length>=8?'textLength="80" lengthAdjust="spacingAndGlyphs"':''}>${escape(unit)}</tspan>`;
+ return `<tspan class="kdWheelValue" x="${x}" y="${y-5}">${escape(parts[1])} </tspan><tspan class="kdWheelUnit" x="${x}" y="${y+12}" ${unit.length>=8?'textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${escape(unit)}</tspan>`;
 }
 function drawWheel(multiplier=1){
  const point=(r,degrees)=>{const a=degrees*Math.PI/180;return [160+r*Math.cos(a),160+r*Math.sin(a)]};
  const t=value=>window.kdTranslate?.(value)||value;
- const coords=[[449,642],[405,751],[288,793],[172,733],[131,642],[185,536],[288,505],[395,536]];
- const pos=(x,y)=>{const a=-67.5*Math.PI/180,dx=(x-287)*320/450,dy=(y-620)*320/450;return [160+dx*Math.cos(a)-dy*Math.sin(a),160+dx*Math.sin(a)+dy*Math.cos(a)]};
- return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/seven/wheel-face.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=pos(...coords[i]);return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><text x="${tx}" y="${ty}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="middle" data-wheel-label-pivot="${tx} ${ty}">${prizeText(t(prizeLabel(p,multiplier)),tx,ty)}</text>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
+ // Each icon and its text share the same sector centre and counter-rotation.
+ // Neither the result index nor the original probability table is changed.
+ return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/reward-polish/wheel-face.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=point(103,start+22.5),kind=p.coins?'crystal':p.hints?'ticket':'blank',word=t(prizeLabel(p,multiplier));return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><g class="kdWheelSector" data-wheel-label-pivot="${tx} ${ty}" data-sector-index="${i}"><image class="kdWheelSectorIcon" href="assets/reward-polish/wheel-${kind}.webp" x="${tx-20}" y="${ty-38}" width="40" height="32" preserveAspectRatio="xMidYMid meet"/><text x="${tx}" y="${ty+19}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="middle" ${!p.coins&&!p.hints&&word.length>8?'textLength="52" lengthAdjust="spacingAndGlyphs"':''}>${prizeText(word,tx,ty+25)}</text></g>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
 }
 function orientWheelLabels(disc,degrees){for(const item of disc.querySelectorAll("[data-wheel-label-pivot]"))item.setAttribute("transform","rotate("+(-degrees)+" "+item.dataset.wheelLabelPivot+")");}
 function render(){
@@ -72,14 +72,13 @@ function render(){
  }
  const spin=overlay.querySelector('.kdWheelSpin'),ad=overlay.querySelector('.kdWheelAd'),status=overlay.querySelector('.kdWheelStatus');
  spin.disabled=!!pending||!(free||bonus);spin.textContent=pending?'ÇARK DÖNÜYOR…':free?'ÜCRETSİZ ÇEVİR':bonus?'2× ÖDÜLLE ÇEVİR':s.bonusUsed?'BUGÜNLÜK HAKLARIN BİTTİ':'REKLAMLA EK ÇEVİRME';
- ad.hidden=free||s.bonusUsed||s.adCount>=2;ad.disabled=!!pending||!!request;ad.textContent=request?'REKLAM BEKLENİYOR…':`REKLAM İZLE · ${s.adCount}/2`;
+ spin.hidden=!pending&&!free&&!bonus&&!s.bonusUsed;ad.hidden=!!pending||free||s.bonusUsed||s.adCount>=2;ad.disabled=!!pending||!!request;ad.textContent=request?'REKLAM BEKLENİYOR…':`REKLAM İZLE · ${s.adCount}/2`;
  const result=overlay.querySelector('.kdWheelResult');const resultLabel=s.lastResult?(validPrize(s.lastResult.prizeIndex)?prizeLabel(prizes[s.lastResult.prizeIndex],s.lastResult.multiplier===2?2:1):String(s.lastResult.label).replace(/jeton/gi,'kristal')):'';result.textContent=pending?'Ödülün belirleniyor…':s.lastResult?(resultLabel==='Boş'?'Boş dilim ödül vermez.':`Kazandın: ${resultLabel}!`):'';
  if(s.lastResult&&!pending&&validPrize(s.lastResult.prizeIndex)&&resultLabel!=='Boş'){
   const prize=prizes[s.lastResult.prizeIndex],icon=document.createElement('img'),label=document.createElement('span');
-  icon.src='assets/approved/wheel-'+(prize.hints?'hint':'crystal')+'.webp';icon.alt='';label.textContent=result.textContent;result.replaceChildren(icon,label);
+  icon.src='assets/reward-polish/wheel-'+(prize.hints?'ticket':'crystal')+'.webp';icon.alt='';label.textContent=result.textContent;result.replaceChildren(icon,label);
  }
- status.textContent=pending?'Ödülün belirleniyor…':free?'Günde 1 ücretsiz çevirme.':s.bonusUsed?'Bugün tamamlandı. Yarın tekrar gel.':s.adCount>=2?'Ek çevirmen hazır: 2× ödül.':'2 reklamla ek çevirme: 2× kristal ve ipucu.';
- if(!free&&!pending){const progress=document.createElement('span');progress.className='kdWheelAdCount';progress.textContent=' · '+s.adCount+'/2';status.appendChild(progress);}
+ status.textContent=pending?'':free?'Günde 1 ücretsiz çevirme.':s.bonusUsed?'Bugün tamamlandı. Yarın tekrar gel.':s.adCount>=2?'Ek çevirmen hazır: 2× ödül.':'KALAN REKLAM: '+(2-s.adCount);
  overlay.dataset.sevenFree=String(free);overlay.dataset.spinning=String(!!pending);overlay.dataset.result=pending?'pending':s.lastResult?(resultLabel==='Boş'?'blank':'won'):'none';
  if(!pending){
   const disc=overlay.querySelector('.kdWheelDisc');
@@ -114,7 +113,7 @@ window.kdOpenWheel=()=>{
  if(document.getElementById('kdWheelOverlay'))return;
  returnFocus=document.activeElement;
  const overlay=document.createElement('div');overlay.id='kdWheelOverlay';overlay.className='kdWheelOverlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','kdWheelTitle');
- overlay.innerHTML=`<div class="kdWheelCard kdTempleWheelCard"><div class="kdTempleBrand" data-no-translate>KARA DÜĞÜM</div><button class="kdWheelClose" aria-label="Çarkı kapat">×</button><h2 id="kdWheelTitle"><span aria-hidden="true">✧</span> ŞANS ÇARKI</h2><p class="kdWheelStatus"></p><div class="kdWheelStage"><span class="kdWheelPointer" aria-hidden="true">▼</span></div><p class="kdWheelResult" aria-live="polite"></p><button class="kdWheelSpin"></button><button class="kdWheelAd"></button><small><span>Günde 1 ücretsiz çevirme.</span><br><span>2 reklamla ek çevirme: 2× kristal ve ipucu.</span><br><span>Boş dilim ödül vermez.</span></small></div>`;
+ overlay.innerHTML=`<div class="kdWheelCard kdTempleWheelCard"><div class="kdTempleBrand" data-no-translate>KARA DÜĞÜM</div><button class="kdWheelClose" aria-label="Çarkı kapat">×</button><h2 id="kdWheelTitle"><span aria-hidden="true">✧</span> ŞANS ÇARKI</h2><div class="kdWheelStage"><span class="kdWheelPointer" aria-hidden="true">▼</span></div><div class="kdWheelContent"><p class="kdWheelResult" aria-live="polite"></p><p class="kdWheelStatus" role="status"></p><button class="kdWheelSpin"></button><button class="kdWheelAd"></button><small><span>2 reklamla ek çevirme: 2× kristal ve ipucu.</span><span>Boş dilim ödül vermez.</span></small></div></div>`;
  document.body.appendChild(overlay);overlay.querySelector('.kdWheelClose').onclick=window.kdCloseWheel;overlay.querySelector('.kdWheelSpin').onclick=spin;overlay.querySelector('.kdWheelAd').onclick=requestAd;overlay.onclick=e=>{if(e.target===overlay)window.kdCloseWheel()};overlay.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();window.kdCloseWheel();return;}if(e.key==='Tab'){const buttons=[...overlay.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden);const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};render();finishPending();overlay.querySelector('.kdWheelClose').focus({preventScroll:true});
 };
 const previous=window.kdNativeEvent;

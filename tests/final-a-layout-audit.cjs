@@ -26,7 +26,7 @@ for(const size of [[320,568],[390,844],[430,932],[844,390]]){
   const boxes=[];
   for(const state of ['free','spinning','ad','exhausted']){
    await p.evaluate(state=>{kdCloseWheel();const date=new Date().toLocaleDateString('en-CA'),s={date,freeUsed:state!=='free',adCount:state==='exhausted'?2:0,bonusUsed:state==='exhausted',pending:null};localStorage.removeItem('kd64_shopWheelDate');if(state==='spinning')s.pending={id:'layout',date,prizeIndex:0,multiplier:1,readyAt:Date.now()+60000};if(state==='ad'||state==='exhausted')s.lastResult={prizeIndex:0,multiplier:1};localStorage.setItem('kd64_wheelState',JSON.stringify(s));kdOpenWheel()},state);await settle();
-   const footer=await p.locator('.kdTempleWheelCard>small').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('span')].every(s=>{const t=s.getBoundingClientRect();return t.top>=r.top+7&&t.bottom<=r.bottom-17})});assert(footer,JSON.stringify({lang,size,state,footer}));
+   const footer=await p.locator('.kdTempleWheelCard .kdWheelContent>small').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('span')].every(s=>{const t=s.getBoundingClientRect();return t.top>=r.top+7&&t.bottom<=r.bottom-17})});assert(footer,JSON.stringify({lang,size,state,footer}));
    const r=await p.locator('.kdTempleWheelCard').boundingBox(),stage=await p.locator('.kdWheelStage').boundingBox();boxes.push([r.x,r.y,r.width,r.height,stage.x,stage.y,stage.width,stage.height]);
    if(state==='ad'){assert(await p.locator('.kdWheelAd').isVisible());assert.equal(await p.locator('.kdWheelSpin').textContent(),await p.evaluate(()=>kdTranslate('REKLAMLA EK ÇEVİRME')));}
    if(state==='exhausted')assert(await p.locator('.kdWheelAd').isHidden());

@@ -1,0 +1,142 @@
+{
+  "shop-header": {
+    "source": "assets/seven/shop-header.webp",
+    "source_sha256": "88cd0f339db01795d40824b988ef53eb1e7618e1ca2667b13350c5e90f72d507",
+    "edit": "replace divider and its frame junctions with adjacent original empty wallet strip",
+    "sha256": "9c622ac0452808ad0c243c672b12483ed7b5c0230477eaed39b5f32ca847d01e"
+  },
+  "chest-day-frame": {
+    "source": "assets/approved/chest-day-2.webp",
+    "source_sha256": "15feb46dbbf139e465997b98e3e0d6393c1679f88ae70ec4c0075d021808d5d0",
+    "edit": "transparent interior, retain original gold frame",
+    "sha256": "dbb42db1f984fcc105ed0409e06235a238970461acaf443538d40d6f822f5934"
+  },
+  "chest-day-active": {
+    "source": "assets/approved/chest-day-1.webp",
+    "source_sha256": "c20f843ba2e5b21d7e2949826bb2a5d80f9a830628fbbd01f90c1801b31a450d",
+    "edit": "transparent interior, retain original gold frame",
+    "sha256": "2f3c32de0e4d9b6eaa18bab19cfd0fce3f38fb366f8040bcf67223f2b8426047"
+  },
+  "wheel-crystal": {
+    "source": "assets/seven/wheel-face.webp",
+    "source_sha256": "a69ac0318c46e7a1c41bc3322e2f5e56d69020583cb93aae0e1adf282e4d9341",
+    "edit": "alpha extraction from original wheel face",
+    "sha256": "36566b9dc010e9097ecc7219d8a72fc469701d38fe2395473a0f254a9df0f491"
+  },
+  "wheel-ticket": {
+    "source": "assets/seven/wheel-face.webp",
+    "source_sha256": "a69ac0318c46e7a1c41bc3322e2f5e56d69020583cb93aae0e1adf282e4d9341",
+    "edit": "alpha extraction from original wheel face",
+    "sha256": "c81d37b6fd543eb186be3edb8f6645aaf6612c06bc7a61e863541d8ed12c05ad"
+  },
+  "wheel-blank": {
+    "source": "assets/seven/wheel-face.webp",
+    "source_sha256": "a69ac0318c46e7a1c41bc3322e2f5e56d69020583cb93aae0e1adf282e4d9341",
+    "edit": "feather original blank vortex",
+    "sha256": "f1a3a7a8bd95ee8b34e32518854097005dc317efadf4a8bd3df5cecb8c1a33a3"
+  },
+  "wheel-face": {
+    "source": "assets/seven/wheel-face.webp",
+    "source_sha256": "a69ac0318c46e7a1c41bc3322e2f5e56d69020583cb93aae0e1adf282e4d9341",
+    "edit": "clean wedge interiors using original stage stone; retain spokes and medallion; crop rotating duplicate rim",
+    "sha256": "9c5dbf94ff99e479f84784014c6d3902b7e1bb1772ec971164b9a36059eee068",
+    "texture_source": "assets/seven/wheel-stage.webp",
+    "texture_source_sha256": "433732d65decd12ab50699997e57527fba4b4296f7304244d100b15a8cb8182d"
+  },
+  "wheel-header": {
+    "source": "assets/seven/wheel-header.webp",
+    "source_sha256": "6938642021c045a383a9ae9b96a432b8b081d38d1f211673388ac11b2faaabbb",
+    "edit": "remove the full old printed-title region from the original plaque; retain original laurels",
+    "sha256": "309fa371a47704dfc761bbfcf82a369cf52301f1a0e903dd10a275d86bd6026a"
+  },
+  "wheel-side-left": {
+    "source": "assets/seven/wheel-stage.webp",
+    "source_sha256": "433732d65decd12ab50699997e57527fba4b4296f7304244d100b15a8cb8182d",
+    "edit": "continuous original left frame strip",
+    "sha256": "3604ae2880032e393e4bbfc907c1e55a11a946c4101567976fd5c41ca67a1286"
+  },
+  "wheel-side-right": {
+    "source": "assets/seven/wheel-stage.webp",
+    "source_sha256": "433732d65decd12ab50699997e57527fba4b4296f7304244d100b15a8cb8182d",
+    "edit": "continuous original right frame strip",
+    "sha256": "c4fcbf4c8c22b791137181489de3c49fe99d5290041a688f90b1a12bc01bd9a4"
+  },
+  "medal-fifty": {
+    "source": "assets/final-a/medal-fifty.webp",
+    "source_sha256": "40fcc6569053f2354e39d838175b52403afff7fb0c3961b36a41dd093811245a",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "6977aa46ee023d8aa803da0a7fc27f1895b27b7c8351bc00385715211d3a99ea"
+  },
+  "medal-first": {
+    "source": "assets/final-a/medal-first.webp",
+    "source_sha256": "9647622a1f83942d71d48c4402d58a01541c90e63ee85be8b49aa9449c4cd76d",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "9593b8c16af40019fba17253c1f215d4bdfad57ed59ed7e39c278b9363d99937"
+  },
+  "medal-hundred": {
+    "source": "assets/final-a/medal-hundred.webp",
+    "source_sha256": "8896a550ff521957104bbe9fd9e8dc75022a0172a82dc79bcf8a470da42c7fb1",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "7d400643e7d8f95cde8789f6be6c6f037a2396b71fd97513c8bc3f0a15efb85d"
+  },
+  "medal-onefifty": {
+    "source": "assets/final-a/medal-onefifty.webp",
+    "source_sha256": "611eaf9391b059b16dcc835ab12ac15f37ea21858f263b1e801ab73114853384",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "d7de876e4d0181c2afa942cdb9edf1c6f46c1edc74ec2b36a678c0dc89b98a9a"
+  },
+  "medal-ten": {
+    "source": "assets/final-a/medal-ten.webp",
+    "source_sha256": "5c94f151009297161813d4e4d655adf6dc01033483aacfd029ea106ac0f45d45",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "a54d93214ec5ec38679981b33243924b857c747f0fb44d7c4770488840bbabd7"
+  },
+  "medal-twentyfive": {
+    "source": "assets/final-a/medal-twentyfive.webp",
+    "source_sha256": "ec992e91735842f0ed48affc0c0b5d36b9fb0e731fe7c4ca9b3a7e7446899241",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "c3985472518c8f6b9161bfe2bae070de7796a35219cfd3d6661e45831015bd38"
+  },
+  "profile-gift-crystal": {
+    "source": "assets/seven/profile-gift-crystal.webp",
+    "source_sha256": "ca036ef88195226bf77e2ad321e3c4803f2d451c0b5d347c35a8af6ae97cce56",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "d286a022c5b16791144c1f86bb3c64dc14b10cd3e578448ffc21ad8b45a03a13"
+  },
+  "profile-gift-moon": {
+    "source": "assets/seven/profile-gift-moon.webp",
+    "source_sha256": "d859ed9b5fd90b836225204a9d61ac44eaec3020620bdd908488bab8f8f22372",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "8c742046e8ebeb79cd2c1f0d8d4c1a51ec9b3bdeb6a4fb17e3e5f4b61bfe300e"
+  },
+  "profile-gift-crown": {
+    "source": "assets/seven/profile-gift-crown.webp",
+    "source_sha256": "179b3a9a0a9a2e95baa0c46f0df7ee371fe5976645cae6695b5c6cc033d6fd4a",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "44d056244335a5349d2f5a721cbbd0a2db61633663a289dab74cb35808dbcf53"
+  },
+  "profile-stat-0": {
+    "source": "assets/seven/profile-stat-0.webp",
+    "source_sha256": "2cf97658ca1c45b40469feffef8181df1ded5e26baadb890e88a24919bcee457",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "67f9a705f93120aff4cdf02378fecffb7033f002bd896d79fc822543159a53c7"
+  },
+  "profile-stat-3": {
+    "source": "assets/seven/profile-stat-3.webp",
+    "source_sha256": "e6100824c5d692504adafa3357f3a20bc116093d551deadb2a88a4a0006d0a64",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "63214fb830467274b426f71f82ccdcefbcd7295fccf8a8db93bdf6ce7274ddbd"
+  },
+  "profile-stat-4": {
+    "source": "assets/seven/profile-stat-4.webp",
+    "source_sha256": "8c7ca822b2090b2003b66b218587328e767380eb8b655af6eb1bf31554f64422",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "25c4cd50b2b26146057b570fe0f1bdde6e4596435b34fc83a58f065c0b139930"
+  },
+  "profile-gift-base": {
+    "source": "assets/seven/profile-gift-base.webp",
+    "source_sha256": "4069d5b20674c7bdcc2a26afb03dc5cff7443d648aebc5d21c9165630bc3fb3d",
+    "edit": "oval feather removes rectangular backdrop",
+    "sha256": "d5af6334505db04f326d48b2823ce23fdf6fb075d250a52c67f71da5a8a66076"
+  }
+}

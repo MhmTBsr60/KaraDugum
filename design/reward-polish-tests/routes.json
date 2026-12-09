@@ -1,0 +1,238 @@
+{
+  "before": {
+    "routes": [
+      {
+        "name": "shop",
+        "handlerMs": 72,
+        "twoFramesMs": 99
+      },
+      {
+        "name": "themes",
+        "handlerMs": 60,
+        "twoFramesMs": 294
+      },
+      {
+        "name": "settings",
+        "handlerMs": 87,
+        "twoFramesMs": 134
+      },
+      {
+        "name": "profile",
+        "handlerMs": 152,
+        "twoFramesMs": 261
+      },
+      {
+        "name": "chest",
+        "handlerMs": 25,
+        "twoFramesMs": 151
+      },
+      {
+        "name": "back",
+        "handlerMs": 1,
+        "twoFramesMs": 40
+      },
+      {
+        "name": "shop-return",
+        "handlerMs": 22,
+        "twoFramesMs": 44
+      },
+      {
+        "name": "wheel",
+        "handlerMs": 52,
+        "twoFramesMs": 81
+      },
+      {
+        "name": "wheel-close",
+        "handlerMs": 30,
+        "twoFramesMs": 53
+      }
+    ],
+    "resting": "rotate(67.5deg)",
+    "immediatelyAfterTap": "rotate(67.5deg)",
+    "spinMs": 4220,
+    "frames": 251,
+    "frameP95Ms": 18,
+    "maxFrameMs": 50,
+    "spinLongTasks": [],
+    "prizeIndex": 6,
+    "settled": true,
+    "payout": 20
+  },
+  "after": {
+    "routes": [
+      {
+        "name": "shop",
+        "handlerMs": 75,
+        "twoFramesMs": 124
+      },
+      {
+        "name": "themes",
+        "handlerMs": 60,
+        "twoFramesMs": 212
+      },
+      {
+        "name": "settings",
+        "handlerMs": 82,
+        "twoFramesMs": 136
+      },
+      {
+        "name": "profile",
+        "handlerMs": 120,
+        "twoFramesMs": 217
+      },
+      {
+        "name": "chest",
+        "handlerMs": 20,
+        "twoFramesMs": 158
+      },
+      {
+        "name": "back",
+        "handlerMs": 3,
+        "twoFramesMs": 25
+      },
+      {
+        "name": "shop-return",
+        "handlerMs": 22,
+        "twoFramesMs": 35
+      },
+      {
+        "name": "wheel",
+        "handlerMs": 58,
+        "twoFramesMs": 113
+      },
+      {
+        "name": "wheel-close",
+        "handlerMs": 30,
+        "twoFramesMs": 51
+      }
+    ],
+    "resting": "rotate(67.5deg)",
+    "immediatelyAfterTap": "rotate(67.5deg)",
+    "spinMs": 4219,
+    "frames": 251,
+    "frameP95Ms": 18,
+    "maxFrameMs": 33,
+    "spinLongTasks": [],
+    "prizeIndex": 6,
+    "settled": true,
+    "payout": 20
+  },
+  "before2": {
+    "routes": [
+      {
+        "name": "shop",
+        "handlerMs": 84,
+        "twoFramesMs": 120
+      },
+      {
+        "name": "themes",
+        "handlerMs": 63,
+        "twoFramesMs": 197
+      },
+      {
+        "name": "settings",
+        "handlerMs": 101,
+        "twoFramesMs": 168
+      },
+      {
+        "name": "profile",
+        "handlerMs": 140,
+        "twoFramesMs": 245
+      },
+      {
+        "name": "chest",
+        "handlerMs": 20,
+        "twoFramesMs": 153
+      },
+      {
+        "name": "back",
+        "handlerMs": 1,
+        "twoFramesMs": 35
+      },
+      {
+        "name": "shop-return",
+        "handlerMs": 33,
+        "twoFramesMs": 48
+      },
+      {
+        "name": "wheel",
+        "handlerMs": 74,
+        "twoFramesMs": 122
+      },
+      {
+        "name": "wheel-close",
+        "handlerMs": 34,
+        "twoFramesMs": 55
+      }
+    ],
+    "resting": "rotate(67.5deg)",
+    "immediatelyAfterTap": "rotate(67.5deg)",
+    "spinMs": 4221,
+    "frames": 250,
+    "frameP95Ms": 18,
+    "maxFrameMs": 50,
+    "spinLongTasks": [],
+    "prizeIndex": 6,
+    "settled": true,
+    "payout": 20
+  },
+  "after2": {
+    "routes": [
+      {
+        "name": "shop",
+        "handlerMs": 73,
+        "twoFramesMs": 99
+      },
+      {
+        "name": "themes",
+        "handlerMs": 51,
+        "twoFramesMs": 206
+      },
+      {
+        "name": "settings",
+        "handlerMs": 107,
+        "twoFramesMs": 158
+      },
+      {
+        "name": "profile",
+        "handlerMs": 131,
+        "twoFramesMs": 209
+      },
+      {
+        "name": "chest",
+        "handlerMs": 18,
+        "twoFramesMs": 127
+      },
+      {
+        "name": "back",
+        "handlerMs": 4,
+        "twoFramesMs": 35
+      },
+      {
+        "name": "shop-return",
+        "handlerMs": 21,
+        "twoFramesMs": 33
+      },
+      {
+        "name": "wheel",
+        "handlerMs": 57,
+        "twoFramesMs": 101
+      },
+      {
+        "name": "wheel-close",
+        "handlerMs": 27,
+        "twoFramesMs": 48
+      }
+    ],
+    "resting": "rotate(67.5deg)",
+    "immediatelyAfterTap": "rotate(67.5deg)",
+    "spinMs": 4217,
+    "frames": 252,
+    "frameP95Ms": 17,
+    "maxFrameMs": 36,
+    "spinLongTasks": [],
+    "prizeIndex": 6,
+    "settled": true,
+    "payout": 20
+  }
+}
