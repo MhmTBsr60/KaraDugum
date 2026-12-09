@@ -89,6 +89,84 @@ for(const [code,items] of Object.entries({"en":{"İPUÇLARI":"HINTS","ÖZEL İPU
  for(const [code,row] of Object.entries(rows)){const values=row.split('|');if(values.length!==keys.length)throw Error('Cloud locale '+code+' has '+values.length+' values');const table=window.kdLocaleData.dict[code];keys.forEach((k,i)=>table[k]=values[i]);table['Reklam şu anda hazır değil.']=table['Reklam hazır değil. Tekrar dene.'];table['{0}. BÖLÜME DEVAM ET']=table['Bölüm {0} · Devam et'];}
 })();
 
+/* Final native-language copy review. Brands, numeric placeholders and mechanic
+   identifiers are not translated into invented values. */
+(()=>{
+ const {dict}=window.kdLocaleData;
+ Object.assign(dict.fa,{'BULUT KAYDI':'ذخیرهٔ ابری'});
+ Object.assign(dict.tl,{
+  'AYARLAR':'MGA PAGTATAKDA','Ayarlar':'Mga pagtatakda','Ses efektleri':'Mga tunog','Telefon dili':'Wika ng telepono',
+  'Avatarını seç':'Piliin ang larawan mo','SANA AİT BİR İMZA':'SARILI MONG TANDA','Avatar {0}':'Larawan {0}',
+  'Gizlilik Politikası':'Patakaran sa pagkapribado','Gizlilik bağlantıları':'Mga kaugnay na pahina ng pagkapribado',
+  'Metni seçip cihazının kopyalama seçeneğini kullan.':'Piliin ang teksto at gamitin ang pagpipilian sa pagkopya ng iyong aparato.',
+  'Her gün yeni bir 5×5 meydan okuma':'Isang bagong 5×5 hamon araw-araw',
+  'PROFİL':'PROPIL','OYUNCU MERKEZİ':'SENTRO NG MANLALARO','Yolculuğun':'Paglalakbay mo',
+  'NORMAL':'KARANIWAN','HEDEF':'LAYUNIN','HEDEF {0}':'LAYUNIN {0}','KATMAN':'PATONG','KATMAN {0}':'PATONG {0}',
+  'Gölge Vadisi':'Lambak ng Anino','ÇEVRİMDIŞI':'WALANG KONEKSIYON','MİNİMAL MANTIK OYUNU':'PAYAK NA LARO NG LOHIKA',
+  'VORYNEXA GAMES açılış ekranı':'Pambungad na larawan ng VORYNEXA GAMES','{0} tahtası':'Laruan ng {0}','tahtası':'laruan',
+  'GÜNLÜK GİRİŞ ÖDÜLÜ':'PANG-ARAW-ARAW NA GANTIMPALA SA PAGPASOK','TAMAM':'SIGE','Bölüm filtresi':'Pagsala ng yugto','öğretici':'gabay',
+  'BULUT KAYDI':'TALA SA ULAP','Oyuncu merkezi':'Sentro ng manlalaro','HESAP':'AKAWNT','GÜNÜN BULMACASI':'PALAISIPAN NGAYON',
+  'GERİ AL':'BAWIIN','KAYIT YEDEKLE':'GUMAWA NG SIPI NG TALA','KAYIT OLUŞTUR':'ILABAS ANG TALA','KAYIT YÜKLE':'IPASOK ANG TALA',
+  'KİLİTLİ':'NAKASARA','REKLAM BEKLENİYOR…':'NAGHIHINTAY NG ANUNSIYO…','Reklam hazır değil. Tekrar dene.':'Hindi pa handa ang anunsiyo. Subukan muli.',
+  'Engelleri aş ve hedefleri etkinleştir.':'Lampasan ang mga hadlang at buhayin ang mga layunin.',
+  'Düğümlere dokunarak bağlantıları doğru yöne çevir. Bu bölümde bazı düğümler kilitlidir; kilitli düğümleri döndüremezsin. 🎯 işaretli hedeflere ayrıca dokunarak onları etkinleştir. Hedefleri açıp bağlantıları tamamla.':'Pindutin ang mga buhol upang ituwid ang koneksiyon. Hindi maiikot ang nakakandadong buhol. Pindutin ang mga layuning may 🎯 upang buhayin ang mga ito at kumpletuhin ang koneksiyon.',
+  'Ayarların bu cihazda saklanır.':'Nananatili ang mga kagustuhan mo sa aparatong ito.',
+  'ENGELLİ HEDEFLER':'NAHARANGANG MGA LAYUNIN','▶ REKLAM İZLE · İPUCU':'MANOOD NG ANUNSIYO · PAHIWATIG',
+  'Satın aldığın temalar kalıcıdır. Seçtiğin görünüm oyun tahtasına uygulanır.':'Permanente ang mga temang binili mo. Ilalapat sa laruan ang pinili mong anyo.',
+  'Kayıt dosyası oluştur veya yükle':'Gumawa o magpasok ng sipi ng tala','Google hesabı bağlı':'Nakaugnay ang akawnt sa Google',
+  '📺 REKLAM İZLE · TÜM ÖDÜLLERİ 2 KATINA ÇIKAR':'MANOOD NG ANUNSIYO · DOBLEHIN ANG LAHAT NG GANTIMPALA',
+  'Reklam tercihleri':'Mga kagustuhan sa anunsiyo','İlerlemeni kaydedemedik. Bu ekranı kapatmadan yeniden dene.':'Hindi naitala ang pag-usad mo. Subukan muli bago isara ang pahinang ito.',
+  'İlerlemeyi yeniden kaydet':'Itala muli ang pag-usad','Ödül kaydı tamamlanıyor.':'Tinatapos ang pagtatala ng gantimpala.',
+  'Kayıt bekliyor. Oyunu kapatmadan yeniden dene.':'Nakabinbin ang pagtatala. Subukan muli bago isara ang laro.',
+  'Önceki oturumun kaydı bekliyor; bu hesaba uygulanmaz.':'Nakabinbin ang tala ng nakaraang sesyon; hindi ito ilalapat sa akawnt na ito.',
+  'Bu rapor hesap, oyun kaydı veya kişisel veri içermez. Destek için kopyalayabilirsin.':'Walang akawnt, tala ng laro o personal na datos ang ulat na ito. Maaari mo itong kopyahin upang humingi ng tulong.',
+  'Bu cihazdaki yaş seçimine göre Google hesap özellikleri kapalı.':'Hindi pinapagana ang mga kakayahan ng akawnt sa Google batay sa piniling edad sa aparatong ito.',
+  'Yerel kayıtların korunur.':'Protektado ang mga lokal mong tala.','HESAP DEĞİŞTİRME YARDIMI':'TULONG SA PAGPALIT NG AKAWNT',
+  'Yerel kayıt':'Lokal na tala','Google hesabınla eşitle.':'Itugma sa akawnt mo sa Google.','ŞİMDİ EŞİTLE':'ITUGMA NGAYON',
+  'KAZANILAN BAŞARIM':'NAKAMIT NA TAGUMPAY','{0} bölüm yolcusu':'Manlalakbay sa {0} yugto','{0} bölüm uzmanı':'Dalubhasa sa {0} yugto',
+  '{0} bölüm kâşifi':'Tagatuklas ng {0} yugto','{0} bölüm muhafızı':'Tagapagbantay ng {0} yugto',
+  'Hesap ve veri silme':'Pagtanggal ng akawnt at datos','300 BÖLÜM. SIFIR MERHAMET.':'300 YUGTO. WALANG AWA.',
+  'PROFİL / BAŞARIMLAR':'PROPIL / MGA TAGUMPAY','{0}. gün ödülünü kazandın!':'Nakuha mo ang gantimpala sa ika-{0} araw!',
+  'Yolculuk ödülüne ilerleme':'Pag-usad patungo sa gantimpala ng paglalakbay','Oyuncu avatarı':'Larawan ng manlalaro',
+  'Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim':'Gulong ng suwerte: mga gantimpalang kristal, isang pahiwatig at isang bahaging walang laman',
+  'REKLAM İZLE · {0}/2':'MANOOD NG ANUNSIYO · {0}/2','2 reklamla ek çevirme: 2× kristal ve ipucu.':'2 anunsiyo para sa dagdag na ikot: dobleng kristal at pahiwatig.',
+  '2 REKLAMLA 2× ÖDÜL':'2 ANUNSIYO, DOBLENG GANTIMPALA','İPUÇLARI':'MGA PAHIWATIG','ÖZEL İPUCU SANDIĞI':'NATATANGING KABAN NG PAHIWATIG',
+  'Bulmacalarda yolunu aydınlat.':'Liwanagan ang daan sa mga palaisipan.','İpucu / geri alma kullanıldı':'Gumamit ng pahiwatig o pagbawi',
+  'DURAKLAT':'IHINTO SANDALI','DURAKLATILDI':'PANSAMANTALANG NAKAHINTO',
+  'Kayıt cihazda korunuyor; bulut için alan kontrol edilmeli.':'Ligtas ang tala sa aparato; suriin ang puwang sa ulap.',
+  'Google hesabı kontrol ediliyor…':'Sinusuri ang akawnt sa Google…','Çevrimdışı: değişiklikler cihazda korunuyor.':'Walang koneksiyon: ligtas ang mga pagbabago sa aparato.',
+  'Bağlantı geldi; eşitleme bekleniyor.':'Nakaugnay; hinihintay ang pagtutugma.',
+  'Eşitleme bekliyor; yerel kayıt korundu.':'Nakabinbin ang pagtutugma; ligtas ang lokal na tala.',
+  'Satın alma için ilk bulut eşitlemesini tamamla.':'Tapusin ang unang pagtutugma sa ulap bago bumili.',
+  'Kayıt cihazda; eşitleme bekleniyor.':'Naitala sa aparato; naghihintay ng pagtutugma.',
+  'İlk bulut kaydı eşitleniyor…':'Itinutugma ang unang tala sa ulap…',
+  'Çevrimdışı satın alma çakışması çözüldü; bakiye ve temalar güncellendi.':'Naayos ang salungatan sa pagbili nang walang koneksiyon; naitugma ang natitirang kristal at mga tema.',
+  'Bulut kaydı güncel':'Napapanahon ang tala sa ulap','Bulut kaydı eşitleniyor…':'Itinutugma ang tala sa ulap…','Son eşitleme:':'Huling pagtutugma:',
+  'Güvenli bulut kaydı güncel; eski kayıt korundu.':'Napapanahon ang ligtas na tala sa ulap; pinanatili ang dating tala.',
+  'Bulut kayıt okunamadı; yerel kayıt korundu.':'Hindi nabasa ang tala sa ulap; pinanatili ang lokal na tala.',
+  'Reklam şu anda hazır değil.':'Hindi pa handa ang anunsiyo.'
+ });
+ Object.assign(dict.jv,{
+  'Müzik seviyesi':'Bantere musik','Müzik sesi':'Bantere musik','Avatarını seç':'Pilih gambarmu',
+  'SANA AİT BİR İMZA':'TANDHA KHASMU','Oyuncu avatarı':'Gambar pamuter','Avatar {0}':'Gambar {0}',
+  'HEDEF':'SASARAN','HEDEF {0}':'SASARAN {0}','Uyanış':'Tangi','ÇEVRİMDIŞI':'TANPA SAMBUNGAN','TAMAM':'YA','öğretici':'pituduh',
+  'VORYNEXA OYUNCUSU':'PAMAIN VORYNEXA','BULUT KAYDI':'SIMPENAN ING AWAN','OYUN':'DOLANAN',
+  'Engelleri aş ve hedefleri etkinleştir.':'Aktifake sasaran lan liwati alangan.',
+  'Düğümlere dokunarak bağlantıları doğru yöne çevir. Bu bölümde bazı düğümler kilitlidir; kilitli düğümleri döndüremezsin. 🎯 işaretli hedeflere ayrıca dokunarak onları etkinleştir. Hedefleri açıp bağlantıları tamamla.':'Tutul simpul kanggo ngarahake sambungan. Simpul sing dikunci ora bisa diputer. Tutul sasaran kanthi tandha 🎯 supaya aktif lan rampungake sambungan.',
+  'ENGELLİ HEDEFLER':'SASARAN KALANGAN','Hedeflerini tamamla, kristallerini topla.':'Rampungake sasaranmu lan kumpulake kristal.',
+  'Üç yıldız hedefleri':'Sasaran telung lintang','YILDIZ HEDEFLERİ':'SASARAN LINTANG','ŞİMDİ EŞİTLE':'COCOGAKE SAIKI',
+  'Oyuna başla':'Miwiti dolanan','GÜNLÜK GİRİŞ ÖDÜLÜ':'GANJARAN MLEBU SABEN DINA',
+  'Kayıt cihazda korunuyor; bulut için alan kontrol edilmeli.':'Simpanan aman ing piranti; priksa papan kanggo simpenan ing awan.',
+  'Çevrimdışı: değişiklikler cihazda korunuyor.':'Tanpa sambungan: owah-owahan aman ing piranti.',
+  'Satın alma için ilk bulut eşitlemesini tamamla.':'Rampungake panyelarasane simpenan ing awan kapisan sadurunge tuku.',
+  'İlk bulut kaydı eşitleniyor…':'Nyelarasake simpenan ing awan kapisan…',
+  'Çevrimdışı satın alma çakışması çözüldü; bakiye ve temalar güncellendi.':'Padudon tuku tanpa sambungan wis rampung; saldo lan tema dianyari.',
+  'Bulut kaydı güncel':'Simpenan ing awan wis paling anyar','Bulut kaydı eşitleniyor…':'Nyelarasake simpenan ing awan…',
+  'Güvenli bulut kaydı güncel; eski kayıt korundu.':'Simpenan ing awan aman lan paling anyar; simpenan lawas tetep ana.',
+  'Bulut kayıt okunamadı; yerel kayıt korundu.':'Simpenan ing awan ora bisa diwaca; simpenan lokal tetep ana.'
+ });
+})();
+
 /* Offline, mutation-scoped localization: never walk the whole page for a timer tick. */
 (()=>{'use strict';const {labels,dict}=window.kdLocaleData;
 const selected=()=>{const value=localStorage.getItem('kd6_lang')||'auto',device=(navigator.language||'tr').toLowerCase().split('-')[0],code=value==='auto'?({fil:'tl',in:'id'}[device]||device):value;return Object.hasOwn(labels,code)?code:'en'};

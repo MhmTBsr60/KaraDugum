@@ -22,7 +22,7 @@
     ta: ['விளையாட்டிலிருந்து வெளியேற விரும்புகிறீர்களா?', 'வெளியேறு', 'விளையாட்டைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'],
     pa: ['ਕੀ ਤੁਸੀਂ ਖੇਡ ਤੋਂ ਬਾਹਰ ਜਾਣਾ ਚਾਹੁੰਦੇ ਹੋ?', 'ਬਾਹਰ ਜਾਓ', 'ਖੇਡ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।'],
     sw: ['Unataka kuondoka kwenye mchezo?', 'TOKA', 'Mchezo haukuweza kuhifadhiwa. Jaribu tena.'],
-    tl: ['Gusto mo bang lumabas sa laro?', 'LUMABAS', 'Hindi na-save ang laro. Subukan muli.'],
+    tl: ['Gusto mo bang lumabas sa laro?', 'LUMABAS', 'Hindi naitala ang laro. Subukan muli.'],
     fa: ['می‌خواهی از بازی خارج شوی؟', 'خروج', 'بازی ذخیره نشد. دوباره تلاش کن.'],
     ko: ['게임을 종료할까요?', '종료', '게임을 저장하지 못했습니다. 다시 시도하세요.'],
     jv: ['Kowe arep metu saka dolanan?', 'METU', 'Dolanane ora bisa disimpen. Coba maneh.'],

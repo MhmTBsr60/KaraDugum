@@ -12,6 +12,7 @@
  const haloSprites=new Map(), channelTextures=new Map(), svgArms=new Map();
  const steady=document.createElement('canvas'),steadyContext=steady.getContext('2d');
  const stoneStencil=document.createElement('canvas'),stoneLight=document.createElement('canvas');
+ let stoneScratch=null,stoneScratchContext=null;
  stoneLight.width=stoneLight.height=1;
  const stencilContext=stoneStencil.getContext('2d'),stoneContext=stoneLight.getContext('2d');
  const stoneBrushes=new Map(),stonePaths=new Map();
@@ -31,8 +32,9 @@
  const stop=()=>{effects=emptyEffects();bursts=[];wave=null;fading=[];cancelAnimationFrame(frame);frame=0;canvas.remove();if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');};
  // Board size and UI changes invalidate all boxes. Consecutive moves in one
  // animation frame accumulate cell indices until geometry and stencil are current.
- let fullGeometry=true,stoneStencilDirty=true;
- const dirtyCells=new Set();
+ let fullGeometry=true,stoneStencilDirty=true,stoneDirtyAll=true;
+ const dirtyCells=new Set(),stoneDirtyCells=new Set();
+ let planAdjacency=null;
  function geometry(){
   const cells=board.children, scale=Math.min(1.5,devicePixelRatio||1);
   // The HUD can move the board without resizing it (e.g. first-run instructions).
@@ -41,7 +43,7 @@
   const measureAll=fullGeometry||!rect||boxes.length!==values.length||scale!==pixelScale||
    b.left!==rect.x||b.top!==rect.y||b.width!==rect.width||b.height!==rect.height;
   if(measureAll){
-   fullGeometry=true;
+   fullGeometry=true;stoneDirtyAll=true;stoneStencilDirty=true;stoneDirtyCells.clear();
    rect={x:b.left,y:b.top,width:b.width,height:b.height};
    pixelScale=scale;
    const w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);
@@ -53,7 +55,7 @@
   for(const i of measureAll?values.keys():dirtyCells){
    const cell=cells[i];if(!cell?.classList.contains('tile'))return false;
    const svg=cell.querySelector('.kdSculptedPipe');
-   let box=boxes[i];
+   let box=boxes[i];const oldBox=box,oldMask=box?.mask,oldShell=box?.shell;
    // A quarter-turn edits paths inside the same fixed viewBox. Scroll, resize,
    // UI layout and theme changes invalidate all boxes; revealing fog replaces the SVG.
    if(!box||box.cell!==cell||Boolean(box.svg)!==Boolean(svg)){
@@ -65,6 +67,7 @@
    box.svg=svg;
    box.mask=Number(svg?.dataset.pipeMask);
    box.shell=svg?.querySelector('.kdPipeShell')?.getAttribute('d');
+   if(!measureAll&&(box!==oldBox||box.mask!==oldMask||box.shell!==oldShell)){stoneDirtyCells.add(i);stoneStencilDirty=true;}
   }
   return boxes.length===values.length;
  }
@@ -99,7 +102,7 @@
  function line(a,points,back=false){const b=boxes[a],p=back?points.slice().reverse():points;return p.map(([x,y])=>[b.x+x*b.w/100,b.y+y*b.h/100]);}
  function refreshSegments(){
   const previous=new Map(segments.map(s=>[s.id,s]));
-  segments=[];
+  segments=[];planAdjacency=null;
   cacheSvgArms();
   for(const e of net.edges){
    const old=previous.get(e.id),backwards=net.ranks[e.a]>net.ranks[e.b];
@@ -128,8 +131,10 @@
  // Geometry plans are built only after actual board layout updates, never per paint.
  // Dijkstra distance orders the cosmetic wave on the CURRENT reciprocal graph.
  function planEnergy(seedIds,all=false){
-  const adj=values.map(()=>[]),allowed=new Set(),roots=[];
-  for(const s of segments){adj[s.a].push([s.b,s]);adj[s.b].push([s.a,s]);}
+  const allowed=new Set(),roots=[];
+  // All active bursts in the same geometry revision share the same undirected graph.
+  if(!planAdjacency){planAdjacency=values.map(()=>[]);for(const s of segments){planAdjacency[s.a].push([s.b,s]);planAdjacency[s.b].push([s.a,s]);}}
+  const adj=planAdjacency;
   const seeds=all?segments:segments.filter(s=>seedIds.includes(s.id));
   for(const seed of seeds){
    if(allowed.has(seed.a))continue;
@@ -168,19 +173,22 @@
  function buildRibbon(points,radius){
   const ribbon=new Path2D();
   if(points.length<2)return ribbon;
-  const rim=[[],[]];
+  // Feed the leading rim straight into Path2D and keep only the far rim.
+  // The point order and all floating-point calculations are unchanged.
+  const opposite=new Array(points.length*2);
   for(let i=0;i<points.length;i++){
    const [x,y]=points[i],before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)];
    const dx=after[0]-before[0],dy=after[1]-before[1],length=Math.hypot(dx,dy)||1;
    const w=typeof radius==='function'?radius(i/(points.length-1)):radius;
-   rim[0].push([x-dy*w/length,y+dx*w/length]);
-   rim[1].push([x+dy*w/length,y-dx*w/length]);
+   if(i)ribbon.lineTo(x-dy*w/length,y+dx*w/length);else ribbon.moveTo(x-dy*w/length,y+dx*w/length);
+   opposite[2*i]=x+dy*w/length;opposite[2*i+1]=y-dx*w/length;
   }
-  [...rim[0],...rim[1].reverse()].forEach(([x,y],i)=>i?ribbon.lineTo(x,y):ribbon.moveTo(x,y));
+  for(let i=points.length-1;i>=0;i--)ribbon.lineTo(opposite[2*i],opposite[2*i+1]);
   ribbon.closePath();
   return ribbon;
  }
- function rgb(hex){return hex.slice(1).match(/../g).map(value=>parseInt(value,16));}
+ const rgbCache=new Map();
+ function rgb(hex){let value=rgbCache.get(hex);if(!value){value=hex.slice(1).match(/../g).map(value=>parseInt(value,16));rgbCache.set(hex,value);}return value;}
  function mix(a,b,t){return a.map((value,i)=>Math.round(value+(b[i]-value)*t));}
  function rgba(hex,alpha){return 'rgba('+rgb(hex).join(',')+','+alpha+')';}
  function stroke(points,color,width,alpha,target=ctx){
@@ -251,25 +259,68 @@
  // opacity use global propagation distance, so the crest can cross a seam.
  // The moving crest illuminates nearby stone. Cache its receiving surface
  // by layout: inset tiles keep their grid and every metal silhouette is cut out.
+ /* A stable board only changes a few pipe silhouettes per move. Repaint
+    precisely their affected pixel rectangle, with enough margin for the
+    outer stroke, end caps, collar and antialiasing. The original full mask
+    algorithm and draw order are used inside that rectangle. */
  function rebuildStoneStencil(){
   if(!stencilContext||!stoneContext||staticOnly()||low)return;
   const w=Math.ceil(rect.width*stoneScale),h=Math.ceil(rect.height*stoneScale);
-  if(stoneStencil.width!==w||stoneStencil.height!==h){stoneStencil.width=w;stoneStencil.height=h;}
-  const painter=stencilContext;
+  const resized=stoneStencil.width!==w||stoneStencil.height!==h;
+  if(resized){stoneStencil.width=w;stoneStencil.height=h;}
+  let full=stoneDirtyAll||resized||!stoneDirtyCells.size||stoneDirtyCells.size>1;
+  let left=0,top=0,right=w,bottom=h;
+  // For a pipe at max width, stroke radius <= (20+12)/2 viewBox
+  // units, with collars <= 18 units. A quarter of a tile plus four
+  // CSS pixels conservatively covers all masks and antialiasing.
+  let margin=4;
+  for(const box of boxes)if(box)margin=Math.max(margin,Math.max(box.tile.w,box.tile.h,box.w,box.h)*.25+4);
+  if(!full){
+   left=w;top=h;right=0;bottom=0;
+   // End the clip in the gap around complete tiles, never through an
+   // antialiased pipe. One neighbouring row/column covers every possible
+   // overlapping stroke from the changed silhouette.
+   const n=Math.sqrt(boxes.length);
+   for(const i of stoneDirtyCells){
+    const row=Math.floor(i/n),col=i%n;
+    for(let y=Math.max(0,row-1);y<=Math.min(n-1,row+1);y++)
+     for(let x=Math.max(0,col-1);x<=Math.min(n-1,col+1);x++){
+      const t=boxes[y*n+x]?.tile;if(!t)continue;
+      left=Math.min(left,Math.floor(t.x*stoneScale));top=Math.min(top,Math.floor(t.y*stoneScale));
+      right=Math.max(right,Math.ceil((t.x+t.w)*stoneScale));bottom=Math.max(bottom,Math.ceil((t.y+t.h)*stoneScale));
+     }
+   }
+   left=Math.max(0,left);top=Math.max(0,top);right=Math.min(w,right);bottom=Math.min(h,bottom);
+   if(right<=left||bottom<=top||(right-left)*(bottom-top)>w*h*.70){full=true;left=0;top=0;right=w;bottom=h;}
+  }
+  // Rasterize the affected complete silhouettes in an unclipped canvas
+  // of the same dimensions. Clipping a stroked Path2D can change Skia's
+  // antialias coverage even away from the clip edge. Copy the exact pixel
+  // rectangle afterwards instead of clipping the rasterizer.
+  if(!full){
+   if(!stoneScratch){stoneScratch=document.createElement('canvas');stoneScratchContext=stoneScratch.getContext('2d');}
+   if(!stoneScratchContext)full=true;
+   else if(stoneScratch.width!==w||stoneScratch.height!==h){stoneScratch.width=w;stoneScratch.height=h;}
+  }
+  const painter=full?stencilContext:stoneScratchContext;
+  painter.save();
+  painter.setTransform(1,0,0,1,0,0);
+  painter.clearRect(0,0,w,h);
   painter.setTransform(stoneScale,0,0,stoneScale,0,0);
-  painter.clearRect(0,0,rect.width,rect.height);
+  const l=left/stoneScale,t=top/stoneScale,r=right/stoneScale,b=bottom/stoneScale;
+  const intersects=(box,pad=0)=>full||!(box.x+box.w+pad<l||box.x-pad>r||box.y+box.h+pad<t||box.y-pad>b);
   painter.fillStyle='#fff';
   painter.globalCompositeOperation='source-over';
   const inset=2.3;
   for(const box of boxes){
-   const t=box.tile;
+   const t=box.tile;if(!intersects(t))continue;
    painter.beginPath();painter.roundRect(t.x+inset,t.y+inset,t.w-2*inset,t.h-2*inset,3);
    painter.fill();
   }
   painter.globalCompositeOperation='destination-out';
   painter.strokeStyle='#fff';painter.lineJoin='round';painter.lineCap='round';
   for(const box of boxes){
-   if(!box.shell)continue;
+   if(!box.shell||!intersects(box,margin))continue;
    painter.save();painter.translate(box.x,box.y);painter.scale(box.w/100,box.h/100);
    const tube=channelWidth();
    painter.lineWidth=tube+12;
@@ -286,7 +337,15 @@
    }
    painter.restore();
   }
-  painter.globalCompositeOperation='source-over';
+  painter.restore();
+  if(!full){
+   const target=stencilContext;
+   target.save();target.setTransform(1,0,0,1,0,0);target.globalCompositeOperation='source-over';target.globalAlpha=1;
+   target.clearRect(left,top,right-left,bottom-top);
+   target.drawImage(stoneScratch,left,top,right-left,bottom-top,left,top,right-left,bottom-top);
+   target.restore();
+  }
+  stoneDirtyAll=false;stoneDirtyCells.clear();
  }
 
  function stoneBrush(color){
@@ -323,10 +382,10 @@
   if(stoneStencilDirty){rebuildStoneStencil();stoneStencilDirty=false;}
   // Limit the mask and screen composite to the moving footprint. Dense boards
   // use at most one stamp, so the compositor touches only a small stone area.
-  const left=Math.max(0,Math.floor(Math.min(...stamps.map(s=>s.center[0]-s.radius))*stoneScale));
-  const top=Math.max(0,Math.floor(Math.min(...stamps.map(s=>s.center[1]-s.radius))*stoneScale));
-  const right=Math.min(stoneStencil.width,Math.ceil(Math.max(...stamps.map(s=>s.center[0]+s.radius))*stoneScale));
-  const bottom=Math.min(stoneStencil.height,Math.ceil(Math.max(...stamps.map(s=>s.center[1]+s.radius))*stoneScale));
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(const {center:[x,y],radius} of stamps){minX=Math.min(minX,x-radius);minY=Math.min(minY,y-radius);maxX=Math.max(maxX,x+radius);maxY=Math.max(maxY,y+radius);}
+  const left=Math.max(0,Math.floor(minX*stoneScale)),top=Math.max(0,Math.floor(minY*stoneScale));
+  const right=Math.min(stoneStencil.width,Math.ceil(maxX*stoneScale)),bottom=Math.min(stoneStencil.height,Math.ceil(maxY*stoneScale));
   const width=right-left,height=bottom-top;
   if(width<=0||height<=0)return;
   // A dense board illuminates a small patch. Composite only that patch,
@@ -531,7 +590,7 @@
   if(!enabled()||blocked()){stop();return;}
   // Completion is reported by the existing engine/reward flow, not inferred from lit ports.
   if(!state.locked&&lastRun){lastRun='';wave=null;if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');}const run=state.locked&&window.kdLastWin?.id;if(run&&run!==lastRun){lastRun=run;const duration=staticOnly()?0:WIN_MS;wave={start:null,duration};document.body.classList.add('kdFlowCelebrating');}
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;const networkChanged=rebuildSettled(...(palettes[theme]||palettes.gold));fullGeometry=false;dirtyCells.clear();
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry){stoneDirtyAll=true;stoneStencilDirty=true;}const networkChanged=rebuildSettled(...(palettes[theme]||palettes.gold));fullGeometry=false;dirtyCells.clear();
    for(const event of wave?[wave]:bursts){
     if(networkChanged||!event.plan)event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();

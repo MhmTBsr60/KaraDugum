@@ -28,10 +28,10 @@
     ta: ['தோற்றத்தை வாங்கு', 'விலை', 'தற்போதைய இருப்பு', 'ரத்துசெய்', 'வாங்கு', 'மூடு', 'இந்தத் தோற்றத்தை வாங்கப் போதுமான படிகங்கள் உங்களிடம் இல்லை.', 'வாங்கும் முன் மேகச் சேமிப்பை ஒத்திசைக்கவும்.', 'வாங்கியதைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.', 'கூடுதலாகத் தேவைப்படும் படிகங்கள்'],
     pa: ['ਥੀਮ ਖਰੀਦੋ', 'ਕੀਮਤ', 'ਮੌਜੂਦਾ ਬਕਾਇਆ', 'ਰੱਦ ਕਰੋ', 'ਖਰੀਦੋ', 'ਬੰਦ ਕਰੋ', 'ਇਸ ਥੀਮ ਲਈ ਤੁਹਾਡੇ ਕੋਲ ਕਾਫ਼ੀ ਕ੍ਰਿਸਟਲ ਨਹੀਂ ਹਨ।', 'ਖਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ ਕਲਾਊਡ ਸੇਵ ਸਿੰਕ ਕਰੋ।', 'ਖਰੀਦ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।', 'ਹੋਰ ਲੋੜੀਂਦੇ ਕ੍ਰਿਸਟਲ'],
     sw: ['Nunua mandhari', 'Bei', 'Salio la sasa', 'GHAIRI', 'NUNUA', 'Funga', 'Huna fuwele za kutosha kwa mandhari haya.', 'Sawazisha hifadhi ya mchezo kwenye wingu kabla ya kununua.', 'Ununuzi haukuweza kuhifadhiwa. Jaribu tena.', 'Fuwele zinazokosekana'],
-    tl: ['Bumili ng tema', 'Presyo', 'Kasalukuyang balanse', 'KANSELAHIN', 'BUMILI', 'Isara', 'Kulang ang mga kristal mo para sa temang ito.', 'I-sync muna ang cloud save bago bumili.', 'Hindi na-save ang pagbili. Subukan muli.', 'Kulang na kristal'],
+    tl: ['Bumili ng tema', 'Presyo', 'Kasalukuyang balanse', 'KANSELAHIN', 'BUMILI', 'Isara', 'Kulang ang mga kristal mo para sa temang ito.', 'Itugma muna ang tala sa ulap bago bumili.', 'Hindi naitala ang pagbili. Subukan muli.', 'Kulang na kristal'],
     fa: ['خرید تم', 'قیمت', 'موجودی فعلی', 'لغو', 'خرید', 'بستن', 'برای خرید این تم بلور کافی نداری.', 'پیش از خرید، ذخیرهٔ ابری را همگام‌سازی کن.', 'خرید ذخیره نشد. دوباره تلاش کن.', 'بلورهای کسری'],
     ko: ['테마 구매', '가격', '현재 잔액', '취소', '구매', '닫기', '이 테마를 구매할 크리스탈이 부족합니다.', '구매 전에 클라우드 저장을 동기화하세요.', '구매 내역을 저장하지 못했습니다. 다시 시도하세요.', '부족한 크리스탈'],
-    jv: ['Tuku tema', 'Rega', 'Saldo saiki', 'BATAL', 'TUKU', 'Tutup', 'Kristalmu ora cukup kanggo tuku tema iki.', 'Sinkronake simpenan ing cloud sadurunge tuku.', 'Tukune ora bisa disimpen. Coba maneh.', 'Kristal sing kurang'],
+    jv: ['Tuku tema', 'Rega', 'Saldo saiki', 'BATAL', 'TUKU', 'Tutup', 'Kristalmu ora cukup kanggo tuku tema iki.', 'Cocogake simpenan ing awan sadurunge tuku.', 'Tukune ora bisa disimpen. Coba maneh.', 'Kristal sing kurang'],
   };
   for (const [language, values] of Object.entries(copy)) {
     const dictionary = window.kdLocaleData.dict[language];

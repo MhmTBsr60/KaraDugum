@@ -4,14 +4,14 @@ html[data-kd-theme="gold"] #kdGame {
  background:#081727 url('assets/gameplay-a/game-texture.webp') center/100% auto repeat;
 }
 html[data-kd-theme="gold"] #kdGame::before {
- inset:0;z-index:-1;border:0;border-radius:0;box-shadow:none;
+ z-index:-1;border:0;border-radius:0;box-shadow:none;
  background:url('assets/gameplay-a/game-top.webp') top center/76% 19px no-repeat,
  url('assets/gameplay-a/game-floor.webp') bottom center/100% 26px no-repeat,
  url('assets/gameplay-a/game-left.webp') left center/13% 100% no-repeat,
  url('assets/gameplay-a/game-right.webp') right center/13% 100% no-repeat;
  opacity:1;pointer-events:none;
 }
-html[data-kd-theme="gold"] #kdGame>.kdTop {background:none;gap:4px;padding-inline:12px}
+html[data-kd-theme="gold"] #kdGame>.kdTop {background:none;gap:4px}
 html[data-kd-theme="gold"] #kdGame>.kdTop .kdBack {border:1px solid #bd944c;background:#061827;border-radius:10px;color:#ffe8ad}
 html[data-kd-theme] #kdGame>.kdTop .kdTitle {min-width:0;line-height:1.18;text-align:center;overflow-wrap:anywhere;letter-spacing:0}
 html[data-kd-theme="gold"] #kdGame main>.stats .stat {background:linear-gradient(155deg,#0a2234,#061421);border:1px solid #cb9d53;border-radius:12px;box-shadow:inset 0 0 1px #e5ca96}

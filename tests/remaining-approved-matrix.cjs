@@ -1,8 +1,10 @@
-const {chromium}=require('playwright'),fs=require('fs');
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http');
+const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png'};
+const server=http.createServer((req,res)=>{const f=path.resolve(root,'.'+new URL(req.url,'http://127.0.0.1').pathname);if(!f.startsWith(root+'/')||!fs.statSync(f,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
 const langs=Object.keys(JSON.parse(fs.readFileSync(require('path').join(__dirname,'../localization.js'),'utf8').match(/window.kdLocaleData=(\{.*\});/)[1]).labels);
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});let rows=[],err=[];for(const lang of langs){let p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+(async()=>{if(!process.env.KD_TEST_BASE)await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=process.env.KD_TEST_BASE||'http://127.0.0.1:'+server.address().port+'/';const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});let rows=[],err=[];for(const lang of langs){let p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
 await p.addInitScript(lang=>{localStorage.setItem('kd6_lang',lang);localStorage.setItem('kd64_level','300');localStorage.setItem('kd3_sound','0');},lang);
-p.on('pageerror',e=>err.push([lang,e.message]));await p.goto((process.env.KD_TEST_BASE||'http://127.0.0.1:8805/')+'index.html');await p.evaluate(()=>document.querySelector('.kdDailyClose')?.click());await p.waitForTimeout(800);
+p.on('pageerror',e=>err.push([lang,e.message]));await p.goto(base+'index.html');await p.evaluate(()=>document.querySelector('.kdDailyClose')?.click());await p.waitForTimeout(800);
 for(const [width,height] of [[320,568],[390,844],[430,932]]){await p.setViewportSize({width,height});let r={lang,width,height,checks:[],issues:[]};
 for(const [name,route,action,selector,count] of [['daily','daily','', '.kdDailyCalendar>div',30],['workshop','workshop','', '[data-workshop-start]',6],['regions','levels','', '.kdRegionCard',6],['all-levels','levels','[data-all-levels]', '.kdLevel',300],['settings-account','settings','[data-settings-tab=account]','.kdSettingsAccountLive',1],['settings-support','settings','[data-settings-tab=support]','[data-review-store]',1],['achievements','profile','[data-profile-tab=achievements]','[data-achievement]',12]]){
 await p.evaluate(({route,action})=>{kdNavigate(route);if(action)document.querySelector(action)?.click()}, {route,action});await p.waitForTimeout(25);
@@ -12,4 +14,4 @@ if(process.env.KD_MATRIX_SCREENSHOTS&&width===390&&['tr','en','ar','ja'].include
 }
 rows.push(r);fs.writeFileSync(process.env.KD_MATRIX_REPORT||'/tmp/kd-remaining-matrix.json',JSON.stringify({rows,err},null,2));}
 await p.close();console.log(lang,rows.slice(-3).reduce((s,r)=>s+r.issues.length,0));}
-await b.close();console.log('TOTAL',rows.length,rows.reduce((s,r)=>s+r.checks.length,0),rows.reduce((s,r)=>s+r.issues.length,0),err.length);require('assert/strict').equal(rows.reduce((s,r)=>s+r.issues.length,0)+err.length,0)})().catch(e=>{console.error(e);process.exit(1)})
+await b.close();server.close();console.log('TOTAL',rows.length,rows.reduce((s,r)=>s+r.checks.length,0),rows.reduce((s,r)=>s+r.issues.length,0),err.length);require('assert/strict').equal(rows.reduce((s,r)=>s+r.issues.length,0)+err.length,0)})().catch(e=>{server.close();console.error(e);process.exit(1)})

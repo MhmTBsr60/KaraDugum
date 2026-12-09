@@ -1,0 +1,3849 @@
+{
+  "baseline": {
+    "profile": "normal",
+    "source": {
+      "index.html": "3c031129457ca7d959693113170aedcdb12c16e34110d088ac530eea3f2e0e93",
+      "pipe-flow.js": "205a4957bd15f2e7c929707833f1a12763a58674c5f901f538e78337467d4556",
+      "theme-renderer.js": "bbd704edff05f462d62ca59323000a4569ce0b084bf602016a7bbb0835b49cb2",
+      "board-renderer.js": "fb954d9ae93297a8b2d536916f5f27c6bfbdb0b2463eb8b6cf505b4e4f074c46",
+      "gameplay-ui.js": "3778502796e2c89c183a7a079302f87d47598ae5694eb295be7c8df0c201060c",
+      "wheel.js": "cccd6d796df4ebed6e4edc6a2d2031558709550857b4eefa31e4fee6b0f66950",
+      "wheel-motion.js": "fe9619235013557a105ee703c6438b15d6b73836dba1b8103e8981cb4f8ea98c",
+      "approved-ui.js": "045be21ffea46bd3a207d63e6e0b8a0807aea7054b14e63f105e835100cad520",
+      "approved-ui.css": "b183a78b4c833d6671e21523aea747d6a2712ef2472febcddc0637853aa7704f"
+    },
+    "durationMs": 110643.5,
+    "passed": true,
+    "dispatches": 2000,
+    "device": {
+      "cores": 8,
+      "ram": 8,
+      "flow": "full",
+      "glow": true,
+      "reduce": false
+    },
+    "input": "5e79f00d1b81d79035f139c4114c706b6e15870432222a886d3d0b2c5ea8de71",
+    "finalState": "322afee4232cb094f35a7c72a40f3924fc87f17eba119badeb23b875e0bfdd5b",
+    "taskPopulation": "All renderer-main RunTask events starting between the soak start and the final post-checkpoint observation. Includes browser and audit callbacks.",
+    "warmupClicks": 40,
+    "watchdogMs": 20000,
+    "mainThreadTasks": {
+      "n": 25642,
+      "sumMs": 109549.668,
+      "p50": 0.024,
+      "p95": 46.99,
+      "p99": 63.263,
+      "max": 256.974,
+      "over50Ms": 1034
+    },
+    "outsideForcedGc": {
+      "n": 25493,
+      "sumMs": 108425.311,
+      "p50": 0.024,
+      "p95": 47.001,
+      "p99": 63.223,
+      "max": 205.604,
+      "over50Ms": 1030
+    },
+    "observedLongTasks": {
+      "n": 1036,
+      "sumMs": 62351,
+      "p50": 57.0,
+      "p95": 77,
+      "p99": 120,
+      "max": 205
+    },
+    "frameIntervals": {
+      "n": 1980,
+      "sumMs": 107101.2,
+      "p50": 52.5,
+      "p95": 75.7,
+      "p99": 98.4,
+      "max": 232.9
+    },
+    "allDispatchFrames": {
+      "n": 2000,
+      "sumMs": 108020.6,
+      "p50": 52.5,
+      "p95": 75.6,
+      "p99": 96.9,
+      "max": 232.9
+    },
+    "phases": {
+      "dispatch": {
+        "n": 2000,
+        "sumMs": 10436.8,
+        "p50": 4.8,
+        "p95": 8.1,
+        "p99": 15.0,
+        "max": 43.8
+      },
+      "geometry": {
+        "n": 2000,
+        "sumMs": 611.2,
+        "p50": 0.1,
+        "p95": 1.0,
+        "p99": 3.1,
+        "max": 21.8
+      },
+      "refreshSegments": {
+        "n": 2000,
+        "sumMs": 711.3,
+        "p50": 0.1,
+        "p95": 1.0,
+        "p99": 2.2,
+        "max": 14.5
+      },
+      "rebuildSettled": {
+        "n": 2000,
+        "sumMs": 177.8,
+        "p50": 0.0,
+        "p95": 0.7,
+        "p99": 1.0,
+        "max": 4.1
+      },
+      "planEnergy": {
+        "n": 5663,
+        "sumMs": 1089.6,
+        "p50": 0.0,
+        "p95": 0.9,
+        "p99": 2.7,
+        "max": 129.7
+      },
+      "paintSettled": {
+        "n": 2019,
+        "sumMs": 808.6,
+        "p50": 0.1,
+        "p95": 1.1,
+        "p99": 3.1,
+        "max": 4.5
+      },
+      "drawSettled": {
+        "n": 2036,
+        "sumMs": 1234.2,
+        "p50": 0.2,
+        "p95": 3.1,
+        "p99": 4.1,
+        "max": 9.0
+      },
+      "drawStoneReflections": {
+        "n": 2036,
+        "sumMs": 12961.1,
+        "p50": 7.3,
+        "p95": 10.8,
+        "p99": 15.1,
+        "max": 143.8
+      },
+      "render": {
+        "n": 2036,
+        "sumMs": 17555.0,
+        "p50": 9.4,
+        "p95": 14.4,
+        "p99": 19.1,
+        "max": 148.5
+      },
+      "energyRaf": {
+        "n": 2058,
+        "sumMs": 21370.8,
+        "p50": 11.2,
+        "p95": 17.0,
+        "p99": 23.0,
+        "max": 153.0
+      },
+      "textureHit": {
+        "n": 1421,
+        "sumMs": 185.0,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.1,
+        "max": 4.4
+      },
+      "drawChannel": {
+        "n": 6013,
+        "sumMs": 842.5,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.5,
+        "max": 6.7
+      },
+      "drawCrest": {
+        "n": 6013,
+        "sumMs": 1321.7,
+        "p50": 0.1,
+        "p95": 0.9,
+        "p99": 1.5,
+        "max": 7.0
+      },
+      "rebuildStoneStencil": {
+        "n": 1607,
+        "sumMs": 2177.2,
+        "p50": 1.1,
+        "p95": 3.1,
+        "p99": 4.3,
+        "max": 135.6
+      },
+      "drawRing": {
+        "n": 34,
+        "sumMs": 5.2,
+        "p50": 0.1,
+        "p95": 0.7,
+        "p99": 0.8,
+        "max": 0.8
+      },
+      "textureMiss": {
+        "n": 43,
+        "sumMs": 55.6,
+        "p50": 1.1,
+        "p95": 3.2,
+        "p99": 3.6,
+        "max": 3.6
+      },
+      "planExcludingTexture": {
+        "n": 5663,
+        "sumMs": 1089.6,
+        "p50": 0,
+        "p95": 0.9,
+        "p99": 2.7,
+        "max": 129.7
+      },
+      "drawChannelExcludingTexture": {
+        "n": 6013,
+        "sumMs": 601.9,
+        "p50": 0,
+        "p95": 0.7,
+        "p99": 1.1,
+        "max": 6.7
+      }
+    },
+    "layout": {
+      "total": {
+        "n": 3656,
+        "sumMs": 8569.904,
+        "p50": 2.336,
+        "p95": 4.221,
+        "p99": 5.859,
+        "max": 65.082
+      },
+      "overlapMs": {
+        "dispatch": 0,
+        "geometry": 28.374,
+        "refreshSegments": 0.019,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0,
+        "energyRaf": 28.393,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 31.527
+      }
+    },
+    "styleRecalculation": {
+      "total": {
+        "n": 3656,
+        "sumMs": 19586.382,
+        "p50": 6.308,
+        "p95": 11.196,
+        "p99": 14.605,
+        "max": 57.768
+      },
+      "overlapMs": {
+        "dispatch": 0,
+        "geometry": 82.563,
+        "refreshSegments": 0,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0,
+        "energyRaf": 82.566,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 90.106
+      }
+    },
+    "longestTasks": [
+      {
+        "start": 70137.30000001192,
+        "duration": 205,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 12.5,
+          "geometry": 0.1,
+          "refreshSegments": 0.4,
+          "rebuildSettled": 0.0,
+          "planEnergy": 3.4,
+          "paintSettled": 1.3,
+          "drawSettled": 1.3,
+          "drawStoneReflections": 143.8,
+          "render": 148.5,
+          "energyRaf": 152.5,
+          "textureHit": 0.1,
+          "drawChannel": 0.1,
+          "drawCrest": 3.0,
+          "rebuildStoneStencil": 135.6,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 163.448
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 70137.312,
+            "ms": 205.604,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 70138.07,
+            "ms": 152.565,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 70138.083,
+            "ms": 152.535,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "MajorGC",
+            "startMs": 70149.49,
+            "ms": 128.524,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 70290.636,
+            "ms": 14.328,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 70305.317,
+            "ms": 12.163,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 70293.419,
+            "ms": 11.433,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 70293.962,
+            "ms": 10.681,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layerize",
+            "startMs": 70328.082,
+            "ms": 9.195,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 70317.491,
+            "ms": 4.432,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 70321.952,
+            "ms": 2.162,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 70324.27,
+            "ms": 1.646,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 41695.30000001192,
+        "duration": 202,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 9.7,
+          "geometry": 0.0,
+          "refreshSegments": 1.1,
+          "rebuildSettled": 0.0,
+          "planEnergy": 133.0,
+          "paintSettled": 0.2,
+          "drawSettled": 0.2,
+          "drawStoneReflections": 11.3,
+          "render": 18.1,
+          "energyRaf": 153.0,
+          "textureHit": 0.3,
+          "drawChannel": 0.4,
+          "drawCrest": 0.8,
+          "rebuildStoneStencil": 2.4,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 160.737
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 41695.336,
+            "ms": 201.992,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 41701.321,
+            "ms": 153.094,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 41701.336,
+            "ms": 153.063,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "MajorGC",
+            "startMs": 41704.165,
+            "ms": 127.459,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 41854.416,
+            "ms": 11.908,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 41869.105,
+            "ms": 10.38,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 41856.593,
+            "ms": 9.584,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 41857.663,
+            "ms": 7.443,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layerize",
+            "startMs": 41889.207,
+            "ms": 6.508,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 41879.499,
+            "ms": 3.517,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 41897.759,
+            "ms": 3.153,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 41697.234,
+            "ms": 2.73,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 14791.20000000298,
+        "duration": 191,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 30.2,
+          "geometry": 17.0,
+          "refreshSegments": 4.1,
+          "rebuildSettled": 4.1,
+          "planEnergy": 2.4,
+          "paintSettled": 2.5,
+          "drawSettled": 2.6,
+          "drawStoneReflections": 17.6,
+          "render": 40.9,
+          "energyRaf": 75.7,
+          "textureHit": 0.4,
+          "drawChannel": 0.7,
+          "drawCrest": 7.2,
+          "rebuildStoneStencil": 3.2,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 102.52
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 14791.188,
+            "ms": 191.647,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 14801.374,
+            "ms": 76.945,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 14801.468,
+            "ms": 75.623,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 14878.323,
+            "ms": 33.237,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 14881.529,
+            "ms": 29.058,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 14885.432,
+            "ms": 22.575,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layerize",
+            "startMs": 14952.024,
+            "ms": 22.513,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 14918.995,
+            "ms": 11.085,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 14791.306,
+            "ms": 8.541,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 14930.828,
+            "ms": 8.481,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 14944.576,
+            "ms": 6.495,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 14944.633,
+            "ms": 6.236,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 28872.70000000298,
+        "duration": 176,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 5.8,
+          "geometry": 0.0,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0.1,
+          "planEnergy": 0.7,
+          "paintSettled": 0.0,
+          "drawSettled": 0.0,
+          "drawStoneReflections": 7.1,
+          "render": 9.1,
+          "energyRaf": 10.9,
+          "textureHit": 0,
+          "drawChannel": 0.6,
+          "drawCrest": 0.9,
+          "rebuildStoneStencil": 1.4,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 16.223
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 28872.645,
+            "ms": 176.366,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 28904.166,
+            "ms": 65.082,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 29005.33,
+            "ms": 30.328,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 28988.96,
+            "ms": 13.456,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 28990.416,
+            "ms": 11.992,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 28878.354,
+            "ms": 10.929,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 28878.367,
+            "ms": 10.905,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 28972.107,
+            "ms": 10.724,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 28895.838,
+            "ms": 8.317,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 28889.284,
+            "ms": 6.524,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 28889.403,
+            "ms": 5.904,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 28890.091,
+            "ms": 5.121,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          }
+        ]
+      },
+      {
+        "start": 96424.80000001192,
+        "duration": 159,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.1,
+          "geometry": 0.4,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0.0,
+          "planEnergy": 1.3,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 7.1,
+          "render": 8.8,
+          "energyRaf": 11.2,
+          "textureHit": 0.1,
+          "drawChannel": 0.1,
+          "drawCrest": 0.9,
+          "rebuildStoneStencil": 1.1,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 16.872
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 96424.827,
+            "ms": 159.249,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 96461.783,
+            "ms": 101.952,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 96430.26,
+            "ms": 11.321,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 96430.276,
+            "ms": 11.294,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 96441.582,
+            "ms": 6.707,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 96448.304,
+            "ms": 6.604,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 96441.705,
+            "ms": 6.077,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 96442.702,
+            "ms": 4.487,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Paint",
+            "startMs": 96459.355,
+            "ms": 2.401,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 96459.877,
+            "ms": 1.874,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 96455.684,
+            "ms": 1.724,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 96424.855,
+            "ms": 1.707,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 10701.60000000894,
+        "duration": 155,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 43.8,
+          "geometry": 0.1,
+          "refreshSegments": 0.9,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.2,
+          "paintSettled": 0.2,
+          "drawSettled": 0.2,
+          "drawStoneReflections": 10.3,
+          "render": 14.6,
+          "energyRaf": 17.0,
+          "textureHit": 0,
+          "drawChannel": 1.1,
+          "drawCrest": 0.9,
+          "rebuildStoneStencil": 1.4,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 48.865
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 10701.554,
+            "ms": 155.444,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 10724.566,
+            "ms": 60.647,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 10725.689,
+            "ms": 41.444,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 10790.918,
+            "ms": 31.439,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 10706.693,
+            "ms": 17.872,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 10707.534,
+            "ms": 16.963,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 10748.036,
+            "ms": 11.696,
+            "function": "",
+            "source": "feedback.js",
+            "line": 54
+          },
+          {
+            "event": "Layerize",
+            "startMs": 10835.082,
+            "ms": 10.837,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 10725.834,
+            "ms": 10.377,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 10760.612,
+            "ms": 6.516,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 10822.372,
+            "ms": 6.336,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 10779.671,
+            "ms": 5.524,
+            "function": "flush",
+            "source": "localization.js",
+            "line": 133
+          }
+        ]
+      },
+      {
+        "start": 94206.90000000596,
+        "duration": 150,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 42.6,
+          "geometry": 0.1,
+          "refreshSegments": 0.0,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.1,
+          "paintSettled": 0.0,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 7.8,
+          "render": 9.6,
+          "energyRaf": 9.8,
+          "textureHit": 0,
+          "drawChannel": 0.0,
+          "drawCrest": 1.0,
+          "rebuildStoneStencil": 0.1,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 49.138
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 94206.916,
+            "ms": 150.249,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 94216.985,
+            "ms": 48.294,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 94217.101,
+            "ms": 41.783,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 94265.384,
+            "ms": 38.118,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 94217.915,
+            "ms": 30.701,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layerize",
+            "startMs": 94328.789,
+            "ms": 18.206,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 94304.255,
+            "ms": 12.348,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 94207.177,
+            "ms": 9.807,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 94207.19,
+            "ms": 9.782,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Paint",
+            "startMs": 94320.684,
+            "ms": 4.416,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 94320.718,
+            "ms": 4.376,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 94317.869,
+            "ms": 2.508,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 72258.90000000596,
+        "duration": 138,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.9,
+          "geometry": 5.8,
+          "refreshSegments": 7.0,
+          "rebuildSettled": 0.0,
+          "planEnergy": 19.7,
+          "paintSettled": 1.5,
+          "drawSettled": 1.5,
+          "drawStoneReflections": 10.5,
+          "render": 16.4,
+          "energyRaf": 63.1,
+          "textureHit": 0.3,
+          "drawChannel": 0.6,
+          "drawCrest": 1.3,
+          "rebuildStoneStencil": 1.8,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 72.728
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 72258.864,
+            "ms": 138.164,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 72274.959,
+            "ms": 73.232,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 72281.715,
+            "ms": 66.457,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "MinorGC",
+            "startMs": 72312.259,
+            "ms": 18.441,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 72379.884,
+            "ms": 12.198,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 72357.811,
+            "ms": 10.837,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 72348.193,
+            "ms": 8.746,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 72349.99,
+            "ms": 6.828,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 72350.685,
+            "ms": 6.023,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layout",
+            "startMs": 72369.033,
+            "ms": 3.62,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 72376.934,
+            "ms": 2.853,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 72376.969,
+            "ms": 2.813,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      }
+    ],
+    "peakEnergyRaf": {
+      "startMs": 41701.4,
+      "durationMs": 153.0,
+      "layoutMs": 0,
+      "styleMs": 0,
+      "forcedGcOverlapMs": 0,
+      "phaseOverlapMs": {
+        "dispatch": 0,
+        "geometry": 0.0,
+        "refreshSegments": 1.1,
+        "rebuildSettled": 0.0,
+        "planEnergy": 133.0,
+        "paintSettled": 0.2,
+        "drawSettled": 0.2,
+        "drawStoneReflections": 11.3,
+        "render": 18.1,
+        "energyRaf": 153.0,
+        "textureHit": 0.3,
+        "drawChannel": 0.4,
+        "drawCrest": 0.8,
+        "rebuildStoneStencil": 2.4,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 152.999,
+        "planExcludingTexture": 133.0,
+        "drawChannelExcludingTexture": 0.1
+      }
+    },
+    "note": "Phase durations are wall time and can nest; planExcludingTexture and drawChannelExcludingTexture remove nested texture time. Layout and style overlap are charged only once within each named phase. Browser GPU-thread costs are not included."
+  },
+  "discarded-first-optimization": {
+    "profile": "normal",
+    "source": {
+      "index.html": "d99a82653a36ada33f319fca346dd721c4945e434f0df49ae2dd42e0a52d637e",
+      "pipe-flow.js": "64f4adeee74706d0173caf9081ca366c7e6ea3af9a056fa4df1dd1e944937c1b",
+      "theme-renderer.js": "bbd704edff05f462d62ca59323000a4569ce0b084bf602016a7bbb0835b49cb2",
+      "board-renderer.js": "fb954d9ae93297a8b2d536916f5f27c6bfbdb0b2463eb8b6cf505b4e4f074c46",
+      "gameplay-ui.js": "3778502796e2c89c183a7a079302f87d47598ae5694eb295be7c8df0c201060c",
+      "wheel.js": "cccd6d796df4ebed6e4edc6a2d2031558709550857b4eefa31e4fee6b0f66950",
+      "wheel-motion.js": "fe9619235013557a105ee703c6438b15d6b73836dba1b8103e8981cb4f8ea98c",
+      "approved-ui.js": "045be21ffea46bd3a207d63e6e0b8a0807aea7054b14e63f105e835100cad520",
+      "approved-ui.css": "b183a78b4c833d6671e21523aea747d6a2712ef2472febcddc0637853aa7704f"
+    },
+    "durationMs": 112800.4,
+    "passed": true,
+    "dispatches": 2000,
+    "device": {
+      "cores": 8,
+      "ram": 8,
+      "flow": "full",
+      "glow": true,
+      "reduce": false
+    },
+    "input": "5e79f00d1b81d79035f139c4114c706b6e15870432222a886d3d0b2c5ea8de71",
+    "finalState": "322afee4232cb094f35a7c72a40f3924fc87f17eba119badeb23b875e0bfdd5b",
+    "taskPopulation": "All renderer-main RunTask events starting between the soak start and the final post-checkpoint observation. Includes browser and audit callbacks.",
+    "warmupClicks": 40,
+    "watchdogMs": 20000,
+    "mainThreadTasks": {
+      "n": 25756,
+      "sumMs": 111756.49,
+      "p50": 0.019,
+      "p95": 47.548,
+      "p99": 63.803,
+      "max": 333.168,
+      "over50Ms": 1092
+    },
+    "outsideForcedGc": {
+      "n": 25653,
+      "sumMs": 110383.003,
+      "p50": 0.019,
+      "p95": 47.618,
+      "p99": 63.698,
+      "max": 209.296,
+      "over50Ms": 1088
+    },
+    "observedLongTasks": {
+      "n": 1092,
+      "sumMs": 65215,
+      "p50": 57.0,
+      "p95": 76,
+      "p99": 104,
+      "max": 209
+    },
+    "frameIntervals": {
+      "n": 1980,
+      "sumMs": 108961.6,
+      "p50": 53.2,
+      "p95": 76.6,
+      "p99": 96.7,
+      "max": 245.4
+    },
+    "allDispatchFrames": {
+      "n": 2000,
+      "sumMs": 109917.1,
+      "p50": 53.15,
+      "p95": 76.6,
+      "p99": 95.1,
+      "max": 245.4
+    },
+    "phases": {
+      "dispatch": {
+        "n": 2000,
+        "sumMs": 10102.2,
+        "p50": 4.6,
+        "p95": 7.8,
+        "p99": 14.9,
+        "max": 36.1
+      },
+      "geometry": {
+        "n": 2000,
+        "sumMs": 611.2,
+        "p50": 0.1,
+        "p95": 1.0,
+        "p99": 2.3,
+        "max": 16.5
+      },
+      "refreshSegments": {
+        "n": 2000,
+        "sumMs": 828.5,
+        "p50": 0.2,
+        "p95": 1.1,
+        "p99": 2.5,
+        "max": 7.5
+      },
+      "rebuildSettled": {
+        "n": 2000,
+        "sumMs": 188.2,
+        "p50": 0.0,
+        "p95": 0.7,
+        "p99": 1.0,
+        "max": 3.3
+      },
+      "planEnergy": {
+        "n": 5663,
+        "sumMs": 950.4,
+        "p50": 0.0,
+        "p95": 0.9,
+        "p99": 1.8,
+        "max": 16.2
+      },
+      "paintSettled": {
+        "n": 2020,
+        "sumMs": 919.4,
+        "p50": 0.2,
+        "p95": 1.1,
+        "p99": 2.6,
+        "max": 5.7
+      },
+      "drawSettled": {
+        "n": 2036,
+        "sumMs": 1379.9,
+        "p50": 0.5,
+        "p95": 3.0,
+        "p99": 4.3,
+        "max": 8.0
+      },
+      "drawStoneReflections": {
+        "n": 2036,
+        "sumMs": 11438.8,
+        "p50": 6.45,
+        "p95": 10.2,
+        "p99": 14.0,
+        "max": 29.6
+      },
+      "render": {
+        "n": 2036,
+        "sumMs": 16173.2,
+        "p50": 8.5,
+        "p95": 13.5,
+        "p99": 17.7,
+        "max": 31.4
+      },
+      "energyRaf": {
+        "n": 2056,
+        "sumMs": 20187.7,
+        "p50": 10.2,
+        "p95": 16.3,
+        "p99": 22.5,
+        "max": 37.2
+      },
+      "textureHit": {
+        "n": 1431,
+        "sumMs": 195.1,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.2,
+        "max": 3.4
+      },
+      "drawChannel": {
+        "n": 5975,
+        "sumMs": 875.2,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.5,
+        "max": 5.7
+      },
+      "drawCrest": {
+        "n": 5975,
+        "sumMs": 1335.8,
+        "p50": 0.1,
+        "p95": 0.9,
+        "p99": 1.4,
+        "max": 9.5
+      },
+      "rebuildStoneStencil": {
+        "n": 1627,
+        "sumMs": 7478.7,
+        "p50": 4.9,
+        "p95": 8.7,
+        "p99": 11.3,
+        "max": 23.1
+      },
+      "drawRing": {
+        "n": 31,
+        "sumMs": 6.4,
+        "p50": 0.1,
+        "p95": 0.8,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "textureMiss": {
+        "n": 44,
+        "sumMs": 61.7,
+        "p50": 1.2,
+        "p95": 2.9,
+        "p99": 4.2,
+        "max": 4.2
+      },
+      "planExcludingTexture": {
+        "n": 5663,
+        "sumMs": 950.4,
+        "p50": 0,
+        "p95": 0.9,
+        "p99": 1.8,
+        "max": 16.2
+      },
+      "drawChannelExcludingTexture": {
+        "n": 5975,
+        "sumMs": 618.4,
+        "p50": 0,
+        "p95": 0.7,
+        "p99": 1.0,
+        "max": 4.5
+      }
+    },
+    "layout": {
+      "total": {
+        "n": 3626,
+        "sumMs": 9073.628,
+        "p50": 2.413,
+        "p95": 4.365,
+        "p99": 6.264,
+        "max": 20.746
+      },
+      "overlapMs": {
+        "dispatch": 0,
+        "geometry": 22.142,
+        "refreshSegments": 0,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0,
+        "energyRaf": 22.142,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 24.833
+      }
+    },
+    "styleRecalculation": {
+      "total": {
+        "n": 3626,
+        "sumMs": 20536.67,
+        "p50": 6.312,
+        "p95": 11.522,
+        "p99": 15.987,
+        "max": 92.346
+      },
+      "overlapMs": {
+        "dispatch": 0,
+        "geometry": 62.628,
+        "refreshSegments": 0,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0.018,
+        "energyRaf": 62.646,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 69.8
+      }
+    },
+    "longestTasks": [
+      {
+        "start": 117195.20000000298,
+        "duration": 209,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 24.0,
+          "geometry": 0.1,
+          "refreshSegments": 0.5,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.1,
+          "paintSettled": 0.6,
+          "drawSettled": 0.6,
+          "drawStoneReflections": 0.0,
+          "render": 3.8,
+          "energyRaf": 5.9,
+          "textureHit": 0.2,
+          "drawChannel": 0.7,
+          "drawCrest": 0.0,
+          "rebuildStoneStencil": 0,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 29.248
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 117195.154,
+            "ms": 209.296,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 117230.941,
+            "ms": 92.346,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 117362.622,
+            "ms": 31.108,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 117206.002,
+            "ms": 24.786,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 117206.779,
+            "ms": 23.441,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 117206.913,
+            "ms": 22.261,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layout",
+            "startMs": 117323.519,
+            "ms": 16.01,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 117348.785,
+            "ms": 9.376,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 117350.132,
+            "ms": 8.017,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 117200.053,
+            "ms": 5.948,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 117200.069,
+            "ms": 5.922,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 117340.23,
+            "ms": 4.217,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 119276.20000000298,
+        "duration": 166,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 5.8,
+          "geometry": 0.4,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0.1,
+          "planEnergy": 0.0,
+          "paintSettled": 1.0,
+          "drawSettled": 1.0,
+          "drawStoneReflections": 8.5,
+          "render": 10.5,
+          "energyRaf": 11.8,
+          "textureHit": 0,
+          "drawChannel": 0.1,
+          "drawCrest": 0.8,
+          "rebuildStoneStencil": 1.2,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 17.233
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 119276.27,
+            "ms": 166.054,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 119318.587,
+            "ms": 103.539,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 119280.928,
+            "ms": 12.277,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 119300.001,
+            "ms": 12.251,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 119280.949,
+            "ms": 12.244,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 119293.205,
+            "ms": 6.779,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 119293.972,
+            "ms": 5.899,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 119294.071,
+            "ms": 4.727,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "HitTest",
+            "startMs": 119277.441,
+            "ms": 3.205,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 119312.269,
+            "ms": 3.106,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 119315.411,
+            "ms": 1.223,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 119317.463,
+            "ms": 1.093,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 94076.89999999106,
+        "duration": 160,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 5.0,
+          "geometry": 0.1,
+          "refreshSegments": 1,
+          "rebuildSettled": 0,
+          "planEnergy": 0.1,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 6.7,
+          "render": 8.0,
+          "energyRaf": 9.8,
+          "textureHit": 0,
+          "drawChannel": 0.0,
+          "drawCrest": 1.1,
+          "rebuildStoneStencil": 1.2,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 13.827
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 94076.933,
+            "ms": 160.179,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 94094.679,
+            "ms": 77.722,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 94173.531,
+            "ms": 20.746,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 94213.389,
+            "ms": 16.863,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 94078.415,
+            "ms": 10.219,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 94078.433,
+            "ms": 10.192,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Paint",
+            "startMs": 94201.489,
+            "ms": 7.92,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 94201.534,
+            "ms": 7.867,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 94088.635,
+            "ms": 6.027,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 94237.343,
+            "ms": 4.746,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 94089.966,
+            "ms": 3.82,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 94090.061,
+            "ms": 2.919,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          }
+        ]
+      },
+      {
+        "start": 98183.39999999106,
+        "duration": 139,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 3.8,
+          "geometry": 0.1,
+          "refreshSegments": 0.8,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.5,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 6.9,
+          "render": 8.6,
+          "energyRaf": 10.0,
+          "textureHit": 0,
+          "drawChannel": 0.6,
+          "drawCrest": 0.2,
+          "rebuildStoneStencil": 6.4,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 14.761
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 98183.419,
+            "ms": 139.095,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 98226.65,
+            "ms": 81.603,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 98199.985,
+            "ms": 14.182,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 98184.715,
+            "ms": 10.01,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 98184.727,
+            "ms": 9.988,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 98323.358,
+            "ms": 5.397,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 98194.725,
+            "ms": 5.247,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 98219.996,
+            "ms": 4.732,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 98220.043,
+            "ms": 4.679,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 98195.124,
+            "ms": 3.787,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 98195.207,
+            "ms": 3.567,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layout",
+            "startMs": 98214.178,
+            "ms": 3.302,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 36380.59999999404,
+        "duration": 125,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.1,
+          "geometry": 0.1,
+          "refreshSegments": 0.9,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.4,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 8.5,
+          "render": 9.7,
+          "energyRaf": 11.5,
+          "textureHit": 0,
+          "drawChannel": 0.5,
+          "drawCrest": 0.3,
+          "rebuildStoneStencil": 1.0,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 17.568
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 36380.614,
+            "ms": 125.199,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 36406.775,
+            "ms": 52.004,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 36477.1,
+            "ms": 21.459,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 36386.948,
+            "ms": 11.617,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 36386.964,
+            "ms": 11.591,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Layout",
+            "startMs": 36459.516,
+            "ms": 7.699,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 36398.566,
+            "ms": 6.985,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 36399.45,
+            "ms": 5.978,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 36470.649,
+            "ms": 5.175,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 36400.189,
+            "ms": 5.148,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Paint",
+            "startMs": 36470.711,
+            "ms": 5.106,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 36382.576,
+            "ms": 2.624,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 118149.70000000298,
+        "duration": 125,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.0,
+          "geometry": 0.1,
+          "refreshSegments": 0.9,
+          "rebuildSettled": 0.1,
+          "planEnergy": 0.4,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 9.8,
+          "render": 10.9,
+          "energyRaf": 14.0,
+          "textureHit": 0.0,
+          "drawChannel": 0.0,
+          "drawCrest": 0.9,
+          "rebuildStoneStencil": 1.2,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 20.402
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 118149.653,
+            "ms": 125.882,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 118224.726,
+            "ms": 31.291,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 118188.163,
+            "ms": 16.92,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 118166.144,
+            "ms": 14.818,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 118166.172,
+            "ms": 14.053,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Layout",
+            "startMs": 118205.107,
+            "ms": 11.543,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 118154.496,
+            "ms": 8.07,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 118180.965,
+            "ms": 7.177,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 118181.673,
+            "ms": 5.443,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 118181.976,
+            "ms": 5.049,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 118149.687,
+            "ms": 4.796,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 118220.639,
+            "ms": 3.963,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 112418.70000000298,
+        "duration": 117,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 21.0,
+          "geometry": 0.1,
+          "refreshSegments": 0.0,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.0,
+          "paintSettled": 0.1,
+          "drawSettled": 0.2,
+          "drawStoneReflections": 6.5,
+          "render": 7.0,
+          "energyRaf": 7.4,
+          "textureHit": 0,
+          "drawChannel": 0.1,
+          "drawCrest": 0.2,
+          "rebuildStoneStencil": 6.4,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 28.491
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 112418.65,
+            "ms": 117.224,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 112448.988,
+            "ms": 44.21,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 112427.678,
+            "ms": 21.286,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 112427.808,
+            "ms": 20.961,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 112511.132,
+            "ms": 11.87,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 112493.217,
+            "ms": 10.102,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 112427.822,
+            "ms": 9.198,
+            "function": "",
+            "source": "onboarding.js",
+            "line": 118
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 112437.139,
+            "ms": 8.418,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 112420.139,
+            "ms": 7.538,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 112420.153,
+            "ms": 7.513,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Paint",
+            "startMs": 112505.773,
+            "ms": 2.923,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 112506.31,
+            "ms": 2.38,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 69923,
+        "duration": 106,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 36.1,
+          "geometry": 0.0,
+          "refreshSegments": 0.9,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.5,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 9.0,
+          "render": 16.4,
+          "energyRaf": 19.2,
+          "textureHit": 3.2,
+          "drawChannel": 5.0,
+          "drawCrest": 0.4,
+          "rebuildStoneStencil": 7.8,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 51.451
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 69922.976,
+            "ms": 106.728,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 69949.485,
+            "ms": 46.444,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 69959.568,
+            "ms": 35.43,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 69930.158,
+            "ms": 19.325,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69930.177,
+            "ms": 19.288,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69981.478,
+            "ms": 12.786,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 69996.458,
+            "ms": 10.955,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69966.306,
+            "ms": 10.739,
+            "function": "",
+            "source": "feedback.js",
+            "line": 48
+          },
+          {
+            "event": "Layerize",
+            "startMs": 70016.575,
+            "ms": 8.605,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69961.269,
+            "ms": 4.18,
+            "function": "",
+            "source": "onboarding.js",
+            "line": 118
+          },
+          {
+            "event": "Layout",
+            "startMs": 70007.425,
+            "ms": 3.777,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 69923.009,
+            "ms": 2.776,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      }
+    ],
+    "peakEnergyRaf": {
+      "startMs": 63768.5,
+      "durationMs": 37.2,
+      "layoutMs": 0,
+      "styleMs": 0,
+      "forcedGcOverlapMs": 0,
+      "phaseOverlapMs": {
+        "dispatch": 0,
+        "geometry": 7.6,
+        "refreshSegments": 7.5,
+        "rebuildSettled": 3.2,
+        "planEnergy": 0.6,
+        "paintSettled": 3.1,
+        "drawSettled": 3.1,
+        "drawStoneReflections": 11.4,
+        "render": 16.2,
+        "energyRaf": 37.2,
+        "textureHit": 0,
+        "drawChannel": 0.1,
+        "drawCrest": 1.2,
+        "rebuildStoneStencil": 1.3,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 37.173,
+        "planExcludingTexture": 0.6,
+        "drawChannelExcludingTexture": 0.1
+      }
+    },
+    "note": "Phase durations are wall time and can nest; planExcludingTexture and drawChannelExcludingTexture remove nested texture time. Layout and style overlap are charged only once within each named phase. Browser GPU-thread costs are not included."
+  },
+  "final": {
+    "profile": "normal",
+    "source": {
+      "index.html": "d99a82653a36ada33f319fca346dd721c4945e434f0df49ae2dd42e0a52d637e",
+      "pipe-flow.js": "dcd7f348ff84a92d4d5e28e65826aea04bc7fbb50145349df6369e919861b114",
+      "theme-renderer.js": "bbd704edff05f462d62ca59323000a4569ce0b084bf602016a7bbb0835b49cb2",
+      "board-renderer.js": "fb954d9ae93297a8b2d536916f5f27c6bfbdb0b2463eb8b6cf505b4e4f074c46",
+      "gameplay-ui.js": "3778502796e2c89c183a7a079302f87d47598ae5694eb295be7c8df0c201060c",
+      "wheel.js": "cccd6d796df4ebed6e4edc6a2d2031558709550857b4eefa31e4fee6b0f66950",
+      "wheel-motion.js": "fe9619235013557a105ee703c6438b15d6b73836dba1b8103e8981cb4f8ea98c",
+      "approved-ui.js": "045be21ffea46bd3a207d63e6e0b8a0807aea7054b14e63f105e835100cad520",
+      "approved-ui.css": "b183a78b4c833d6671e21523aea747d6a2712ef2472febcddc0637853aa7704f"
+    },
+    "durationMs": 112421.5,
+    "passed": true,
+    "dispatches": 2000,
+    "device": {
+      "cores": 8,
+      "ram": 8,
+      "flow": "full",
+      "glow": true,
+      "reduce": false
+    },
+    "input": "5e79f00d1b81d79035f139c4114c706b6e15870432222a886d3d0b2c5ea8de71",
+    "finalState": "322afee4232cb094f35a7c72a40f3924fc87f17eba119badeb23b875e0bfdd5b",
+    "taskPopulation": "All renderer-main RunTask events starting between the soak start and the final post-checkpoint observation. Includes browser and audit callbacks.",
+    "warmupClicks": 40,
+    "watchdogMs": 20000,
+    "mainThreadTasks": {
+      "n": 25730,
+      "sumMs": 111173.161,
+      "p50": 0.024,
+      "p95": 47.396,
+      "p99": 62.84,
+      "max": 222.585,
+      "over50Ms": 1062
+    },
+    "outsideForcedGc": {
+      "n": 25613,
+      "sumMs": 110170.159,
+      "p50": 0.024,
+      "p95": 47.396,
+      "p99": 62.651,
+      "max": 158.376,
+      "over50Ms": 1058
+    },
+    "observedLongTasks": {
+      "n": 1064,
+      "sumMs": 63335,
+      "p50": 57.0,
+      "p95": 76,
+      "p99": 108,
+      "max": 158
+    },
+    "frameIntervals": {
+      "n": 1980,
+      "sumMs": 108887.8,
+      "p50": 53.45,
+      "p95": 73.3,
+      "p99": 95,
+      "max": 183.8
+    },
+    "allDispatchFrames": {
+      "n": 2000,
+      "sumMs": 109885.6,
+      "p50": 53.4,
+      "p95": 73.3,
+      "p99": 94,
+      "max": 183.8
+    },
+    "phases": {
+      "dispatch": {
+        "n": 2000,
+        "sumMs": 10450.9,
+        "p50": 4.8,
+        "p95": 8.1,
+        "p99": 13.0,
+        "max": 63.2
+      },
+      "geometry": {
+        "n": 2000,
+        "sumMs": 596.8,
+        "p50": 0.1,
+        "p95": 0.9,
+        "p99": 1.7,
+        "max": 15.2
+      },
+      "refreshSegments": {
+        "n": 2000,
+        "sumMs": 844.6,
+        "p50": 0.2,
+        "p95": 1.1,
+        "p99": 3.1,
+        "max": 10.5
+      },
+      "rebuildSettled": {
+        "n": 2000,
+        "sumMs": 189.0,
+        "p50": 0.0,
+        "p95": 0.7,
+        "p99": 1.0,
+        "max": 3.3
+      },
+      "planEnergy": {
+        "n": 5663,
+        "sumMs": 1018.7,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 2.3,
+        "max": 23.1
+      },
+      "paintSettled": {
+        "n": 2019,
+        "sumMs": 870.5,
+        "p50": 0.2,
+        "p95": 1.1,
+        "p99": 2.8,
+        "max": 5.5
+      },
+      "drawSettled": {
+        "n": 2040,
+        "sumMs": 1342.5,
+        "p50": 0.4,
+        "p95": 3.1,
+        "p99": 4.5,
+        "max": 11.9
+      },
+      "drawStoneReflections": {
+        "n": 2040,
+        "sumMs": 11851.8,
+        "p50": 7.0,
+        "p95": 10.0,
+        "p99": 13.3,
+        "max": 31.5
+      },
+      "render": {
+        "n": 2040,
+        "sumMs": 16470.6,
+        "p50": 8.8,
+        "p95": 14,
+        "p99": 17.8,
+        "max": 46.8
+      },
+      "energyRaf": {
+        "n": 2059,
+        "sumMs": 20459.9,
+        "p50": 10.4,
+        "p95": 16.7,
+        "p99": 24.9,
+        "max": 48.2
+      },
+      "textureHit": {
+        "n": 1424,
+        "sumMs": 193.9,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.1,
+        "max": 3.2
+      },
+      "drawChannel": {
+        "n": 6018,
+        "sumMs": 860.8,
+        "p50": 0.0,
+        "p95": 0.8,
+        "p99": 1.6,
+        "max": 22.0
+      },
+      "drawCrest": {
+        "n": 6018,
+        "sumMs": 1120.9,
+        "p50": 0.0,
+        "p95": 0.9,
+        "p99": 1.2,
+        "max": 28.1
+      },
+      "rebuildStoneStencil": {
+        "n": 1617,
+        "sumMs": 2495.4,
+        "p50": 1.2,
+        "p95": 3.8,
+        "p99": 5.5,
+        "max": 14.9
+      },
+      "drawRing": {
+        "n": 32,
+        "sumMs": 6.9,
+        "p50": 0.1,
+        "p95": 0.9,
+        "p99": 0.9,
+        "max": 0.9
+      },
+      "textureMiss": {
+        "n": 55,
+        "sumMs": 103.0,
+        "p50": 1.3,
+        "p95": 4.6,
+        "p99": 20.5,
+        "max": 20.5
+      },
+      "planExcludingTexture": {
+        "n": 5663,
+        "sumMs": 1018.7,
+        "p50": 0,
+        "p95": 0.8,
+        "p99": 2.3,
+        "max": 23.1
+      },
+      "drawChannelExcludingTexture": {
+        "n": 6018,
+        "sumMs": 563.9,
+        "p50": 0.0,
+        "p95": 0.7,
+        "p99": 1.0,
+        "max": 3.7
+      }
+    },
+    "layout": {
+      "total": {
+        "n": 3705,
+        "sumMs": 9024.0,
+        "p50": 2.362,
+        "p95": 4.155,
+        "p99": 5.972,
+        "max": 37.913
+      },
+      "overlapMs": {
+        "dispatch": 0,
+        "geometry": 24.876,
+        "refreshSegments": 0,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0,
+        "energyRaf": 24.876,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 29.434
+      }
+    },
+    "styleRecalculation": {
+      "total": {
+        "n": 3705,
+        "sumMs": 19728.843,
+        "p50": 6.197,
+        "p95": 11.167,
+        "p99": 14.185,
+        "max": 26.411
+      },
+      "overlapMs": {
+        "dispatch": 0.943,
+        "geometry": 67.096,
+        "refreshSegments": 0,
+        "rebuildSettled": 0,
+        "planEnergy": 0,
+        "paintSettled": 0,
+        "drawSettled": 0,
+        "drawStoneReflections": 0,
+        "render": 0.111,
+        "energyRaf": 67.333,
+        "textureHit": 0,
+        "drawChannel": 0,
+        "drawCrest": 0.057,
+        "rebuildStoneStencil": 0,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 77.964
+      }
+    },
+    "longestTasks": [
+      {
+        "start": 69461.29999999702,
+        "duration": 158,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.7,
+          "geometry": 0.8,
+          "refreshSegments": 3.1,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0.2,
+          "paintSettled": 1.1,
+          "drawSettled": 1.1,
+          "drawStoneReflections": 13.9,
+          "render": 24.4,
+          "energyRaf": 28.7,
+          "textureHit": 0.0,
+          "drawChannel": 2.2,
+          "drawCrest": 0.9,
+          "rebuildStoneStencil": 1.7,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 35.425
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 69461.282,
+            "ms": 158.376,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 69520.482,
+            "ms": 57.027,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 69526.387,
+            "ms": 51.108,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 69467.929,
+            "ms": 29.352,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69468.518,
+            "ms": 28.737,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Layerize",
+            "startMs": 69579.79,
+            "ms": 27.405,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 69504.942,
+            "ms": 9.739,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 69497.282,
+            "ms": 7.635,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 69498.11,
+            "ms": 6.684,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 69498.948,
+            "ms": 4.875,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layout",
+            "startMs": 69514.698,
+            "ms": 3.131,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 69461.323,
+            "ms": 2.177,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 71554.5,
+        "duration": 154,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 52.2,
+          "geometry": 0.1,
+          "refreshSegments": 0,
+          "rebuildSettled": 0,
+          "planEnergy": 1.1,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 0.0,
+          "render": 1.6,
+          "energyRaf": 4.8,
+          "textureHit": 0.1,
+          "drawChannel": 0.1,
+          "drawCrest": 0.5,
+          "rebuildStoneStencil": 0,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 46.15
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 71554.404,
+            "ms": 154.408,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 71566.445,
+            "ms": 85.341,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 71603.469,
+            "ms": 45.818,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 71618.294,
+            "ms": 29.713,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layerize",
+            "startMs": 71686.683,
+            "ms": 16.101,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 71651.855,
+            "ms": 15.284,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 71667.153,
+            "ms": 8.056,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 71679.268,
+            "ms": 6.192,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 71679.306,
+            "ms": 6.147,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 71561.043,
+            "ms": 5.401,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 71561.061,
+            "ms": 5.366,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 71613.046,
+            "ms": 4.718,
+            "function": "",
+            "source": "feedback.js",
+            "line": 48
+          }
+        ]
+      },
+      {
+        "start": 97349.79999999702,
+        "duration": 154,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 3.7,
+          "geometry": 0.1,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0.8,
+          "planEnergy": 0.3,
+          "paintSettled": 0.1,
+          "drawSettled": 0.1,
+          "drawStoneReflections": 8.2,
+          "render": 9.4,
+          "energyRaf": 11.5,
+          "textureHit": 0,
+          "drawChannel": 0.5,
+          "drawCrest": 0.6,
+          "rebuildStoneStencil": 1.9,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 16.251
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 97349.761,
+            "ms": 146.969,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 97387.465,
+            "ms": 89.603,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 97354.792,
+            "ms": 11.597,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 97354.806,
+            "ms": 11.574,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 97372.266,
+            "ms": 8.198,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 97366.39,
+            "ms": 5.862,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 97367.475,
+            "ms": 3.662,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 97367.565,
+            "ms": 3.485,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Layout",
+            "startMs": 97351.051,
+            "ms": 2.413,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 97385.026,
+            "ms": 2.411,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 97385.057,
+            "ms": 2.374,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 97380.473,
+            "ms": 2.361,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 89094,
+        "duration": 150,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 24.9,
+          "geometry": 0.9,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0,
+          "planEnergy": 0.1,
+          "paintSettled": 0.9,
+          "drawSettled": 0.9,
+          "drawStoneReflections": 31,
+          "render": 46.8,
+          "energyRaf": 48.2,
+          "textureHit": 0,
+          "drawChannel": 4.1,
+          "drawCrest": 3.8,
+          "rebuildStoneStencil": 14.9,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 72.367
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 89093.946,
+            "ms": 150.065,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 89099.794,
+            "ms": 49.488,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 89099.809,
+            "ms": 48.092,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 89149.285,
+            "ms": 36.088,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 89159.626,
+            "ms": 24.172,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 89215.944,
+            "ms": 21.872,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 89162.572,
+            "ms": 20.395,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 89186.432,
+            "ms": 14.185,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 89200.631,
+            "ms": 6.313,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 89209.754,
+            "ms": 4.903,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 89209.955,
+            "ms": 4.695,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 89244.093,
+            "ms": 2.991,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 106112.90000000596,
+        "duration": 145,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 63.2,
+          "geometry": 0.1,
+          "refreshSegments": 0.1,
+          "rebuildSettled": 0.0,
+          "planEnergy": 0,
+          "paintSettled": 0.2,
+          "drawSettled": 3.5,
+          "drawStoneReflections": 3.3,
+          "render": 8.9,
+          "energyRaf": 10.3,
+          "textureHit": 0,
+          "drawChannel": 0.0,
+          "drawCrest": 1.9,
+          "rebuildStoneStencil": 2.5,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 61.084
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 106112.823,
+            "ms": 145.309,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 106129.578,
+            "ms": 77.676,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 106143.375,
+            "ms": 62.187,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 106178.643,
+            "ms": 25.991,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 106208.709,
+            "ms": 15.501,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 106239.605,
+            "ms": 13.003,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 106117.602,
+            "ms": 11.974,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 106117.617,
+            "ms": 10.292,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 106147.5,
+            "ms": 8.66,
+            "function": "listener",
+            "source": "",
+            "line": 7517
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 106169.601,
+            "ms": 7.005,
+            "function": "",
+            "source": "feedback.js",
+            "line": 48
+          },
+          {
+            "event": "Layout",
+            "startMs": 106224.226,
+            "ms": 6.785,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 106163.98,
+            "ms": 5.594,
+            "function": "unlock",
+            "source": "feedback.js",
+            "line": 42
+          }
+        ]
+      },
+      {
+        "start": 13383.60000000894,
+        "duration": 140,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 23.8,
+          "geometry": 3.1,
+          "refreshSegments": 1.9,
+          "rebuildSettled": 0.1,
+          "planEnergy": 0,
+          "paintSettled": 1.2,
+          "drawSettled": 1.2,
+          "drawStoneReflections": 12.3,
+          "render": 17.1,
+          "energyRaf": 22.7,
+          "textureHit": 0,
+          "drawChannel": 0.1,
+          "drawCrest": 0.2,
+          "rebuildStoneStencil": 1.6,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 46.238
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 13383.517,
+            "ms": 140.761,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 13486.287,
+            "ms": 26.503,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 13434.344,
+            "ms": 26.411,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 13408.148,
+            "ms": 26.161,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 13409.123,
+            "ms": 23.801,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 13385.259,
+            "ms": 22.888,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 13385.276,
+            "ms": 22.838,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 13411.346,
+            "ms": 19.299,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Paint",
+            "startMs": 13471.79,
+            "ms": 11.36,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 13472.682,
+            "ms": 10.366,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 13460.775,
+            "ms": 5.562,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 13467.168,
+            "ms": 2.806,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 67423.20000000298,
+        "duration": 138,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 6.6,
+          "geometry": 11.7,
+          "refreshSegments": 0.3,
+          "rebuildSettled": 0.1,
+          "planEnergy": 0.1,
+          "paintSettled": 0.7,
+          "drawSettled": 0.7,
+          "drawStoneReflections": 9.1,
+          "render": 12.7,
+          "energyRaf": 24.9,
+          "textureHit": 0,
+          "drawChannel": 1.4,
+          "drawCrest": 1.0,
+          "rebuildStoneStencil": 1.8,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 30.683
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 67423.157,
+            "ms": 138.3,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 67468.577,
+            "ms": 37.913,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 67423.902,
+            "ms": 24.917,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 67423.911,
+            "ms": 24.895,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "Layerize",
+            "startMs": 67538.322,
+            "ms": 16.579,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 67507.711,
+            "ms": 14.206,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 67523.931,
+            "ms": 12.996,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 67456.814,
+            "ms": 11.751,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 67524.826,
+            "ms": 11.151,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 67448.82,
+            "ms": 7.969,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 67423.946,
+            "ms": 7.722,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 67449.025,
+            "ms": 6.679,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      },
+      {
+        "start": 104116.5,
+        "duration": 133,
+        "forcedGcOverlapMs": 0,
+        "phaseOverlapMs": {
+          "dispatch": 11.7,
+          "geometry": 1.9,
+          "refreshSegments": 1.9,
+          "rebuildSettled": 0.9,
+          "planEnergy": 0.5,
+          "paintSettled": 0.9,
+          "drawSettled": 1.5,
+          "drawStoneReflections": 11.2,
+          "render": 16.2,
+          "energyRaf": 25.1,
+          "textureHit": 0.5,
+          "drawChannel": 2.1,
+          "drawCrest": 0.2,
+          "rebuildStoneStencil": 2.3,
+          "drawRing": 0,
+          "textureMiss": 0,
+          "anyFunctionCall": 38.465
+        },
+        "inclusiveChildren": [
+          {
+            "event": "ThreadControllerImpl::RunTask",
+            "startMs": 104116.441,
+            "ms": 133.119,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 104150.857,
+            "ms": 28.596,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 104151.957,
+            "ms": 27.153,
+            "function": "",
+            "source": "pipe-flow.js",
+            "line": 5
+          },
+          {
+            "event": "UpdateLayoutTree",
+            "startMs": 104192.628,
+            "ms": 17.295,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layout",
+            "startMs": 104117.641,
+            "ms": 15.897,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Layerize",
+            "startMs": 104228.881,
+            "ms": 13.622,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FireAnimationFrame",
+            "startMs": 104179.454,
+            "ms": 13.14,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "EventDispatch",
+            "startMs": 104180.775,
+            "ms": 10.691,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "PrePaint",
+            "startMs": 104134.848,
+            "ms": 9.169,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "Paint",
+            "startMs": 104220.245,
+            "ms": 8.421,
+            "function": null,
+            "source": "",
+            "line": null
+          },
+          {
+            "event": "FunctionCall",
+            "startMs": 104182.394,
+            "ms": 8.221,
+            "function": "",
+            "source": "index.html",
+            "line": 498
+          },
+          {
+            "event": "Paint",
+            "startMs": 104220.484,
+            "ms": 8.173,
+            "function": null,
+            "source": "",
+            "line": null
+          }
+        ]
+      }
+    ],
+    "peakEnergyRaf": {
+      "startMs": 89099.8,
+      "durationMs": 48.2,
+      "layoutMs": 0,
+      "styleMs": 0,
+      "forcedGcOverlapMs": 0,
+      "phaseOverlapMs": {
+        "dispatch": 0,
+        "geometry": 0.9,
+        "refreshSegments": 0.1,
+        "rebuildSettled": 0,
+        "planEnergy": 0.1,
+        "paintSettled": 0.9,
+        "drawSettled": 0.9,
+        "drawStoneReflections": 31,
+        "render": 46.8,
+        "energyRaf": 48.2,
+        "textureHit": 0,
+        "drawChannel": 4.1,
+        "drawCrest": 3.8,
+        "rebuildStoneStencil": 14.9,
+        "drawRing": 0,
+        "textureMiss": 0,
+        "anyFunctionCall": 48.092,
+        "planExcludingTexture": 0.1,
+        "drawChannelExcludingTexture": 4.1
+      }
+    },
+    "note": "Phase durations are wall time and can nest; planExcludingTexture and drawChannelExcludingTexture remove nested texture time. Layout and style overlap are charged only once within each named phase. Browser GPU-thread costs are not included."
+  },
+  "scope": "Chromium mobile emulation, 360×800 DPR2, 4x CPU slowdown, 8×8 level 152, 2,000 identical inputs; CSS landscape-only shop title fix followed the gameplay measurement and is inactive in measured viewport."
+}

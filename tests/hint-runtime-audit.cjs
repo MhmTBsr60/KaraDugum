@@ -24,10 +24,10 @@ assert.notEqual(patched,script,'Unable to inject hint audit');
 const storage=new Map(),elements=new Map();let boardClick=null;
 function el(id){
  if(elements.has(id))return elements.get(id);
- const e={textContent:'',innerHTML:'',style:{},dataset:{},isConnected:true,
+ const e={textContent:'',innerHTML:'',style:{gridTemplateColumns:''},dataset:{},isConnected:true,
  classList:{add(){},remove(){}},addEventListener(type,fn){if(id==='board'&&type==='click')boardClick=fn;},
  insertAdjacentElement(){},onclick:null,scrollIntoView(){}};
- if(id==='board')Object.defineProperty(e,'children',{get(){const n=(this.innerHTML.match(/class="tile /g)||[]).length;return Array.from({length:n},(_,i)=>({dataset:{i:String(i)},style:{},isConnected:true,classList:{add(){},remove(){}},scrollIntoView(){},click(){if(boardClick)boardClick({target:{closest(){return {dataset:{i:String(i)},classList:{add(){},remove(){}}};}}});}}));}});
+ if(id==='board')Object.defineProperty(e,'children',{get(){const n=(this.innerHTML.match(/class="tile /g)||[]).length;return Array.from({length:n},(_,i)=>({dataset:{i:String(i)},style:{gridTemplateColumns:''},isConnected:true,classList:{add(){},remove(){}},scrollIntoView(){},click(){if(boardClick)boardClick({target:{closest(){return {dataset:{i:String(i)},classList:{add(){},remove(){}}};}}});}}));}});
  else e.children=[];
  elements.set(id,e);return e;
 }

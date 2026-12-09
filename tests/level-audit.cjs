@@ -72,7 +72,7 @@ assert.notEqual(patched,source,'Could not attach audit hook');
 const storage=new Map();
 const elements=new Map();
 const el=id=>{if(!elements.has(id))elements.set(id,{
- textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){}},
+ textContent:'',innerHTML:'',style:{gridTemplateColumns:''},classList:{add(){},remove(){}},
  addEventListener(){},insertAdjacentElement(){},children:[],onclick:null
 });return elements.get(id)};
 const ctx={console,Math,Date,JSON,Set,Array,Object,Number,String,

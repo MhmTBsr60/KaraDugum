@@ -62,7 +62,9 @@ const server=http.createServer((req,res)=>{
     assert.notEqual(await p.evaluate(()=>kdTranslate('25 bölüm kaldı')),'25 bölüm kaldı');
     assert.notEqual(await p.evaluate(()=>kdTranslate('Kara Kule')),'Kara Kule');
    }
-   await p.locator('[data-privacy-policy]').click();await p.locator('[data-delete-account]').click();
+   // Approved B settings separate legal/support from the account actions.
+   await p.locator('[data-settings-tab=support]').click();await p.locator('[data-privacy-policy]').click();
+   await p.locator('[data-settings-tab=account]').click();await p.locator('[data-delete-account]').click();
    assert.deepEqual(await p.evaluate(()=>legalCalls.slice(-2)),['privacy','deletion']);
    for(const route of ['home','settings','levels','shop','profile','game']){
     await p.evaluate(route=>kdNavigate(route),route);await inspect(code,route);
@@ -96,6 +98,7 @@ const server=http.createServer((req,res)=>{
   }
   await legalContext.close();
   await p.evaluate(()=>{window.KaraNative=null;localStorage.setItem('kd6_lang','ar');kdNavigate('settings')});
+  await p.locator('[data-settings-tab=account]').click();
   const popup=await Promise.all([p.waitForEvent('popup'),p.locator('[data-delete-account]').click()]).then(([tab])=>tab);
   await popup.waitForLoadState();assert.equal(new URL(popup.url()).hash,'#ar');assert.equal(new URL(popup.url()).pathname,'/delete-account.html');await popup.close();
   assert.deepEqual(errors,[]);
