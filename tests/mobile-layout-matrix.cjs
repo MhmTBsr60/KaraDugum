@@ -65,17 +65,31 @@ async function gameMetrics(p,meta){return p.evaluate(meta=>{
  const horizontal=document.documentElement.scrollWidth-innerWidth,vertical=game.scrollHeight-game.clientHeight;if(horizontal>1)issues.push('horizontal_document_overflow');if(vertical>1)issues.push('full_height_game_scroll');
  return {...meta,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},board:b,tileSamples:sample,headerGap:stats.y-header.bottom,scroll:{horizontal,vertical},outside,hits,labels,issues};
  },meta);}
-async function settingsMetrics(p){return p.evaluate(()=>{
+async function settingsMetrics(p){
+ await p.locator('[data-settings-tab=support]').click();
+ const privacy=p.locator('[data-privacy-options]');
+ const visible=await privacy.isVisible();
+ const reachable=visible&&await privacy.evaluate(e=>{
+  e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();
+  return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+ });
+ await p.locator('[data-settings-tab=game]').click();await settle(p);
+ return p.evaluate(privacyReachable=>{
  const shell=document.getElementById('kdShell'),visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden',controls=[...shell.querySelectorAll('#kdFxVolume,#kdLangSelect,[data-setting],[data-open-profile],[data-privacy-policy],[data-privacy-options],.kdIntroductionHelp,.kdTop>.kdBack')].filter(visible),issues=[],outside=[],hits=[];
  for(const e of controls){const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+1||r.left<0||r.right>innerWidth+1||r.width<=0||r.height<=0||e.scrollHeight>e.clientHeight+1)outside.push({id:e.id,class:e.className,text:e.textContent.trim().slice(0,100),rect:r.toJSON(),innerOverflow:e.scrollHeight-e.clientHeight});const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);hits.push({id:e.id,class:e.className,hit:!!target&&(target===e||e.contains(target))});}
- const switches=[...shell.querySelectorAll('[data-setting]')];if(switches.length!==3)issues.push('missing_settings_switch');if(switches.some(e=>e.getBoundingClientRect().height<44))issues.push('settings_switch_under_44px');if(!controls.some(e=>e.hasAttribute('data-privacy-options')))issues.push('privacy_preference_scenario_not_visible');
+ const switches=[...shell.querySelectorAll('[data-setting]')];if(switches.length!==3)issues.push('missing_settings_switch');if(switches.some(e=>e.getBoundingClientRect().height<44))issues.push('settings_switch_under_44px');if(!privacyReachable)issues.push('privacy_preference_scenario_not_visible');
  if(outside.length)issues.push('settings_control_overflow');if(hits.some(x=>!x.hit))issues.push('settings_hit_intercepted');const scroll={vertical:shell.scrollHeight-shell.clientHeight,horizontal:shell.scrollWidth-shell.clientWidth,documentHorizontal:document.documentElement.scrollWidth-innerWidth};if(scroll.vertical>1)issues.push('settings_vertical_scroll');if(scroll.horizontal>1||scroll.documentHorizontal>1)issues.push('settings_horizontal_scroll');
- return {scroll,outside,hits,controlCount:controls.length,issues};
- });}
+ return {scroll,outside,hits,privacyReachable,controlCount:controls.length,issues};
+ },reachable);}
 async function questMetrics(p,period){return p.locator('.kdQuestsFull').evaluate((overlay,period)=>{
  const card=overlay.querySelector('.kdV9Card'),visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden',targets=[...overlay.querySelectorAll('.kdV9Row,.kdQuestFinale,#v9Close,.kdModernExtraBack,.kdQuestTabs')].filter(visible),issues=[],outside=[],clipped=[],hits=[];
  for(const e of targets){const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+1||r.left<0||r.right>innerWidth+1||r.width<=0||r.height<=0)outside.push({class:e.className,rect:r.toJSON()});if(e.scrollHeight>e.clientHeight+1)clipped.push(e.className);}
- const hero=overlay.querySelector('.kdModernExtraHero'),heroBounds=hero?.getBoundingClientRect(),heroText=[...overlay.querySelectorAll('.kdModernExtraCopy>span,.kdModernExtraCopy>strong,.kdModernExtraCopy>small')].filter(visible).map(e=>{const range=document.createRange();range.selectNodeContents(e);const rects=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0);return {tag:e.tagName.toLowerCase(),text:e.textContent.trim(),rects:rects.map(r=>r.toJSON()),fits:!!heroBounds&&rects.length>0&&rects.every(r=>r.left>=heroBounds.left-1&&r.right<=heroBounds.right+1&&r.top>=heroBounds.top-1&&r.bottom<=heroBounds.bottom+1)};});
+ // The approved header places the live title above the two period labels.
+ const heroText=[...overlay.querySelectorAll('#v9Heading,.kdQuestTabs button')].filter(visible).map(e=>{
+  const area=e.parentElement.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);
+  const rects=[...range.getClientRects()].filter(r=>r.width&&r.height);
+  return {text:e.textContent.trim(),fits:rects.length>0&&rects.every(r=>r.left>=area.left-1&&r.right<=area.right+1&&r.top>=area.top-1&&r.bottom<=area.bottom+1)};
+ });
  for(const e of [...overlay.querySelectorAll('button')].filter(visible)){const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);hits.push({text:e.textContent.trim().slice(0,60),hit:!!hit&&(hit===e||e.contains(hit))});}
  const rows=overlay.querySelectorAll('.kdV9Row').length,finales=overlay.querySelectorAll('.kdQuestFinale').length,scroll={outer:overlay.scrollHeight-overlay.clientHeight,card:card.scrollHeight-card.clientHeight,horizontal:card.scrollWidth-card.clientWidth};
  if(rows!==3||finales!==1)issues.push('missing_quest_rows_or_finale');if(outside.length||clipped.length)issues.push('quest_content_clipped');if(hits.some(x=>!x.hit))issues.push('quest_action_hit_intercepted');if(scroll.outer>1||scroll.card>1||scroll.horizontal>1)issues.push('quests_not_one_screen');

@@ -29,8 +29,19 @@ async function launch(browser, streak) {
     };
   },{today,streak});
   await page.clock.install({time:new Date(today+'T12:00:00Z')});
+  if(process.env.KD_RUNTIME_URL){
+    const origin=new URL(process.env.KD_RUNTIME_URL).origin;
+    // Supply only the bundled assets from disk, as Android WebView does offline.
+    await page.route(origin+'/**',async route=>{
+      const name=decodeURIComponent(new URL(route.request().url()).pathname);
+      const file=path.resolve(root,'.'+name);
+      if(!file.startsWith(root+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())return route.fulfill({status:404});
+      await route.fulfill({path:file});
+    });
+  }
   await page.context().setOffline(true);
-  await page.goto('file://'+root+'/index.html');
+  await page.goto(process.env.KD_RUNTIME_URL || 'file://'+root+'/index.html');
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
   await page.clock.fastForward(3500);
   return page;
 }

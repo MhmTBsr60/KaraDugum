@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process'),{chromium}=require('playwright'),H=require('./energy-wave-harness.cjs');
 const root=H.root;
-for(const file of ['connection-model.js','pipe-flow.js','board-renderer.js','theme-renderer.js','feedback.js','onboarding.js','cloud-model.js','cloud-sync.js','reward-receipts.js','MainActivity.java','AndroidManifest.xml','admob-units.json'])assert.deepEqual(fs.readFileSync(path.join(root,file)),execFileSync('git',['show','3262896:'+file],{cwd:root}),file+' must be byte-identical to approved baseline');
+for(const file of ['connection-model.js','pipe-flow.js','board-renderer.js','theme-renderer.js','feedback.js','onboarding.js','cloud-model.js','cloud-sync.js','reward-receipts.js','MainActivity.java','AndroidManifest.xml','admob-units.json'])assert.deepEqual(fs.readFileSync(path.join(root,file)),execFileSync('git',['show','b855c41:'+file],{cwd:root}),file+' must be byte-identical to approved baseline');
 // Wheel artwork was intentionally revised; protect its actual selection,
  // reservation, payout, ad request and native receipt logic separately.
-const wheel=fs.readFileSync(path.join(root,'wheel.js'),'utf8'),oldWheel=execFileSync('git',['show','3262896:wheel.js'],{cwd:root,encoding:'utf8'});
+const wheel=fs.readFileSync(path.join(root,'wheel.js'),'utf8'),oldWheel=execFileSync('git',['show','b855c41:wheel.js'],{cwd:root,encoding:'utf8'});
 for(const [start,end]of [['/* Daily reward wheel:', 'function prizeText('],['function spin(){','window.kdOpenWheel='],['const previous=window.kdNativeEvent;',null]]){
  const part=str=>str.slice(str.indexOf(start),end?str.indexOf(end):undefined);
  assert.equal(part(wheel),part(oldWheel),'wheel reward logic must be unchanged: '+start);

@@ -21,7 +21,18 @@ await p.evaluate(()=>kdNavigate('settings'));await p.locator('#kdLangSelect').se
 // All six cards share geometry and palette with the playable SVG; premium pipes are thicker.
 await p.evaluate(()=>{for(const id of ['gold','ice','fire','shadow','emerald','ruby'])localStorage.setItem('kd64_shopTheme_'+id,'true');kdNavigate('shop')});for(const id of ['gold','ice','fire','shadow','emerald','ruby']){
  await p.locator('[data-shop-section=themes]').click();
- const preview=await p.locator(`[data-kd-preview="${id}"] .kdPipeCore`).first().evaluate(e=>({width:getComputedStyle(e).strokeWidth,color:getComputedStyle(e).stroke}));await p.locator(`[data-shop-theme="${id}"]`).dispatchEvent('click');await p.evaluate(()=>kdNavigate('game'));const game=await p.locator('#board .kdPipeCore').first().evaluate(e=>({width:getComputedStyle(e).strokeWidth,color:getComputedStyle(e).stroke}));assert.deepEqual(game,preview,id);assert.equal(Number.parseFloat(game.width),['emerald','ruby'].includes(id)?20:13);if(process.env.AUDIT_SCREENSHOTS&&['emerald','ruby'].includes(id)){fs.mkdirSync(process.env.AUDIT_SCREENSHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.AUDIT_SCREENSHOTS,id+'-oyun-v616.png')});}await p.evaluate(()=>kdNavigate('shop'));
+ const readPaint=e=>({width:getComputedStyle(e).strokeWidth,color:getComputedStyle(e).stroke});
+ const card=p.locator(`[data-kd-preview="${id}"]`);
+ const variants=await card.locator('svg[data-metal-axis]').evaluateAll(nodes=>Object.fromEntries(nodes.map(svg=>{
+   const core=getComputedStyle(svg.querySelector('.kdPipeCore'));
+   return [svg.dataset.metalAxis,{width:core.strokeWidth,color:core.stroke}];
+ })));
+ if(await p.locator(`[data-shop-theme="${id}"]`).isEnabled())await p.locator(`[data-shop-theme="${id}"]`).click();await p.evaluate(()=>kdNavigate('game'));
+
+ const axes=await p.locator('#board svg[data-metal-axis]').evaluateAll(nodes=>nodes.map(n=>n.dataset.metalAxis));
+ const match=axes.find(a=>variants[a]);assert(match,'shop and board need a pipe of the same orientation');
+ const preview=variants[match],game=await p.locator(`#board [data-metal-axis="${match}"] .kdPipeCore`).first().evaluate(readPaint);
+ assert.deepEqual(game,preview,id);assert.equal(Number.parseFloat(game.width),['emerald','ruby'].includes(id)?20:13);if(process.env.AUDIT_SCREENSHOTS&&['emerald','ruby'].includes(id)){fs.mkdirSync(process.env.AUDIT_SCREENSHOTS,{recursive:true});await p.screenshot({path:path.join(process.env.AUDIT_SCREENSHOTS,id+'-oyun-v616.png')});}await p.evaluate(()=>kdNavigate('shop'));
 }
 // Every bonus prize is doubled; free/persisted legacy spins retain their original amount.
 for(const [index,coins,hints] of [[0,20,0],[1,50,0],[2,0,2],[3,0,0],[4,30,0],[5,100,0],[6,40,0],[7,60,0]]){

@@ -32,9 +32,11 @@ async function fit(page,root,selectors){
       const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
       if(rect.top < usable.top-1 || rect.bottom > usable.bottom+1 || rect.left < usable.left-1 ||
          rect.right > usable.right+1 || rect.height<43 ||
-         (!node.disabled && !node.contains(hit)))bad.push({selector,rect:rect.toJSON()});
+         (!node.disabled && !node.contains(hit)))bad.push({selector,rect:rect.toJSON(),interceptor:hit?.outerHTML.slice(0,180)});
     }
-    return {overflow:screen.scrollHeight-screen.clientHeight,bad};
+    return {size:[innerWidth,innerHeight],lang:document.documentElement.lang,
+      overflow:screen.scrollHeight-screen.clientHeight,bad,
+      overhang:[...screen.querySelectorAll('button,section,footer')].filter(e=>e.getBoundingClientRect().bottom>usable.bottom+1).map(e=>[e.className,e.getBoundingClientRect().bottom])};
   },{root,selectors});
   assert(proof.overflow<=1,JSON.stringify({root,...proof}));
   assert.deepEqual(proof.bad,[],JSON.stringify({root,...proof}));

@@ -131,7 +131,7 @@ async function artwork(page, selector) {
     const elements = [root, ...root.querySelectorAll('*')];
     // Live SVG theme cards intentionally hide their static fallback art.
     const shownImages = Array.from(root.querySelectorAll('img')).filter(image =>
-      !image.closest('.kdLivePreview > .kdThemePreview'));
+      !image.closest('.kdLivePreview > .kdThemePreview') && image.getClientRects().length && getComputedStyle(image).visibility!=='hidden' && Number(getComputedStyle(image).opacity)>0);
     const imgs = await Promise.all(shownImages.map(async image => {
       await image.decode();
       const computed = getComputedStyle(image), {width, height} = image.getBoundingClientRect();
@@ -160,7 +160,7 @@ async function treasure(page) {
   assert.equal(await panel.locator('.kdTreasureDay').count(), 7);
   const art = await artwork(page, '.kdTreasureCard');
   assert.equal(art.imgs.length, 1);
-  assert(art.imgs[0][0].endsWith('/assets/daily-treasure-chest.webp'));
+  assert(art.imgs[0][0].endsWith('/assets/approved/daily-hero.webp'));
   await page.locator('.kdDailyClose').click();
   return art;
 }
@@ -168,18 +168,21 @@ async function treasure(page) {
 async function menus(page) {
   await page.evaluate(() => kdNavigate('home'));
   const home = await artwork(page, '.kdExactHome');
-  assert(home.imgs.length >= 5);
+  assert(home.imgs.some(([file,w,h])=>file.endsWith('/assets/final-a/home-scene.webp')&&w===479&&h===938));
+  assert.equal(await page.locator('.kdExactHome .kdHotBottom:visible').count(),4);
   const result = {home};
   for (const [name, button] of [['chest', '.kdHotChest'], ['quests', '.kdHotTasks']]) {
     await page.locator(button).click();
     result[name] = await artwork(page, '.kdV9Overlay');
-    assert(result[name].imgs.length > 0, name + ': missing illustration');
+    assert(result[name].imgs.length+result[name].fills.length>0,name+': missing illustration');
+    assert(result[name].fills.some(value=>value.includes(name==='chest'?'chest-':'quest')),name+': approved panel artwork');
     await page.locator('#v9Close').click();
   }
   await page.locator('.kdHotShop').click();
   result.shop = await artwork(page, '.kdRefShop');
-  assert(result.shop.imgs.length > 1);
-  const banner = page.locator('.kdLocalizedShopBanner');
+  assert(result.shop.imgs.some(([src])=>src.endsWith('/assets/seven/shop-hero.webp')));
+  assert(result.shop.fills.some(src=>src.includes('shop-rewards.webp')));
+  const banner = page.locator('#kdShopTabHint');
   const shopText = {maskVisible: await banner.isVisible(), value: await banner.textContent()};
   await page.locator('[data-shop-spin]').click();
   result.wheel = await artwork(page, '.kdWheelStage');

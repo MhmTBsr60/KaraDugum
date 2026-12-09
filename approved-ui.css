@@ -50,7 +50,8 @@
 .kdTreasureCard::after{background:url('assets/approved/daily-bottom.webp') bottom center/100% auto no-repeat,url('assets/approved/daily-left.webp') center left/4.1% auto repeat-y,url('assets/approved/daily-right.webp') center right/4.1% auto repeat-y;z-index:0;opacity:1}
 .kdTreasureHero{position:relative;height:26%;flex:0 0 26%;margin-inline:-2.75%;width:105.5%;z-index:2;overflow:hidden}
 .kdTreasureHero img{width:100%;height:100%;object-fit:contain;filter:none;margin:0;mask:none;transform:none}
-.kdTreasureHero::before{display:none}
+.kdTreasureHero::before{pointer-events:none}
+.kdTreasureOverlay[data-motion=short] .kdTreasureHero::before{z-index:1}
 .kdTreasureOverlay .kdDailyCard h2.kdTreasureRibbon{position:absolute;top:17.5%;left:3%;width:94%;height:8%;min-height:0;z-index:3;margin:0;padding:0 8%;font-size:clamp(9px,3.1vw,20px);line-height:1.1;background:none}
 .kdTreasureBody{position:relative;z-index:2;flex:1;min-height:0;gap:clamp(2px,.55dvh,6px);padding:0 1%;margin:0;overflow-y:auto;overflow-x:hidden}
 .kdTreasureOverlay .kdDailyCard p.kdTreasureIntro{margin:0;font-size:clamp(9px,2.9vw,17px);line-height:1.15}
@@ -648,10 +649,10 @@ html[dir="rtl"] :is(.kdApprovedShop,.kdApprovedSettings,.kdApprovedProfile,.kdTe
 /* Measured translated titles share the same clear inner width between the two gems. */
 :is(:lang(de),:lang(pt),:lang(ru),:lang(sw),:lang(ta)) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.043}
 :lang(vi) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.036}
-:lang(jv) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.053}
+:lang(jv) .kdDailyCard h2.kdTreasureRibbon{--ribbon-letter-size:.042}
 /* Short-translated and long-translated titles retain the same side ornaments.
    A second centred line keeps the longest Latin titles legible on small phones. */
-:is(:lang(es),:lang(fr)) .kdDailyCard h2.kdTreasureRibbon{
+:is(:lang(es),:lang(fr),:lang(tl)) .kdDailyCard h2.kdTreasureRibbon{
   --ribbon-letter-size:.039;
   white-space:normal;
   text-wrap:balance;

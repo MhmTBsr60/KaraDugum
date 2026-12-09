@@ -56,9 +56,9 @@ async function main() {
           await screenshot(page, 'oyun-' + code);
           const currentPanels = await L.menus(page);
           assert.deepEqual(currentPanels.art, panels.art, code + ': changed reward/menu illustration');
-          assert.equal(currentPanels.shopText.maskVisible, code !== 'tr', code + ': incorrect shop text replacement');
+          assert.equal(currentPanels.shopText.maskVisible, true, code + ': incorrect shop text replacement');
           assert.equal(currentPanels.shopText.value,
-            await page.evaluate(() => kdTranslate('Özel ipucu sandığı. Bulmacalarda yolunu aydınlat.')), code + ': incorrect shop text');
+            await page.evaluate(() => kdTranslate('İPUÇLARI')), code + ': incorrect shop text');
           await L.checkReload(page, code, original, art);
           report.panels.push({code, scenes: Object.keys(currentPanels.art), localizedShopCaption: currentPanels.shopText.maskVisible});
           report.reopen.push(code);

@@ -1,7 +1,7 @@
 'use strict';
 const path=require('path');
 const root=path.resolve(__dirname,'..');
-async function initialize(p,{base='file://'+root+'/',low=false,reduce=false,seed=true,pauseLead=1000,query='',deviceOverride=true}={}){
+async function initialize(p,{base=process.env.KD_RUNTIME_URL?new URL('.',process.env.KD_RUNTIME_URL).href:'file://'+root+'/',low=false,reduce=false,seed=true,pauseLead=1000,query='',deviceOverride=true}={}){
  await p.emulateMedia({reducedMotion:reduce?'reduce':'no-preference'});
  await p.addInitScript(({low,seed,deviceOverride})=>{
   if(deviceOverride){Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>low?2:8});Object.defineProperty(navigator,'deviceMemory',{get:()=>low?2:8});}
@@ -29,4 +29,22 @@ async function solve(p){
 function assertBasic(data){if(data.n!==4||data.mode!==-1)throw Error('Preview CSP supports ordinary tutorial board only');}
 
 async function theme(p,id){await p.evaluate(id=>{kdNavigate('shop');const b=document.querySelector('[data-shop-theme="'+id+'"]');if(!b.disabled)b.click();kdNavigate('game');kdSetPaused(true)},id);await p.clock.runFor(100);}
-module.exports={root,initialize,select,snapshot,state,nextMove,rotate,solve,theme};
+// Probe the approved lightweight and reduced-motion paths with the same real move.
+async function verifyMotionProfile(page,low){
+ const assert=require('node:assert/strict'),move=await nextMove(page);
+ await rotate(page,move.i);await page.clock.runFor(880);
+ const active=await state(page);
+ assert.equal(active.profile,low?'lightweight':'still');
+ assert.equal(active.static,!low);
+ if(low){
+  assert(active.effects.layers.wave>0&&active.effects.layers.channel>0);
+  assert.equal(active.effects.reflections.length,0);
+ }else{
+  assert.equal(active.effects.waves.length,0);assert.equal(active.effects.rings.length,0);
+  assert(active.effects.layers.settled>0);
+ }
+ await page.clock.runFor(2500);const idle=await state(page);
+ assert.equal(idle.effects.waves.length,0);
+ await page.clock.runFor(500);assert.equal((await state(page)).stats.frames,idle.stats.frames);
+}
+module.exports={verifyMotionProfile,root,initialize,select,snapshot,state,nextMove,rotate,solve,theme};

@@ -15,43 +15,43 @@ body.kdFlowCelebrating #modal.kdWinModal .dialog{opacity:0!important;pointer-eve
 
 /* Transverse metal bands follow the pipe centreline through every bend. */
 .kdPipeMetalShoulder,.kdPipeMetalSatin,.kdPipeMetalEdge,.kdPipeCuffInset{display:none}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeShell{stroke:var(--kd-metal-shell)!important}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeMetalShoulder{
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeShell{stroke:var(--kd-metal-shell)!important}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeMetalShoulder{
  display:block;stroke:var(--kd-metal-shadow);stroke-width:calc(var(--pipe-width) + 4);
  stroke-linecap:round;stroke-linejoin:round;
 }
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCore{stroke:var(--kd-metal-face)}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeLustre{
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCore{stroke:var(--kd-metal-face)}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeLustre{
  stroke:var(--kd-metal-lustre)!important;opacity:.65;stroke-width:calc(var(--pipe-width) - 2);
 }
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeMetalSatin{
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeMetalSatin{
  display:block;stroke:var(--kd-metal-highlight);stroke-width:calc(var(--pipe-width) * .54);
  stroke-opacity:.34;stroke-linecap:round;stroke-linejoin:round;transform:translate(-1.7px,-1.7px);
 }
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeMetalEdge{
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeMetalEdge{
  display:block;stroke:var(--kd-metal-highlight);stroke-width:1.35;stroke-opacity:.78;
  stroke-linecap:round;stroke-linejoin:round;transform:translate(-3.4px,-3.2px);
 }
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffShell{fill:var(--kd-metal-cuff-lip);stroke:#32200e;stroke-width:1.15}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffInset{display:block}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffInset rect{fill:var(--kd-metal-cuff-face)}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffGroove{stroke:var(--kd-metal-shadow);stroke-width:1;stroke-opacity:.8}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffRivets{stroke:var(--kd-metal-highlight);stroke-linecap:round;stroke-width:1.25}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCuffBevel{stroke:var(--kd-metal-highlight);stroke-opacity:.68;stroke-width:.75}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeCollar > path:not(.kdPipeCuffBevel){display:none}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeJoint{fill:var(--kd-metal-hub)!important}
-html[data-kd-theme] #board .kdSculptedPipe .kdPipeJointLight{fill:var(--kd-metal-hub);stroke:#ffe1a1;stroke-opacity:.72}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffShell{fill:var(--kd-metal-cuff-lip);stroke:#32200e;stroke-width:1.15}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffInset{display:block}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffInset rect{fill:var(--kd-metal-cuff-face)}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffGroove{stroke:var(--kd-metal-shadow);stroke-width:1;stroke-opacity:.8}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffRivets{stroke:var(--kd-metal-highlight);stroke-linecap:round;stroke-width:1.25}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCuffBevel{stroke:var(--kd-metal-highlight);stroke-opacity:.68;stroke-width:.75}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCollar > path:not(.kdPipeCuffBevel){display:none}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeJoint{fill:var(--kd-metal-hub)!important}
+:is(html[data-kd-theme] #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeJointLight{fill:var(--kd-metal-hub);stroke:#ffe1a1;stroke-opacity:.72}
 
 /* Ruby metal is dark, embossed bronze with narrow gold rims, not pink metal.
    Preserve the engine's explicit two-colour mechanic stroke when present. */
-html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeCore:not([style]){
+:is(html[data-kd-theme="ruby"] #kdGame #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeCore:not([style]){
  stroke:var(--kd-metal-shell);
 }
-html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeLustre{
+:is(html[data-kd-theme="ruby"] #kdGame #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeLustre{
  opacity:.36;stroke-width:calc(var(--pipe-width) - 3);
 }
-html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeMetalSatin{stroke-opacity:.20}
-html[data-kd-theme="ruby"] #kdGame #board .kdSculptedPipe .kdPipeMetalEdge{stroke-width:1.75;stroke-opacity:.92}
+:is(html[data-kd-theme="ruby"] #kdGame #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeMetalSatin{stroke-opacity:.20}
+:is(html[data-kd-theme="ruby"] #kdGame #board,[data-kd-preview="ruby"] .kdMiniBoard,.kdMiniBoard[data-kd-preview="ruby"]) .kdSculptedPipe .kdPipeMetalEdge{stroke-width:1.75;stroke-opacity:.92}
 
 /* On low-capability devices the identical metal artwork is cached per mask.
    The invisible original SVG paths remain available for exact energy geometry;

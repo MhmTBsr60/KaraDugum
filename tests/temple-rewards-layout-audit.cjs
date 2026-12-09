@@ -15,7 +15,7 @@ for(const lang of locales){
     await p.evaluate(screen=>{kdNavigate('home');if(screen==='chest')kdOpenExtras('chest');else if(screen==='wheel')kdOpenWheel();else kdNavigate('shop')},screen);
     if(screen==='themes')await p.locator('[data-shop-section=themes]').tap();
     const box=await p.evaluate(screen=>{
-     const s=screen==='chest'?'.kdTempleChest .kdV9Card':screen==='wheel'?'.kdTempleWheelCard':'.kdTempleShop';
+     const s=screen==='chest'?'.kdTempleChest .kdV9Card':screen==='wheel'?'.kdTempleWheelCard':'.kdSevenShop';
      const el=document.querySelector(s),vis=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
      const buttons=[...el.querySelectorAll('button')].filter(vis);
      const bad=buttons.filter(e=>{const r=e.getBoundingClientRect();return r.width<36||r.height<36||r.left< -1||r.right>innerWidth+1}).map(e=>({text:e.innerText,w:e.offsetWidth,h:e.offsetHeight}));
@@ -29,22 +29,27 @@ for(const lang of locales){
     else{
      assert.equal(await p.locator('[data-shop-buy]:visible').count(),3);
      assert.equal(await p.locator('#kdShop-themes:visible').count(),0);
-     const actions=await p.locator('.kdTempleQuickCard').evaluateAll(cards=>cards.map(card=>{
-      const title=card.querySelector('.kdApprovedOfferArt').firstElementChild;
-      const picture=card.querySelector('.kdApprovedOfferPicture').getBoundingClientRect();
-      const button=card.querySelector('[data-shop-daily], .kdWheelCardAction, :scope[data-shop-ad]>span:last-child');
-      const action=button.getBoundingClientRect(),range=document.createRange();
-      range.selectNodeContents(title);
-      return {height:action.height,width:action.width,pictureEnds:picture.bottom,buttonTop:action.top,
-       textEnds:range.getBoundingClientRect().bottom,pictureTop:picture.top,
-       titleSize:parseFloat(getComputedStyle(title).fontSize),buttonSize:parseFloat(getComputedStyle(button).fontSize)};
+     const actions=await p.locator('.kdSevenOffer').evaluateAll(cards=>cards.map(card=>{
+      const title=card.querySelector(':scope > h3,:scope > strong');
+      const action=card.querySelector('[data-shop-daily],.kdWheelCardAction,.kdSevenAction');
+      const target=card.matches('button')?card:action;
+      const rect=action.getBoundingClientRect(),hit=target.getBoundingClientRect();
+      const range=document.createRange();range.selectNodeContents(title);
+      // In the approved single PNG strip, the artwork occupies grid row 3.
+      const rows=getComputedStyle(card).gridTemplateRows.split(' ').map(parseFloat);
+      const artTop=card.getBoundingClientRect().top+rows[0]+rows[1];
+      const actionText=document.createRange();actionText.selectNodeContents(action);
+      return {height:hit.height,width:hit.width,pictureEnds:artTop+rows[2],
+       buttonTop:actionText.getBoundingClientRect().top,alignment:rect.y+rect.height/2,
+       textEnds:range.getBoundingClientRect().bottom,pictureTop:artTop,
+       titleSize:parseFloat(getComputedStyle(title).fontSize),buttonSize:parseFloat(getComputedStyle(action).fontSize)};
      }));
      assert.equal(actions.length,3);
      for(const a of actions){
-      assert(a.height>=44 && a.width>=44,'Quick offer touch target');
-      assert(a.titleSize>=12 && a.buttonSize>=13,'Quick offer type size');
-      assert(a.textEnds<=a.pictureTop+1 && a.pictureEnds<=a.buttonTop+1,'Quick offer artwork overlaps text or action');
-      assert(Math.abs(a.buttonTop-actions[0].buttonTop)<=1,'Quick offer button alignment');
+      assert(a.height>=44 && a.width>=44,'Quick offer touch target '+JSON.stringify(a));
+      assert(a.titleSize>=12 && a.buttonSize>=13,'Quick offer type size '+JSON.stringify(a));
+      assert(a.textEnds<=a.pictureTop+1 && a.pictureEnds<=a.buttonTop+1,'Quick offer artwork overlaps text or action '+JSON.stringify(a));
+      assert(Math.abs(a.alignment-actions[0].alignment)<=1,'Quick offer button alignment '+JSON.stringify(actions));
      }
     }
     report.checks++;

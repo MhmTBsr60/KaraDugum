@@ -155,3 +155,9 @@
 @media(orientation:landscape) and (max-height:550px) {
  .kdTempleChest .kdTempleChestClaim>.kdChestNotice {font-size:8.5px;line-height:1.03;align-self:end;margin-bottom:3px}
 }
+
+/* The smallest supported wheel draws a 320-unit face in 177 CSS pixels. */
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize,
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize[data-coin="0"],
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize .kdWheelValue,
+#kdWheelOverlay .kdTempleWheelCard .kdWheelPrize[data-coin="0"] .kdWheelUnit {font-size:26px}

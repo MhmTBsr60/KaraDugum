@@ -1,10 +1,10 @@
 // Run against a staged game URL: node tests/final-a-perf.cjs http://127.0.0.1:PORT /tmp/result.json
 const {chromium}=require('playwright'),fs=require('fs');
-const root=process.argv[2],out=process.argv[3];
+const root=process.argv[2]||process.env.KD_RUNTIME_URL,out=process.argv[3]||process.env.KD_PERFORMANCE_REPORT;
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--allow-file-access-from-files']});const results=[];
 try{for(const low of [false,true]){const p=await b.newPage({viewport:{width:390,height:780},isMobile:true,hasTouch:true,deviceScaleFactor:1});
 await p.addInitScript(low=>{Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>low?2:8});Object.defineProperty(navigator,'deviceMemory',{get:()=>low?2:8});localStorage.setItem('kd6_lang','tr');localStorage.setItem('kd64_level','300');localStorage.setItem('kd3_sound','0');},low);
-await p.goto(root+'/index.html');await p.locator('.kdDailyClose').click({timeout:30000});await p.locator('#kdSplash').waitFor({state:'detached'});
+await p.goto(new URL('/index.html',root).href);await p.locator('.kdDailyClose').click({timeout:30000});await p.locator('#kdSplash').waitFor({state:'detached'});
 await p.evaluate(()=>{kdSelectLevel(152);kdNavigate('game');kdOnboarding.leave();kdLearning.leave();kdSetPaused(true)});
 const cdp=await p.context().newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:low?4:1});
 await p.waitForTimeout(300);

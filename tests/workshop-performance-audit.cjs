@@ -23,7 +23,7 @@ for(const profile of profiles){
   const scene={profile:profile.id,theme,puzzle,size:5,samplesRequested:20,status:'running'};report.scenes.push(scene);
   try{
    // Apply an owned theme through the actual shop, then enter the workshop via its levels link.
-   await page.evaluate(()=>kdNavigate('shop'));const themeButton=page.locator('[data-shop-theme="'+theme+'"]');if(await themeButton.isEnabled())await themeButton.click();
+   await page.evaluate(()=>kdNavigate('shop'));await page.locator('[data-shop-section=themes]').click();const themeButton=page.locator('[data-shop-theme="'+theme+'"]');if(await themeButton.isEnabled())await themeButton.click();
    await page.evaluate(()=>kdNavigate('levels'));await page.locator('[data-go="workshop"]').click();await settle(page);scene.listBefore=await metrics(cdp,page,true);await page.locator('[data-workshop-start="'+puzzle+'"]').click();await settle(page);
    scene.initial=await page.evaluate(()=>({puzzle:document.querySelector('[data-active-workshop]')?.dataset.activeWorkshop,theme:document.querySelector('.kdWorkshopBoard')?.dataset.kdPreview,tiles:document.querySelectorAll('[data-workshop-tile]').length,nonfixed:document.querySelectorAll('[data-workshop-tile][aria-disabled="false"]').length,glow:!document.body.classList.contains('kdNoGlow'),reducedMotion:matchMedia('(prefers-reduced-motion:reduce)').matches}));
    if(scene.initial.puzzle!==puzzle||scene.initial.theme!==theme||scene.initial.tiles!==25||scene.initial.nonfixed<1||!scene.initial.glow||scene.initial.reducedMotion)throw Error('Unexpected workshop setup: '+JSON.stringify(scene.initial));

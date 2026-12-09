@@ -42,20 +42,20 @@ function settle(s,force=false){
 function finishPending(){const s=state();if(s.pending){if(!settle(s)){clearTimeout(settleTimer);settleTimer=setTimeout(finishPending,Math.max(1,s.pending.readyAt-Date.now()));}}}
 function prizeLabel(prize,multiplier=1){return prize.coins?`${prize.coins*multiplier} kristal`:prize.hints?`${prize.hints*multiplier} ipucu`:prize.label;}
 // Two readable rows; amounts, units and prize semantics stay unchanged.
-function prizeText(label,x,y){
+function prizeText(label,x,y,isHint){
  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
- const parts=label.match(/^(\d+)\s+(.+)$/u);
+ const parts=label.match(/^(\p{Nd}+)\s*([^\p{Nd}\s].*)$/u);
  if(!parts)return escape(label);
  // Filipino plural markers are optional after a number; omit them in the compact label.
  const unit=window.kdLocalization?.language?.()==='tl'?parts[2].replace(/^mga\s+/i,''):parts[2];
- return `<tspan class="kdWheelValue" x="${x}" y="${y-5}">${escape(parts[1])} </tspan><tspan class="kdWheelUnit" x="${x}" y="${y+12}" ${unit.length>=8?'textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${escape(unit)}</tspan>`;
+ return `<tspan class="kdWheelValue" x="${x+(isHint?14:0)}" y="${y-(isHint?40:23)}">${escape(parts[1])} </tspan><tspan class="kdWheelUnit" x="${x}" y="${y-14}" ${unit.length>=4?'textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${escape(unit)}</tspan>`;
 }
 function drawWheel(multiplier=1){
  const point=(r,degrees)=>{const a=degrees*Math.PI/180;return [160+r*Math.cos(a),160+r*Math.sin(a)]};
  const t=value=>window.kdTranslate?.(value)||value;
  // Each icon and its text share the same sector centre and counter-rotation.
  // Neither the result index nor the original probability table is changed.
- return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/reward-polish/wheel-face.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=point(103,start+22.5),kind=p.coins?'crystal':p.hints?'ticket':'blank',word=t(prizeLabel(p,multiplier));return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><g class="kdWheelSector" data-wheel-label-pivot="${tx} ${ty}" data-sector-index="${i}"><image class="kdWheelSectorIcon" href="assets/reward-polish/wheel-${kind}.webp" x="${tx-20}" y="${ty-38}" width="40" height="32" preserveAspectRatio="xMidYMid meet"/><text x="${tx}" y="${ty+19}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="middle" ${!p.coins&&!p.hints&&word.length>8?'textLength="52" lengthAdjust="spacingAndGlyphs"':''}>${prizeText(word,tx,ty+25)}</text></g>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
+ return `<svg class="kdWheelDisc" viewBox="0 0 320 320" role="img" aria-label="${t('Şans çarkı: kristal ödülleri, bir ipucu ve boş dilim')}"><image href="assets/reward-polish/wheel-face.webp" x="0" y="0" width="320" height="320" transform="rotate(-67.5 160 160)"/>${prizes.map((p,i)=>{const start=-90+i*45,end=start+45,[x1,y1]=point(143,start),[x2,y2]=point(143,end),[tx,ty]=point(103,start+22.5),kind=p.coins?'crystal':p.hints?'ticket':'blank',word=t(prizeLabel(p,multiplier));return `<path d="M160 160 L${x1} ${y1} A143 143 0 0 1 ${x2} ${y2} Z" fill="none" stroke="none"/><g class="kdWheelSector" data-wheel-label-pivot="${tx} ${ty}" data-sector-index="${i}"><image class="kdWheelSectorIcon" href="assets/reward-polish/wheel-${kind}.webp" x="${tx-(p.hints?27:20)}" y="${ty-(p.hints?36:46)}" width="${p.hints?25:40}" height="${p.hints?23:25}" preserveAspectRatio="xMidYMid meet"/><text x="${tx}" y="${ty+2}" class="kdWheelPrize" data-no-translate data-prize-index="${i}" data-coin="${p.coins?1:0}" direction="ltr" font-size="18" font-weight="750" text-anchor="middle" dominant-baseline="central" ${!p.coins&&!p.hints&&(word.length>3||/[ぁ-ヿ㐀-鿿가-힣]{3}/u.test(word))?'textLength="52" lengthAdjust="spacingAndGlyphs"':''}>${prizeText(word,tx,ty+25,!!p.hints)}</text></g>`}).join('')}<text x="160" y="163" opacity="0" aria-hidden="true">✦</text></svg>`;
 }
 function orientWheelLabels(disc,degrees){for(const item of disc.querySelectorAll("[data-wheel-label-pivot]"))item.setAttribute("transform","rotate("+(-degrees)+" "+item.dataset.wheelLabelPivot+")");}
 function render(){
