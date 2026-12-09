@@ -23,8 +23,7 @@ async function verify(page) {
     return {rect, edges, segments, pixels};
   });
   const incremental = await snapshot();
-  await page.evaluate(() => kdPipeFlow.afterRender(document.getElementById('board'),
-    JSON.parse(localStorage.getItem('kd64_activeGame')).tiles));
+  await page.evaluate(() => window.__rebuildUncachedGeometry());
   await page.clock.runFor(100);
   const full = await snapshot();
   assert(incremental.pixels === full.pixels, 'Settled light pixels changed after a full repaint');
@@ -74,6 +73,19 @@ async function verifyRotations(page, theme) {
   const {server, url} = await serve();
   try {
     const page = await browser.newPage();
+    // A general layout notification now retains geometrically identical segments.
+    // Force a cold geometry pass in the comparison copy, including its raster caches.
+    await page.route('**/pipe-flow.js',async route=>{
+      const response=await route.fetch(),source=await response.text(),mount=' window.kdPipeFlow={';
+      assert.equal(source.split(mount).length,2);
+      const probe=` window.__rebuildUncachedGeometry=()=>{
+        rect=null;
+        channelTextures.clear();
+        update(board,JSON.parse(localStorage.getItem('kd64_activeGame')).tiles);
+      };
+`;
+      await route.fulfill({response,body:source.replace(mount,probe+mount)});
+    });
     await game.initialize(page, {base: url+'/after/', query: '?energyPreview=1'});
     // A mobile HUD can move the board without changing the board's dimensions.
     // A subsequent rotation must position the fixed overlay over the real board.
