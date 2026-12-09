@@ -1,6 +1,31 @@
 /* Connection-energy design preview. Sole authority: engine masks + fog from kdLessonPreview.
    No storage, puzzle mutation, input handlers, sound, haptic, reward or network writes. */
 (()=>{'use strict';
+ // Both the WebView and the optional texture worker rasterize the same
+ // eighteen strokes. The worker transfers immutable pixels, never game state.
+ function paintLumen(surface,spec,bands){
+  const painter=surface.getContext('2d');
+  if(!painter)return false;
+  painter.setTransform(spec.scale,0,0,spec.scale,0,0);
+  painter.lineJoin='round';painter.lineCap='butt';trace(spec.points,painter);
+  for(const band of bands){
+   painter.strokeStyle=band.ink;painter.globalAlpha=band.alpha;
+   painter.lineWidth=spec.width*band.scale;painter.stroke();
+  }
+  return true;
+ }
+ if(typeof document==='undefined'){
+  self.onmessage=({data:{jobs,bands}})=>{
+   const images=jobs.map(spec=>{
+    const surface=new OffscreenCanvas(Math.ceil(spec.w*spec.scale),Math.ceil(spec.h*spec.scale));
+    if(!paintLumen(surface,spec,bands))throw Error('Texture canvas unavailable');
+    return surface.transferToImageBitmap();
+   });
+   self.postMessage(images,images);
+  };
+  return;
+ }
+ const rendererUrl=document.currentScript?.src;
  const board=document.getElementById('board'),game=document.getElementById('kdGame');if(!board||!game||!window.kdConnectionModel)return;
  const canvas=document.createElement('canvas');canvas.className='kdPipeFlowCanvas';canvas.id='kdPipeFlowCanvas';canvas.setAttribute('aria-hidden','true');
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');if(!ctx)return;
@@ -32,7 +57,7 @@
  const stop=()=>{effects=emptyEffects();bursts=[];wave=null;fading=[];cancelAnimationFrame(frame);frame=0;canvas.remove();if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');};
  // Board size and UI changes invalidate all boxes. Consecutive moves in one
  // animation frame accumulate cell indices until geometry and stencil are current.
- let fullGeometry=true,stoneStencilDirty=true,stoneDirtyAll=true;
+ let fullGeometry=true,stoneStencilDirty=true,stoneDirtyAll=true,geometryTheme='';
  const dirtyCells=new Set(),stoneDirtyCells=new Set();
  let planAdjacency=null;
  function geometry(){
@@ -40,10 +65,15 @@
   // The HUD can move the board without resizing it (e.g. first-run instructions).
   const b=board.getBoundingClientRect();
   if(!b.width||!b.height)return false;
-  const measureAll=fullGeometry||!rect||boxes.length!==values.length||scale!==pixelScale||
+  const layoutChanged=theme!==geometryTheme||!rect||boxes.length!==values.length||scale!==pixelScale||
    b.left!==rect.x||b.top!==rect.y||b.width!==rect.width||b.height!==rect.height;
-  if(measureAll){
-   fullGeometry=true;stoneDirtyAll=true;stoneStencilDirty=true;stoneDirtyCells.clear();
+  // Modal/notification mutations can request a full layout check halfway
+  // through the same win. Remeasure, but keep raster caches for tiles whose
+  // board-relative bounds and pipe silhouettes are exactly unchanged.
+  const measureAll=fullGeometry||layoutChanged;
+  fullGeometry=layoutChanged;
+  if(layoutChanged){
+   geometryTheme=theme;stoneDirtyAll=true;stoneStencilDirty=true;stoneDirtyCells.clear();
    rect={x:b.left,y:b.top,width:b.width,height:b.height};
    pixelScale=scale;
    const w=Math.ceil(b.width*scale),h=Math.ceil(b.height*scale);
@@ -58,7 +88,7 @@
    let box=boxes[i];const oldBox=box,oldMask=box?.mask,oldShell=box?.shell;
    // A quarter-turn edits paths inside the same fixed viewBox. Scroll, resize,
    // UI layout and theme changes invalidate all boxes; revealing fog replaces the SVG.
-   if(!box||box.cell!==cell||Boolean(box.svg)!==Boolean(svg)){
+   if(measureAll||!box||box.cell!==cell||Boolean(box.svg)!==Boolean(svg)){
     const r=cell.getBoundingClientRect(),v=svg?.getBoundingClientRect()||r;
     box=boxes[i]={cell,svg,x:v.left-rect.x,y:v.top-rect.y,w:v.width,h:v.height,
      tile:{x:r.left-rect.x,y:r.top-rect.y,w:r.width,h:r.height}};
@@ -67,7 +97,13 @@
    box.svg=svg;
    box.mask=Number(svg?.dataset.pipeMask);
    box.shell=svg?.querySelector('.kdPipeShell')?.getAttribute('d');
-   if(!measureAll&&(box!==oldBox||box.mask!==oldMask||box.shell!==oldShell)){stoneDirtyCells.add(i);stoneStencilDirty=true;}
+   if(!layoutChanged){
+    const boundsChanged=!oldBox||box.x!==oldBox.x||box.y!==oldBox.y||box.w!==oldBox.w||box.h!==oldBox.h||
+     box.tile.x!==oldBox.tile.x||box.tile.y!==oldBox.tile.y||box.tile.w!==oldBox.tile.w||box.tile.h!==oldBox.tile.h;
+    if(boundsChanged||box.mask!==oldMask||box.shell!==oldShell){
+     dirtyCells.add(i);stoneDirtyCells.add(i);stoneStencilDirty=true;
+    }
+   }
   }
   return boxes.length===values.length;
  }
@@ -187,7 +223,7 @@
   ribbon.closePath();
   return ribbon;
  }
- const rgbCache=new Map();
+ const rgbCache=new Map(),bandCache=new Map();
  function rgb(hex){let value=rgbCache.get(hex);if(!value){value=hex.slice(1).match(/../g).map(value=>parseInt(value,16));rgbCache.set(hex,value);}return value;}
  function mix(a,b,t){return a.map((value,i)=>Math.round(value+(b[i]-value)*t));}
  function rgba(hex,alpha){return 'rgba('+rgb(hex).join(',')+','+alpha+')';}
@@ -199,36 +235,89 @@
  // Layer 1: bake the across-pipe colour profile once in a small transparent
  // texture. Revealing a section clips the texture in the direction of travel.
  // Butt edges and the measured lumen keep the pipe casing visible.
- function lumenTexture(s,color,core){
-  const width=channelWidth()*s.width;
-  const x=Math.floor(Math.min(...s.points.map(p=>p[0]))-width/2-2);
-  const y=Math.floor(Math.min(...s.points.map(p=>p[1]))-width/2-2);
-  const w=Math.ceil(Math.max(...s.points.map(p=>p[0]))+width/2+2)-x;
-  const h=Math.ceil(Math.max(...s.points.map(p=>p[1]))+width/2+2)-y;
-  const points=s.points.map(([a,b])=>[a-x,b-y]);
-  const signature=[theme,pixelScale,width.toFixed(2),w,h,points.map(p=>p.map(n=>n.toFixed(1)))].join('|');
-  let surface=channelTextures.get(signature);
-  if(!surface){
-   surface=document.createElement('canvas');
-   surface.width=Math.ceil(w*pixelScale);surface.height=Math.ceil(h*pixelScale);
-   const painter=surface.getContext('2d');
-   if(!painter)return null;
-   painter.setTransform(pixelScale,0,0,pixelScale,0,0);
-   painter.lineJoin='round';painter.lineCap='butt';trace(points,painter);
+ function lumenBands(color,core){
+  let bands=bandCache.get(theme);
+  if(!bands){
    const edge=rgb(color),shoulder=rgb(core),center=rgb(whites[theme]||whites.gold);
-   // The narrow white core is inside a continuous saturated gold shoulder.
-   // Many subpixel steps are baked here, outside the animation loop.
+   bands=[];
    for(let step=0;step<18;step++){
     const t=step/17,hot=theme==='ruby'?(t<.70?mix(edge,shoulder,t/.70):mix(shoulder,center,(t-.70)/.30)):(t<.42?mix(edge,shoulder,t/.42):mix(shoulder,center,Math.min(1,(t-.42)/.24)));
-    painter.strokeStyle='rgb('+hot.join(',')+')';
-    painter.globalAlpha=Math.min(1,.36+t*2.2);
-    painter.lineWidth=width*(1-t*(theme==='ruby'?.77:.56));
-    painter.stroke();
+    bands.push({ink:'rgb('+hot.join(',')+')',alpha:Math.min(1,.36+t*2.2),scale:1-t*(theme==='ruby'?.77:.56)});
    }
-   if(channelTextures.size>=64)channelTextures.delete(channelTextures.keys().next().value);
-   channelTextures.set(signature,surface);
+   bandCache.set(theme,bands);
   }
-  return {surface,x,y,w,h};
+  return bands;
+ }
+ function textureSpec(s){
+  const width=channelWidth()*s.width;
+  let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+  for(const [a,b] of s.points){
+   left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,b);bottom=Math.max(bottom,b);
+  }
+  const x=Math.floor(left-width/2-2),y=Math.floor(top-width/2-2);
+  const w=Math.ceil(right+width/2+2)-x,h=Math.ceil(bottom+width/2+2)-y;
+  const points=s.points.map(([a,b])=>[a-x,b-y]);
+  const key=[theme,pixelScale,width.toFixed(2),w,h,points.map(p=>p.map(n=>n.toFixed(1)))].join('|');
+  return {x,y,w,h,width,scale:pixelScale,points,key};
+ }
+ function rememberTexture(key,surface){
+  if(!channelTextures.has(key)&&channelTextures.size>=64)channelTextures.delete(channelTextures.keys().next().value);
+  channelTextures.set(key,surface);
+ }
+ function lumenTexture(s,color,core){
+  const spec=s.textureSpec??(s.textureSpec=textureSpec(s));
+  let surface=channelTextures.get(spec.key);
+  if(!surface){
+   surface=document.createElement('canvas');
+   surface.width=Math.ceil(spec.w*spec.scale);surface.height=Math.ceil(spec.h*spec.scale);
+   if(!paintLumen(surface,spec,lumenBands(color,core)))return null;
+   rememberTexture(spec.key,surface);
+  }
+  return {surface,x:spec.x,y:spec.y,w:spec.w,h:spec.h};
+ }
+
+ // A completion reveals the entire graph. Prepare its remaining channels
+ // concurrently. Frames never wait for a texture: the same
+ // synchronous renderer remains available on older/offline WebViews.
+ let textureWorker=null,workerUnavailable=false,pendingTextures=null;
+ function prepareCompletionTextures(event){
+  if(low||staticOnly()||values.length<49||!rendererUrl||workerUnavailable||
+     typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||!OffscreenCanvas.prototype.transferToImageBitmap||pendingTextures)return;
+  try{
+   if(!textureWorker){
+    textureWorker=new Worker(rendererUrl);
+    textureWorker.onerror=error=>{error.preventDefault();textureWorker.terminate();textureWorker=null;pendingTextures=null;workerUnavailable=true;};
+    textureWorker.onmessage=({data:images})=>{
+     const pending=pendingTextures;pendingTextures=null;
+     images.forEach((image,i)=>{
+      const spec=pending.jobs[i];
+      if(wave!==pending.event||theme!==pending.theme){image.close();return;}
+      const cached=channelTextures.get(spec.key);
+      if(cached)image.close();else rememberTexture(spec.key,image);
+      for(const source of pending.sources.get(spec.key)){
+       const {x,y,w,h}=source.textureSpec;
+       source.texture??={surface:cached||image,x,y,w,h};
+      }
+     });
+    };
+   }
+   const jobs=new Map(),sources=new Map();
+   for(const {s} of event.plan.entries){
+    const source=s.channelSource;
+    if(source.texture)continue;
+    const spec=source.textureSpec??(source.textureSpec=textureSpec(source));
+    const cached=channelTextures.get(spec.key);
+    if(cached){source.texture={surface:cached,x:spec.x,y:spec.y,w:spec.w,h:spec.h};continue;}
+    if(!jobs.has(spec.key)){jobs.set(spec.key,spec);sources.set(spec.key,[]);}
+    sources.get(spec.key).push(source);
+   }
+   if(!jobs.size)return;
+   const batch=[...jobs.values()];
+   pendingTextures={jobs:batch,sources,event,theme};
+   textureWorker.postMessage({jobs:batch,bands:lumenBands(...(palettes[theme]||palettes.gold))});
+  }catch(_){
+   textureWorker?.terminate();textureWorker=null;workerUnavailable=true;pendingTextures=null;
+  }
  }
  function drawChannel(s,points,head,strength){
   if(!showLayer('channel')||points.length<2)return;
@@ -236,22 +325,20 @@
   if(low){
    // No baked textures, gradient allocation or reflection buffers on the lightweight path.
    const [edge,core]=palettes[theme]||palettes.gold;
-   ctx.save();ctx.lineCap='butt';
    trace(points);
    ctx.globalAlpha=strength;ctx.strokeStyle=edge;ctx.lineWidth=width*.96;ctx.stroke();
    ctx.strokeStyle=core;ctx.lineWidth=width*.75;ctx.stroke();
    ctx.globalAlpha=Math.min(1,strength+.22);ctx.strokeStyle=whites[theme]||whites.gold;ctx.lineWidth=width*(theme==='ruby'?.30:.58);ctx.stroke();
-   ctx.restore();effects.layers.channel++;
+   effects.layers.channel++;
    return;
   }
   const source=s.channelSource,[color,core]=palettes[theme]||palettes.gold;
   const texture=source.texture??(source.texture=lumenTexture(source,color,core));
   if(!texture)return;
-  ctx.save();
-  if(head<1)ctx.clip(buildRibbon(points,width*.65+1));
+  if(head<1){ctx.save();ctx.clip(buildRibbon(points,width*.65+1));}
   ctx.globalAlpha=strength;
   ctx.drawImage(texture.surface,texture.x,texture.y,texture.w,texture.h);
-  ctx.restore();
+  if(head<1)ctx.restore();
   effects.layers.channel++;
  }
 
@@ -555,7 +642,10 @@
     if(!old||strength>old.strength)profiles.set(s.id,{s,head,frontDistance,strength,winning:!!wave});
     if(head<1)tips.push({id:s.id,tip:dot(s,head),head});
    }
-   for(const bend of plan.bends)rings.push({...bend,phase:(age-bend.arrival/plan.distance*TRAVEL_MS)/690});
+   for(const bend of plan.bends){
+    const phase=(age-bend.arrival/plan.distance*TRAVEL_MS)/690;
+    if(phase>0&&phase<1)rings.push({cell:bend.cell,id:bend.id,center:bend.center,width:bend.width,phase});
+   }
    effects.fronts.push({id:event.id||'completion',distance,progress:Math.min(1,age/TRAVEL_MS),tips,winning:!!wave});
   }
   drawStoneReflections(profiles,color);
@@ -565,14 +655,17 @@
    if(ring.phase<=0||ring.phase>=1||seen.has(ring.cell))continue;
    seen.add(ring.cell);drawRing(ring,color);
   }
+  ctx.save();
+  if(low)ctx.lineCap='butt';
   for(const [id,profile]of profiles){
    const {s,head,strength,winning,frontDistance}=profile,width=channelWidth()*s.width,tail=head===1?s.points:portion(s,0,head);
    drawChannel(s,tail,head,strength);
-   effects.waves.push({id,head,tip:dot(s,head),winning,tail,bright:[],channelWidth:width*.88,pipeInnerWidth:width,strength,segment:s,frontDistance});
+   effects.waves.push({id,head,tip:head===1?s.points[s.points.length-1]:tail[tail.length-1],winning,tail,bright:[],channelWidth:width*.88,pipeInnerWidth:width,strength});
   }
-  for(const item of effects.waves){
-   item.bright=drawCrest(item.segment,item.frontDistance,color,core);
-   delete item.segment;delete item.frontDistance;
+  ctx.restore();
+  let index=0;
+  for(const {s,frontDistance} of profiles.values()){
+   effects.waves[index++].bright=drawCrest(s,frontDistance,color,core);
   }
   ctx.globalAlpha=1;
   if(wave&&(flat||now>=wave.start+wave.duration)){wave=null;bursts=[];document.body.classList.remove('kdFlowCelebrating');}
@@ -594,6 +687,7 @@
    for(const event of wave?[wave]:bursts){
     if(networkChanged||!event.plan)event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();
+    if(event===wave)prepareCompletionTextures(event);
    }
    time=Math.max(time,performance.now());
    if(!canvas.isConnected)document.body.appendChild(canvas);
