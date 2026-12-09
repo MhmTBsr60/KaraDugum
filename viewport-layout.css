@@ -479,3 +479,7 @@ html body #kdGame {padding-top:0;padding-bottom:0}
   html body #kdShell .kdApprovedSettingsPanel:not([hidden]) {grid-area:2/1/3/3}
   html body #kdShell .kdApprovedSettings .kdModernFoot {grid-area:3/1/4/3;margin:0}
 }
+@media (orientation:landscape) and (max-height:360px) {
+  #kdShell .kdApprovedSettings :is(.kdModernThemeLink,.kdApprovedTutorial) {font-size:15px;line-height:1.1}
+  .kdQuestsFull .kdQuestTabs [role=tab] {min-width:0;font-size:13px;padding-inline:2px}
+}
