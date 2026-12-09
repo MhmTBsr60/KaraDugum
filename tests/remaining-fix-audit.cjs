@@ -31,6 +31,12 @@ try {
  await p.locator('.kdWorkshopReturn').tap();assert.equal(await p.locator('[data-workshop-start]').count(),6);
  report.push({lang,width,height,themeCards:6,dailyCells:30,workshopTiles:9});
  }
+ // Real touch in the landscape catalogue: never collapse to zero-width preview cells.
+ await p.setViewportSize({width:568,height:320});await p.evaluate(()=>kdNavigate('shop'));await p.locator('[data-shop-section=themes]').tap();
+ const owned=p.locator('[data-shop-theme=ice]');await owned.scrollIntoViewIfNeeded();const hit=await owned.evaluate(e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width>=44&&r.height>=44&&(h===e||e.contains(h))});
+ assert(hit,lang+' landscape theme hit target');const wallet=await p.evaluate(()=>localStorage.getItem('kd64_coins'));
+ await owned.tap();assert(await p.locator('[data-shop-theme=ice]').isDisabled());assert.equal(await p.evaluate(()=>localStorage.getItem('kd64_coins')),wallet);
+ await p.locator('[data-shop-theme=gold]').tap();assert(await p.locator('[data-shop-theme=gold]').isDisabled());await p.setViewportSize({width:390,height:844});
  // All three daily start states use actual renderer/records. No campaign or wallet changes are created.
  await p.evaluate(()=>{const d=kdDaily.spec().date;localStorage.setItem('kd64_dailyRecords',JSON.stringify({[d]:{attempts:2,wins:1,stars:2,bestMoves:{moves:9,seconds:51,assisted:false},bestTime:{moves:9,seconds:51,assisted:false}}}));kdNavigate('daily')});
  assert((await p.locator('.kdDailyStart').innerText()).includes(await p.evaluate(()=>kdTranslate('YENİDEN MEYDAN OKU'))));

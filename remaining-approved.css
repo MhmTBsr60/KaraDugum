@@ -270,3 +270,12 @@ html body #kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) {
 @media (orientation:landscape) and (max-height:400px) {
  #kdShell .kdApprovedSettings [data-settings-panel] .kdPrivacyLinks>*:not([hidden])::before {width:26px;height:26px}
 }
+/* The older landscape shop was a two-column grid with align-items:start.
+   When themes switch it to a column flexbox, that alignment plus inline
+   size containment otherwise collapses the catalog's intrinsic width. */
+html body #kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) {align-items:stretch}
+#kdShell:has(.kdSevenShop #kdShop-themes:not([hidden]))>.kdSevenShopHeader,
+#kdShell:has(.kdSevenShop #kdShop-themes:not([hidden]))>.kdSevenShop {
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+}
+#kdShell .kdSevenShop #kdShop-themes:not([hidden]),#kdShell .kdSevenShop #kdShop-themes .kdRefThemeGrid {width:100%;min-width:0;box-sizing:border-box}
