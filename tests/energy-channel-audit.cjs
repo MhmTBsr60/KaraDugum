@@ -1,8 +1,9 @@
 'use strict';
-const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{execFileSync}=require('child_process'),{chromium}=require('playwright'),H=require('./energy-wave-harness.cjs');
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chromium}=require('playwright'),H=require('./energy-wave-harness.cjs');
 const out=process.env.KD_WAVE_REPORT||path.join(H.root,'design/energy-channel-preview');fs.mkdirSync(out,{recursive:true});
 const report={status:'RUNNING',phoneVerified:false,androidWebViewVerified:false,checks:[],themes:[],campaign:null,errors:[],scope:'Real Chromium engine and pipe geometry; controlled test time and synthetic player/device data. No APK build.'};
-for(const f of ['index.html','connection-model.js','theme-renderer.js','board-renderer.js','feedback.js','onboarding.js','onboarding.css','wheel.js','cloud-model.js','cloud-sync.js','reward-receipts.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','MainActivity.java','AndroidManifest.xml','admob-units.json','localization.js'])assert.deepEqual(fs.readFileSync(path.join(H.root,f)),execFileSync('git',['show','b855c41:'+f],{cwd:H.root}),f);
+const {assertProtectedFile}=require('./asset-source-guard.cjs');
+for(const f of ['index.html','connection-model.js','theme-renderer.js','board-renderer.js','feedback.js','onboarding.js','onboarding.css','wheel.js','cloud-model.js','cloud-sync.js','reward-receipts.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','MainActivity.java','AndroidManifest.xml','admob-units.json','localization.js'])assertProtectedFile(H.root,f);
 (async()=>{const b=await chromium.launch({args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:430,height:932},deviceScaleFactor:2});p.on('pageerror',e=>report.errors.push(String(e)));await H.initialize(p);
  report.campaign=await p.evaluate(()=>{let edges=0;const errors=[];for(let n=1;n<=300;n++){kdSelectLevel(n);const s=kdLessonPreview(),actual=kdPipeFlow.state(),saved=JSON.parse(localStorage.getItem('kd64_activeGame'));const expected=kdConnectionModel.graph(saved.tiles,s.n,saved.fog);if(JSON.stringify(expected.edges)!==JSON.stringify(actual.edges))errors.push(n);edges+=actual.edges.length;}return {levels:300,edges,errors};});assert.deepEqual(report.campaign.errors,[]);await H.select(p,1);await p.clock.runFor(1800);

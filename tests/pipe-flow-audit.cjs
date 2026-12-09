@@ -4,7 +4,8 @@ const repo=path.resolve(__dirname,'..'),root=process.env.KD_RUNTIME_ROOT||repo,o
 const report={status:'RUNNING',phoneVerified:false,androidWebViewVerified:false,capableHardwareSimulated:true,scope:'Chromium file origin; separate Android instrumentation required',checks:[],errors:[]};
 // All game/save/audio/haptic/ads source remains byte-identical. The board adapter adds only notification.
 require('./ux-protected-core.cjs').check(fs.readFileSync(path.join(root,'index.html'),'utf8'));
-for(const f of ['MainActivity.java','TapLightOverlay.java','AndroidManifest.xml','feedback.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','cloud-model.js','cloud-sync.js','onboarding.js','wheel.js','admob-units.json','theme-renderer.js'])assert.equal(fs.readFileSync(path.join(repo,f),'utf8'),execFileSync('git',['show','b855c41:'+f],{cwd:repo,encoding:'utf8'}),f);
+const {assertProtectedFile}=require('./asset-source-guard.cjs');
+for(const f of ['MainActivity.java','TapLightOverlay.java','AndroidManifest.xml','feedback.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','cloud-model.js','cloud-sync.js','onboarding.js','wheel.js','admob-units.json','theme-renderer.js'])assertProtectedFile(repo,f);
 for(const [m,n,e] of [[[2,8,0,0],2,1],[[2,2,0,0],2,0],[[8,2,1,4],2,0]])assert.equal(model.graph(m,n).edges.length,e);
 assert.equal(model.graph([2,8,0,0],2,[true,false]).edges.length,0);assert.equal(model.graph([2,8],2).edges.length,0);
 const snapshot=p=>p.evaluate(()=>{const s=kdGetLearningState();delete s.elapsed;return {s,puzzle:kdLessonPreview().before,coins:localStorage.getItem('kd64_coins'),hints:localStorage.getItem('kd64_hintCoupons'),completed:localStorage.getItem('kd64_completed'),best:localStorage.getItem('kd64_best')};});

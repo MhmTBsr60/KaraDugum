@@ -1,8 +1,9 @@
 'use strict';
-const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{execFileSync}=require('child_process'),{chromium}=require('playwright'),H=require('./energy-wave-harness.cjs');
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chromium}=require('playwright'),H=require('./energy-wave-harness.cjs');
 const out=process.env.KD_WAVE_REPORT||path.join(H.root,'design/energy-forged-preview/tests');fs.mkdirSync(out,{recursive:true});
 const report={status:'RUNNING',phoneVerified:false,androidWebViewVerified:false,checks:[],themes:[],campaign:null,errors:[],scope:'Four layer passes, real Chromium engine and pipe geometry; controlled test time and synthetic player/device data. No APK build.'};
-for(const f of ['connection-model.js','board-renderer.js','feedback.js','onboarding.js','onboarding.css','wheel.js','cloud-model.js','cloud-sync.js','reward-receipts.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','MainActivity.java','AndroidManifest.xml','admob-units.json'])assert.deepEqual(fs.readFileSync(path.join(H.root,f)),execFileSync('git',['show','b855c41:'+f],{cwd:H.root}),f);
+const {assertProtectedFile}=require('./asset-source-guard.cjs');
+for(const f of ['connection-model.js','board-renderer.js','feedback.js','onboarding.js','onboarding.css','wheel.js','cloud-model.js','cloud-sync.js','reward-receipts.js','HapticFeedbackPlayer.java','UiFeedbackGate.java','MainActivity.java','AndroidManifest.xml','admob-units.json'])assertProtectedFile(H.root,f);
 (async()=>{const b=await chromium.launch({args:['--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:430,height:932},deviceScaleFactor:2});p.on('pageerror',e=>report.errors.push(String(e)));
  await p.addInitScript(()=>{const draw=CanvasRenderingContext2D.prototype.drawImage;window.__softHaloBrush={};CanvasRenderingContext2D.prototype.drawImage=function(image,...args){const theme=document.documentElement.dataset.kdTheme;if(this.canvas.id==='kdPipeFlowCanvas'&&image instanceof HTMLCanvasElement&&image.width===96&&image.height===96&&!window.__softHaloBrush[theme]){const c=image.getContext('2d'),data=c.getImageData(0,0,96,96).data;window.__softHaloBrush[theme]={png:image.toDataURL(),alpha:Array.from({length:48},(_,i)=>data[(48*96+48+i)*4+3])};}return draw.call(this,image,...args)}});

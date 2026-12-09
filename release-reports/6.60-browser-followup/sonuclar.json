@@ -1,0 +1,2529 @@
+[
+  {
+    "no": 1,
+    "test": "chapter-rendering-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 7550,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 7550
+      }
+    ]
+  },
+  {
+    "no": 2,
+    "test": "shop-daily-clock-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 9255,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 9255
+      }
+    ]
+  },
+  {
+    "no": 3,
+    "test": "localized-shop-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 30160,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 30160
+      }
+    ]
+  },
+  {
+    "no": 4,
+    "test": "account-help-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 9146,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 9146
+      }
+    ]
+  },
+  {
+    "no": 5,
+    "test": "age-account-settings-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 73652,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 73652
+      }
+    ]
+  },
+  {
+    "no": 6,
+    "test": "rtl-panel-art-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 3704,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 3704
+      }
+    ]
+  },
+  {
+    "no": 7,
+    "test": "global-release-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 9338,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 9338
+      }
+    ]
+  },
+  {
+    "no": 8,
+    "test": "gold-contrast-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 6798,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 6798
+      }
+    ]
+  },
+  {
+    "no": 9,
+    "test": "edge-layout-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 29362,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 29362
+      }
+    ]
+  },
+  {
+    "no": 10,
+    "test": "browser-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 39970,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 39970
+      }
+    ]
+  },
+  {
+    "no": 11,
+    "test": "wheel-audio-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 3601,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 3601
+      }
+    ]
+  },
+  {
+    "no": 12,
+    "test": "rewards-menu-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 8942,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 8942
+      }
+    ]
+  },
+  {
+    "no": 13,
+    "test": "collections-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 13932,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 13932
+      }
+    ]
+  },
+  {
+    "no": 14,
+    "test": "reference-panels-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 15123,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 15123
+      }
+    ]
+  },
+  {
+    "no": 15,
+    "test": "crystal-shop-audit",
+    "group": "standart",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 14165,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Yatay ekranda mağaza başlığını tüm ekran merkezine göre bekleyen eski kontrol: güncel iki sütunlu başlık için 'Brand is not centered'.",
+    "classification": [
+      "Eski yerleşim beklentisi",
+      "Mağaza başlığı yatay düzende kendi sütununun merkezinde ölçülüyor. Bakiye ve satın alma kontrolleri aynı."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 14165
+      }
+    ]
+  },
+  {
+    "no": 16,
+    "test": "expansion-audit",
+    "group": "standart",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 154112,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Yakut Ateşi canlı boru gradyanı URL'si ile önizlemenin düz RGB rengi eşit değil; soluk eski palet beklentisi. Sonraki çark ödül kontrollerine ulaşılamadı.",
+    "classification": [
+      "Görsel hata ve test beklentisi",
+      "Yakut önizlemesi gerçek boru malzemesini kullanıyor. Eşleştirme aynı yönlü gradyan üzerinden yapılıyor. Sekiz bonus ödül ve eski kayıt ödemesi ayrıca sınanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 44725
+      },
+      {
+        "kosu": "retry1",
+        "sonuc": "FAIL",
+        "sureMs": 106186
+      },
+      {
+        "kosu": "retry3",
+        "sonuc": "PASS",
+        "sureMs": 154112
+      }
+    ]
+  },
+  {
+    "no": 17,
+    "test": "theme-gameplay-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 101482,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 101482
+      }
+    ]
+  },
+  {
+    "no": 18,
+    "test": "home-icons-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 18349,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 18349
+      }
+    ]
+  },
+  {
+    "no": 19,
+    "test": "final-a-layout-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 242051,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 242051
+      }
+    ]
+  },
+  {
+    "no": 20,
+    "test": "reward-performance-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 10870,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 10870
+      }
+    ]
+  },
+  {
+    "no": 21,
+    "test": "progression-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 7227,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 7227
+      }
+    ]
+  },
+  {
+    "no": 22,
+    "test": "goals-finale-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 9975,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 9975
+      }
+    ]
+  },
+  {
+    "no": 23,
+    "test": "achievements-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 5775,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 5775
+      }
+    ]
+  },
+  {
+    "no": 24,
+    "test": "learning-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 20141,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 20141
+      }
+    ]
+  },
+  {
+    "no": 25,
+    "test": "daily-challenge-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 63270,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 63270
+      }
+    ]
+  },
+  {
+    "no": 26,
+    "test": "full-cloud-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 68148,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 68148
+      }
+    ]
+  },
+  {
+    "no": 27,
+    "test": "installation-restore-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 14687,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 14687
+      }
+    ]
+  },
+  {
+    "no": 28,
+    "test": "cloud-reconnect-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 10403,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 10403
+      }
+    ]
+  },
+  {
+    "no": 29,
+    "test": "lesson-quest-layout-audit",
+    "group": "standart",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 124401,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Yakut Ateşi eğitim önizlemesi düz RGB/önceki taş gradyanı, gerçek oyun yeni metal gradyanı kullanıyor; karşılaştırma eşit değil.",
+    "classification": [
+      "Görsel hata",
+      "Yakut ders tahtasındaki lav dokusu ve boru gradyanı oyundan farklıydı. Taş dönünce doğru yönün gradyanı ve renk durakları da denetleniyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 38912
+      },
+      {
+        "kosu": "retry4",
+        "sonuc": "PASS",
+        "sureMs": 124401
+      }
+    ]
+  },
+  {
+    "no": 30,
+    "test": "lesson-transition-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 18101,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 18101
+      }
+    ]
+  },
+  {
+    "no": 31,
+    "test": "weekly-quests-audit",
+    "group": "standart",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 82755,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Görev ödül rozeti seçicisi iki öğe buluyor (ana menü ve başka görev girişi); Playwright strict mode hatası. Sonraki iddialar çalışmadı.",
+    "classification": [
+      "Eski seçici",
+      "İki görev girişi arasında ana menünün gerçek ödül rozeti seçiliyor. Günlük/haftalık hak ayrımı ve tek ödeme iddiaları çalışıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 82755
+      }
+    ]
+  },
+  {
+    "no": 32,
+    "test": "privacy-settings-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 88150,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 88150
+      }
+    ]
+  },
+  {
+    "no": 33,
+    "test": "ad-owner-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 33239,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 33239
+      }
+    ]
+  },
+  {
+    "no": 34,
+    "test": "mechanic-progress-browser-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 62089,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 62089
+      }
+    ]
+  },
+  {
+    "no": 35,
+    "test": "key-completion-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 18215,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 18215
+      }
+    ]
+  },
+  {
+    "no": 36,
+    "test": "daily-growth-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 58278,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 58278
+      }
+    ]
+  },
+  {
+    "no": 37,
+    "test": "onboarding-save-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 13348,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 13348
+      }
+    ]
+  },
+  {
+    "no": 38,
+    "test": "learning-focus-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 108277,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 89497
+      },
+      {
+        "kosu": "retry11",
+        "sonuc": "FAIL",
+        "sureMs": 236921
+      },
+      {
+        "kosu": "retry15",
+        "sonuc": "PASS",
+        "sureMs": 108277
+      }
+    ]
+  },
+  {
+    "no": 39,
+    "test": "workshop-browser-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 66896,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 66896
+      }
+    ]
+  },
+  {
+    "no": 40,
+    "test": "mechanic-quests-browser-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 22504,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 22504
+      }
+    ]
+  },
+  {
+    "no": 41,
+    "test": "history-bound-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 23363,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 23363
+      }
+    ]
+  },
+  {
+    "no": 42,
+    "test": "tablet-landscape-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 450156,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 450156
+      }
+    ]
+  },
+  {
+    "no": 43,
+    "test": "reward-indicators-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 48556,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 48556
+      }
+    ]
+  },
+  {
+    "no": 44,
+    "test": "obsidian-integration-audit",
+    "group": "standart",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 282848,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Eski UX çekirdek SHA-256 sabiti onaylanmış sonraki kaynaklarla uyuşmuyor; tarayıcı aşamasına ulaşılamadı.",
+    "classification": [
+      "Eski kaynak koruma referansı",
+      "Oyun çekirdeği ve korunan dosyaların özetleri istenen sabit b855c41 ağacından alındı. Durum, geometri, dokunma ve ödül iddiaları bağımsız."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 126764
+      },
+      {
+        "kosu": "retry11",
+        "sonuc": "PASS",
+        "sureMs": 282848
+      }
+    ]
+  },
+  {
+    "no": 45,
+    "test": "play-review-browser-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 58701,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 58701
+      }
+    ]
+  },
+  {
+    "no": 46,
+    "test": "remaining-approved-matrix",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 267454,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 267454
+      }
+    ]
+  },
+  {
+    "no": 47,
+    "test": "remaining-fix-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 419098,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 419098
+      }
+    ]
+  },
+  {
+    "no": 48,
+    "test": "final-locale-render-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 276833,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 276833
+      }
+    ]
+  },
+  {
+    "no": 49,
+    "test": "gameplay-result-a-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 168814,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 168814
+      }
+    ]
+  },
+  {
+    "no": 50,
+    "test": "reward-polish-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 108648,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 12972
+      },
+      {
+        "kosu": "retry15",
+        "sonuc": "PASS",
+        "sureMs": 108648
+      }
+    ]
+  },
+  {
+    "no": 51,
+    "test": "stone-stencil-equivalence",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 37407,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 37407
+      }
+    ]
+  },
+  {
+    "no": 52,
+    "test": "energy-render-regression",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 29216,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "PASS",
+        "sureMs": 29216
+      }
+    ]
+  },
+  {
+    "no": 53,
+    "test": "viewport-containment-audit",
+    "group": "standart",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 115564,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "individual",
+        "sonuc": "FAIL",
+        "sureMs": 68475
+      },
+      {
+        "kosu": "retry16",
+        "sonuc": "PASS",
+        "sureMs": 115564
+      }
+    ]
+  },
+  {
+    "no": 54,
+    "test": "approved-layout-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 235942,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 235942
+      }
+    ]
+  },
+  {
+    "no": 55,
+    "test": "cinematic-exit-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 26638,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 26638
+      }
+    ]
+  },
+  {
+    "no": 56,
+    "test": "daily-treasure-animation",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 20142,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Yerel Playwright kayıt FFmpeg bileşeni (ffmpeg-1011) bulunamadı; video testi tamamlanamadı.",
+    "classification": [
+      "Ortam eksikliği ve görsel hata",
+      "Yerel Playwright FFmpeg kuruldu. Madeni ışığın üstte görünmesi sağlandı. Açılışın bekleme durumu bir gözlemciyle yakalanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 5468
+      },
+      {
+        "kosu": "retry1",
+        "sonuc": "FAIL",
+        "sureMs": 8801
+      },
+      {
+        "kosu": "retry5",
+        "sonuc": "PASS",
+        "sureMs": 20142
+      }
+    ]
+  },
+  {
+    "no": 57,
+    "test": "daily-treasure-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 359519,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Gerçek TL (Filipince) 3. gün 320×568 görünümünde uzun günlük giriş başlığı 197 px kutuda 387 px metin genişliği; kartta 159 px yatay taşma ölçüldü. Ödül miktarları değiştirilmedi; diğer ileri kontroller çalışmadı.",
+    "classification": [
+      "Görsel hata",
+      "Filipince başlık iki satıra yerleşiyor. Daha sonraki Cava dili başlık taşması da düzeltildi. Yedi ödül ve çift ödeme engeli korunuyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 136142
+      },
+      {
+        "kosu": "retry2",
+        "sonuc": "PASS",
+        "sureMs": 359519
+      }
+    ]
+  },
+  {
+    "no": 58,
+    "test": "energy-channel-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 25308,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Kaynak kilidi onaylı sürüme taşındı. Kanal genişliği, bağlı ağ, hareket ve düşük donanım davranışı güncel profile göre ölçülüyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 58054
+      },
+      {
+        "kosu": "retry19",
+        "sonuc": "PASS",
+        "sureMs": 25308
+      }
+    ]
+  },
+  {
+    "no": 59,
+    "test": "energy-finish-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 24129,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i a723070 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Metal, taş yansıması ve kıvrım halkası ayrı inceleniyor. Halka alfa tavanı onaylı POCO çizicisindeki değerle eşleştirildi."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 24971
+      },
+      {
+        "kosu": "retry3",
+        "sonuc": "PASS",
+        "sureMs": 123540
+      },
+      {
+        "kosu": "retry19",
+        "sonuc": "PASS",
+        "sureMs": 24129
+      }
+    ]
+  },
+  {
+    "no": 60,
+    "test": "energy-forged-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 23500,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i dd29df6 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Dört katman, yönlü yansıma ve biten dalga onaylı oyun çekirdeğine karşı sınanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 85948
+      },
+      {
+        "kosu": "retry19",
+        "sonuc": "PASS",
+        "sureMs": 23500
+      }
+    ]
+  },
+  {
+    "no": 61,
+    "test": "energy-layered-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 24404,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i a87fde9 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Ayrı kanal, tepe, halka ve kalıcı ışık kontrolleri güncel dört katmanlı çiziciyle çalışıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 29608
+      },
+      {
+        "kosu": "retry3",
+        "sonuc": "PASS",
+        "sureMs": 126394
+      },
+      {
+        "kosu": "retry19",
+        "sonuc": "PASS",
+        "sureMs": 24404
+      }
+    ]
+  },
+  {
+    "no": 62,
+    "test": "energy-rings-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 26846,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i d6c83b3 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Gerçek kıvrımlarda güncel halka profili, büyüme, saydam merkez, dış kenar ve yüzey belleği ölçülüyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 29858
+      },
+      {
+        "kosu": "retry4",
+        "sonuc": "PASS",
+        "sureMs": 123535
+      },
+      {
+        "kosu": "retry20",
+        "sonuc": "PASS",
+        "sureMs": 26846
+      }
+    ]
+  },
+  {
+    "no": 63,
+    "test": "energy-softglow-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 23442,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Kıvrım halkasının güncel profili ve alfa aralığı kullanılıyor. Fırça kenarlarının dereceli geçişi korunuyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 34303
+      },
+      {
+        "kosu": "retry4",
+        "sonuc": "PASS",
+        "sureMs": 113301
+      },
+      {
+        "kosu": "retry20",
+        "sonuc": "PASS",
+        "sureMs": 23442
+      }
+    ]
+  },
+  {
+    "no": 64,
+    "test": "energy-wave-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 23551,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski tasarım",
+      "Bilinen bağlantı oluşturan taş üzerinden dalganın yol boyunca ilerlemesi ve bitişi ölçülüyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 33349
+      },
+      {
+        "kosu": "retry4",
+        "sonuc": "PASS",
+        "sureMs": 111643
+      },
+      {
+        "kosu": "retry20",
+        "sonuc": "PASS",
+        "sureMs": 23551
+      }
+    ]
+  },
+  {
+    "no": 65,
+    "test": "gameplay-a-energy-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 7780,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Eski baseline pipe-flow.js dosyasının bayt bayt eşitliğini şart koşuyor; 13fba99'daki onaylı enerji optimizasyonu nedeniyle eşleşmiyor.",
+    "classification": [
+      "Eski kaynak koruma referansı",
+      "Onaylı A oyun ekranı için enerji, ödeme ve kayıt kaynaklarının sabit karşılaştırma noktası b855c41."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 32331
+      },
+      {
+        "kosu": "retry20",
+        "sonuc": "PASS",
+        "sureMs": 7780
+      }
+    ]
+  },
+  {
+    "no": 66,
+    "test": "gameplay-a-result-locales",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 34486,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 34486
+      }
+    ]
+  },
+  {
+    "no": 67,
+    "test": "gameplay-fix-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 123652,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 123652
+      }
+    ]
+  },
+  {
+    "no": 68,
+    "test": "light-trace-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 21308,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i e9d33bd yerel sığ git ağacında yok.",
+    "classification": [
+      "Kullanımdan kalkmış tanılama",
+      "Güncel test bekletme/bırakma, tek hamle, bağlanma, geri alma, kapatma ve eski native çizicinin çağrılmamasını denetliyor. Eski köprü testleri --legacy-tap-light ile saklanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 21308
+      }
+    ]
+  },
+  {
+    "no": 69,
+    "test": "light-visible-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 64491,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Kaldırılmış dokunma parlaması kdLightFeedback API'sini arıyor; güncel boru içi enerjiyle uyumsuz.",
+    "classification": [
+      "Kullanımdan kalkmış tanılama",
+      "Üç ekran ve iki profilde gerçekten çizilen piksel farkı ölçülüyor. Aynı karede saydam katman negatif kontrol. Eski tanılama senaryoları arşiv girişinde duruyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 64491
+      }
+    ]
+  },
+  {
+    "no": 70,
+    "test": "locale-visual-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 761902,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Eski günlük ödül dekorunun daily-treasure-chest.webp dosyasını bekliyor; güncel V6 görseli farklı.",
+    "classification": [
+      "Eski görsel beklentisi",
+      "Güncel günlük ödül panosu, birleşik ana menü, mağaza resmi ve canlı sekme metni doğrulanıyor. 25 dil ve altı temanın görsel/durum karşılaştırmaları korunuyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 14299
+      },
+      {
+        "kosu": "retry6",
+        "sonuc": "PASS",
+        "sureMs": 761902
+      }
+    ]
+  },
+  {
+    "no": 71,
+    "test": "pipe-energy-strength",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 181135,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "f18a62f arşiv worktree oluşturulamadı.",
+    "classification": [
+      "Arşiv bağımlılığı ve eski karşılaştırma",
+      "Onaylı sürüm ile aynı geometri ve hareket evresinde ölçüm. Tema bazında yoğunluk, metal kontrastı ve yansıma alanı karşılaştırılıyor. Eski kontrast tasarımı --original-contrast ile erişilebilir."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 34808
+      },
+      {
+        "kosu": "retry8",
+        "sonuc": "FAIL",
+        "sureMs": 2289
+      },
+      {
+        "kosu": "retry9",
+        "sonuc": "FAIL",
+        "sureMs": 79261
+      },
+      {
+        "kosu": "retry10",
+        "sonuc": "PASS",
+        "sureMs": 181135
+      }
+    ]
+  },
+  {
+    "no": 72,
+    "test": "pipe-flow-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 28062,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Eski UX çekirdeğinin kaynak özeti eşleşmiyor; tarayıcı aşamasına ulaşmadı.",
+    "classification": [
+      "Eski koruma ve katman beklentisi",
+      "İç boru sınırı testi kalıcı ışık katmanını ayrı ölçüyor. Tam dalga, kopma, 300 ağ ve kayıt kontrolleri ayrıca çalışıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 67809
+      },
+      {
+        "kosu": "retry7",
+        "sonuc": "FAIL",
+        "sureMs": 130013
+      },
+      {
+        "kosu": "retry10",
+        "sonuc": "PASS",
+        "sureMs": 129314
+      },
+      {
+        "kosu": "retry19",
+        "sonuc": "PASS",
+        "sureMs": 28062
+      }
+    ]
+  },
+  {
+    "no": 73,
+    "test": "pipe-geometry-cache-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 41100,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 41100
+      }
+    ]
+  },
+  {
+    "no": 74,
+    "test": "poco-energy-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 23401,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv commit'i 6a22ee9 yerel sığ git ağacında yok.",
+    "classification": [
+      "Arşiv bağımlılığı",
+      "Onaylı üretim dışı kaynak kilidiyle normal, hafif ve azaltılmış hareket profillerinde gerçek tahta kullanılıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 121660
+      },
+      {
+        "kosu": "retry20",
+        "sonuc": "PASS",
+        "sureMs": 23401
+      }
+    ]
+  },
+  {
+    "no": 75,
+    "test": "poco-login-recovery",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 26016,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Kurumsal Chromium file:// gezinmesini engelliyor (ERR_BLOCKED_BY_ADMINISTRATOR).",
+    "classification": [
+      "Test ortamı",
+      "Çevrimdışı tarayıcıda paket içi varlıklar diskten sunuluyor. navigator.onLine, kesilen yazma, yeniden açma ve ikinci ödemeyi engelleme kontrol ediliyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 5689
+      },
+      {
+        "kosu": "retry7",
+        "sonuc": "PASS",
+        "sureMs": 26016
+      }
+    ]
+  },
+  {
+    "no": 76,
+    "test": "poco-runtime-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 109888,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Eski kdLightFeedback API'si yok; boru içi enerji sistemiyle uyumsuz.",
+    "classification": [
+      "Kullanımdan kalkmış tanılama",
+      "Gerçek enerji çizicisiyle 24 tema/donanım/köprü kombinasyonu, geri alma, sekiz eski çark kayıt durumu ve 25 dil. Önceki tanılama arşiv girişinde."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 12147
+      },
+      {
+        "kosu": "retry7",
+        "sonuc": "PASS",
+        "sureMs": 109888
+      }
+    ]
+  },
+  {
+    "no": 77,
+    "test": "poco-test4-layout-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 66802,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Bölge listesi/seri kartlarının #kdShell konteynerinde 4 px dikey taşma; yeni viewport denetiminde tüm erişilebilir kontroller geçti.",
+    "classification": [
+      "Görsel hata ve engellenen dokunma",
+      "Bölge sayfasının fazladan alt dolgusu azaltıldı. 320 pikselde Tamilce reklam başlığı 30 ipucunun satın alma düğmesine kadar uzanıyordu. Aynı anlamdaki kısa Tamilce başlıkla dokunma alanı ayrıldı."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 31057
+      },
+      {
+        "kosu": "retry9",
+        "sonuc": "FAIL",
+        "sureMs": 104846
+      },
+      {
+        "kosu": "retry11",
+        "sonuc": "FAIL",
+        "sureMs": 26040
+      },
+      {
+        "kosu": "retry16",
+        "sonuc": "PASS",
+        "sureMs": 66802
+      }
+    ]
+  },
+  {
+    "no": 78,
+    "test": "reward-polish-streak-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 50758,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 50758
+      }
+    ]
+  },
+  {
+    "no": 79,
+    "test": "ruby-fire-preview-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 140938,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 140938
+      }
+    ]
+  },
+  {
+    "no": 80,
+    "test": "seven-screen-mobile-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 175802,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Türkçe 320 px çark görünümünde eski test belge taşmasını 4 px ölçtü; yeni viewport denetimi geçti.",
+    "classification": [
+      "Görsel hata",
+      "320 px telefonda çark kapatma düğmesi kartı sağdan 4 px aşıyordu. 44 px hedef kartın içine alındı."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 175802
+      }
+    ]
+  },
+  {
+    "no": 81,
+    "test": "star-celebration-658",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 22110,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 22110
+      }
+    ]
+  },
+  {
+    "no": 82,
+    "test": "temple-rewards-layout-audit",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 174547,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "275 alt kontrol hatası: eski mağaza/tema seçicisi null (200), sandıkta 33×44 px geri düğmesi (50), çark kontrolleri (25). Gerçek geometrik bulgular ayrıca incelenmeli.",
+    "classification": [
+      "Eski seçici ve görsel hata",
+      "Mağazanın üç işlevsel teklifini birleşik PNG üzerindeki gerçek başlık, düğme ve resim alanlarıyla ölçüyor. Sandık geri düğmesi genişletildi."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 359290
+      },
+      {
+        "kosu": "retry12",
+        "sonuc": "FAIL",
+        "sureMs": 315795
+      },
+      {
+        "kosu": "retry14",
+        "sonuc": "PASS",
+        "sureMs": 174547
+      }
+    ]
+  },
+  {
+    "no": 83,
+    "test": "theme-purchase-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 179850,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 179850
+      }
+    ]
+  },
+  {
+    "no": 84,
+    "test": "tutorial-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 582386,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 582386
+      }
+    ]
+  },
+  {
+    "no": 85,
+    "test": "ux-feedback-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 35007,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 35007
+      }
+    ]
+  },
+  {
+    "no": 86,
+    "test": "ux-wheel-matrix",
+    "group": "ek tarayıcı",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 46397,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Türkçe 844×390 yatay ekranında çark kontrolünün altı 428,9 px; ekrandan taşma. Yeni test iç kaydırma ile erişimi doğrulasa da başlangıçta görünür değil.",
+    "classification": [
+      "Görsel hata ve eski çark beklentileri",
+      "844×390 ekranında 429 px alt koordinatı ayarlar ses sürgüsüne aitti. B düzeninin yatay kontrolleri iki sütuna alındı. Çark ve ayarlar ayrı sınanıyor. Çarkın küçük ipucu ve boş dilim etiketleri büyütüldü. Sekiz simge, dinamik etiketler ve gizli kristal biriminin anlamı ayrı doğrulanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "FAIL",
+        "sureMs": 58711
+      },
+      {
+        "kosu": "retry13",
+        "sonuc": "FAIL",
+        "sureMs": 132130
+      },
+      {
+        "kosu": "retry16",
+        "sonuc": "FAIL",
+        "sureMs": 381247,
+        "not": "Tanılama için durduruldu. Daha sonra süre sınırı ve aşama çıktısıyla tüm matris tamamlandı."
+      },
+      {
+        "kosu": "retry18",
+        "sonuc": "PASS",
+        "sureMs": 46397
+      }
+    ]
+  },
+  {
+    "no": 87,
+    "test": "webview-feedback-regression",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 12297,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 12297
+      }
+    ]
+  },
+  {
+    "no": 88,
+    "test": "wheel-motion-audit",
+    "group": "ek tarayıcı",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 39950,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "extra",
+        "sonuc": "PASS",
+        "sureMs": 39950
+      }
+    ]
+  },
+  {
+    "no": 89,
+    "test": "energy-finish-performance",
+    "group": "performans",
+    "base": "Başarısız/engelli",
+    "final": "Kaldı",
+    "elapsedMs": 13475,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 1,
+    "baselineFinding": "Eski file:// girişini Chromium yönetici politikası engelledi.",
+    "classification": [
+      "Ortam ve performans",
+      "Yerel HTTP üzerinden gerçek 7×7/8×8 tamamlanma dalgası. Tuval çizimi için 16 ms p95 eşiği korunuyor."
+    ],
+    "finding": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":44,\"frameIntervalP95Ms\":16.799999999999272,\"canvasPaintP95Ms\":29.099999994039536,\"canvasPaintMaxMs\":43.19999998807907,\"edges\":53,\"finiteWaveEnded\":true}",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 19774
+      },
+      {
+        "kosu": "isolated",
+        "sonuc": "FAIL",
+        "sureMs": 13475
+      }
+    ]
+  },
+  {
+    "no": 90,
+    "test": "energy-forged-performance",
+    "group": "performans",
+    "base": "Başarısız/engelli",
+    "final": "Kaldı",
+    "elapsedMs": 13427,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 1,
+    "baselineFinding": "Eski file:// girişini Chromium yönetici politikası engelledi.",
+    "classification": [
+      "Ortam ve performans",
+      "Yükleme engeli giderildi. İşlemci yavaşlatması ve aynı 16 ms p95 ölçütüyle metal/enerji yükü ölçülüyor."
+    ],
+    "finding": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":42,\"frameIntervalP95Ms\":16.799999999999272,\"canvasPaintP95Ms\":19.299999997019768,\"canvasPaintMaxMs\":52.099999994039536,\"edges\":53,\"finiteWaveEnded\":true}",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 19461
+      },
+      {
+        "kosu": "isolated",
+        "sonuc": "FAIL",
+        "sureMs": 13427
+      }
+    ]
+  },
+  {
+    "no": 91,
+    "test": "final-a-perf",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 109211,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "İlk çağrıda zorunlu staged URL/çıktı argümanları eksikti; gerçek localhost kaynağı ve çıktı yolu verilerek tekrar çalıştırıldı: PASS, normal ve düşük donanım profilleri, 200’er hamle.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 32614
+      },
+      {
+        "kosu": "retry2",
+        "sonuc": "PASS",
+        "sureMs": 109211
+      }
+    ]
+  },
+  {
+    "no": 92,
+    "test": "mobile-performance-audit",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 367413,
+    "firstExitCode": null,
+    "firstError": "timeout",
+    "exitCode": 0,
+    "baselineFinding": "145 sahne, 3 sentetik cihaz profili, 2.000 hamle ve yeniden yükleme, sıfır hata; kaynaklar çalışma boyunca aynı.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 900054
+      },
+      {
+        "kosu": "isolated",
+        "sonuc": "PASS",
+        "sureMs": 367413
+      }
+    ]
+  },
+  {
+    "no": 93,
+    "test": "mobile-wheel-route-profile",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 36212,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Gerçek zamanlı geçiş/çark kontrolleri tamamlandı.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "PASS",
+        "sureMs": 36212
+      }
+    ]
+  },
+  {
+    "no": 94,
+    "test": "obsidian-performance-audit",
+    "group": "performans",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": 325501,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Arşiv 40b165e kaynağında beklenen index.html yok.",
+    "classification": [
+      "Eksik arşiv ve tarihsel kıyas",
+      "40b165e kaynağı yerel Git geçmişine getirildi. Eski ve güncel sahnelerle karşılaştırma deneniyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "PASS",
+        "sureMs": 325501
+      }
+    ]
+  },
+  {
+    "no": 95,
+    "test": "performance-benchmark",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 19908,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Yerel ölçüm tamamlandı.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "PASS",
+        "sureMs": 19908
+      }
+    ]
+  },
+  {
+    "no": 96,
+    "test": "performance-first-session-659",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 22706,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "İlk oturum, dört öğretici adımı ve yeniden yükleme tamamlandı.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "PASS",
+        "sureMs": 22706
+      }
+    ]
+  },
+  {
+    "no": 97,
+    "test": "pipe-flow-performance",
+    "group": "performans",
+    "base": "Başarısız/engelli",
+    "final": "Kaldı",
+    "elapsedMs": 13637,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 1,
+    "baselineFinding": "Eski file:// girişini Chromium yönetici politikası engelledi.",
+    "classification": [
+      "Ortam ve performans",
+      "Yerel giriş ve güncel düşük donanım profili. Boşta çizim olmaması, bitiş ve kare bütçesi korunuyor."
+    ],
+    "finding": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":44,\"frameIntervalP95Ms\":16.799999999999272,\"canvasPaintP95Ms\":16.599999994039536,\"canvasPaintMaxMs\":61,\"edges\":53,\"finiteWaveEnded\":true}",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 26986
+      },
+      {
+        "kosu": "isolated",
+        "sonuc": "FAIL",
+        "sureMs": 13637
+      }
+    ]
+  },
+  {
+    "no": 98,
+    "test": "pipe-soak-profile",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 159051,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "2.000 gerçek tıklama, önceki giriş ve son tahta SHA-256 ile aynı, kayıt yeniden açılışta korundu.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 261044
+      },
+      {
+        "kosu": "retry17",
+        "sonuc": "PASS",
+        "sureMs": 159051
+      }
+    ]
+  },
+  {
+    "no": 99,
+    "test": "poco-energy-performance",
+    "group": "performans",
+    "base": "Başarısız/engelli",
+    "final": "Kaldı",
+    "elapsedMs": 13989,
+    "firstExitCode": 1,
+    "firstError": null,
+    "exitCode": 1,
+    "baselineFinding": "Eski file:// girişini Chromium yönetici politikası engelledi.",
+    "classification": [
+      "Ortam ve performans",
+      "POCO için hafif profil ve normal profilde 4× CPU yavaşlatmasıyla test. Fiziksel cihaz ölçümü yok."
+    ],
+    "finding": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":43,\"frameIntervalP95Ms\":16.799999999999272,\"canvasPaintP95Ms\":21,\"canvasPaintMaxMs\":57.900000005960464,\"edges\":53,\"finiteWaveEnded\":true}",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "FAIL",
+        "sureMs": 17034
+      },
+      {
+        "kosu": "isolated",
+        "sonuc": "FAIL",
+        "sureMs": 13989
+      }
+    ]
+  },
+  {
+    "no": 100,
+    "test": "shop-entry-profile",
+    "group": "performans",
+    "base": "Geçti",
+    "final": "Geçti",
+    "elapsedMs": 98969,
+    "firstExitCode": 0,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "Normal/düşük donanım mağaza ölçüm örnekleri tamamlandı.",
+    "classification": null,
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "performance",
+        "sonuc": "PASS",
+        "sureMs": 98969
+      }
+    ]
+  },
+  {
+    "no": 101,
+    "test": "mobile-layout-matrix",
+    "group": "yardımcı matris",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": null,
+    "firstExitCode": null,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": [
+      "Eski B sekmesi / başlık ve yatay yerleşim",
+      "Gizlilik işlevi Destek sekmesinde, görev başlığı ve iki dönem etiketi kendi alanlarında denetleniyor. Geometri ve merkezden dokunma denetimleri korunuyor. Kısa yatay ekranda ayar başlığı ile sekmeler aynı satırda. Görev başlığı, geniş sütundaki başlık alanına göre boyutlanıyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "mobile-layout-matrix.json",
+        "sonuc": "fail",
+        "ozet": {
+          "plannedRows": 108,
+          "completedRows": 108,
+          "checks": 1854,
+          "passed": 1813,
+          "failed": 42,
+          "pageErrors": 0,
+          "blockedExternalRequests": 0
+        }
+      },
+      {
+        "kosu": "matrix-second.json",
+        "sonuc": "fail",
+        "ozet": {
+          "plannedRows": 108,
+          "completedRows": 108,
+          "checks": 1854,
+          "passed": 1841,
+          "failed": 13,
+          "pageErrors": 0,
+          "blockedExternalRequests": 0
+        }
+      },
+      {
+        "kosu": "matrix-final.json",
+        "sonuc": "pass",
+        "ozet": {
+          "plannedRows": 108,
+          "completedRows": 108,
+          "checks": 1854,
+          "passed": 1854,
+          "failed": 0,
+          "pageErrors": 0,
+          "blockedExternalRequests": 0
+        }
+      }
+    ]
+  },
+  {
+    "no": 102,
+    "test": "workshop-performance-audit",
+    "group": "yardımcı matris",
+    "base": "Başarısız/engelli",
+    "final": "Geçti",
+    "elapsedMs": null,
+    "firstExitCode": null,
+    "firstError": null,
+    "exitCode": 0,
+    "baselineFinding": "",
+    "classification": [
+      "Eski gezinme akışı",
+      "Atölye denetimi satın alınmış Yakut temasını görünür Temalar sekmesi üzerinden uyguluyor."
+    ],
+    "finding": "",
+    "kosular": [
+      {
+        "kosu": "workshop-performance-audit.json",
+        "sonuc": "complete",
+        "ozet": {
+          "sahne": 12,
+          "hata": 0
+        }
+      }
+    ]
+  }
+]

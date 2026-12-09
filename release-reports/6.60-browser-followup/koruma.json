@@ -1,0 +1,9 @@
+{
+  "temel": "b855c41",
+  "kaynak": "5ca354dd107db9d537f89a47a02cadf243b96032",
+  "korunan_gorsel_sayisi": 787,
+  "kapsam": "assets/ ve design/ altında sürüm kontrollü PNG/WebP/JPEG dosyaları",
+  "gorsel_agaci_sha256": "bfce5042c0b8c8f6aaf0711aaf4cf63651fd211ea992a2cbe87c717521016470",
+  "index_html_sha256": "d99a82653a36ada33f319fca346dd721c4945e434f0df49ae2dd42e0a52d637e",
+  "cark_cizim_fonksiyonlari_haric_sha256": "bf0e9142fb4e34612c804da9a0a3253c11ff3b861e8ccf7c21e1a6be3378243e"
+}
