@@ -14,18 +14,14 @@
   }
   return true;
  }
- if(typeof document==='undefined'){
-  self.onmessage=({data:{jobs,bands}})=>{
+ function rasterizeBatch({data:{jobs,bands}}){
    const images=jobs.map(spec=>{
     const surface=new OffscreenCanvas(Math.ceil(spec.w*spec.scale),Math.ceil(spec.h*spec.scale));
     if(!paintLumen(surface,spec,bands))throw Error('Texture canvas unavailable');
     return surface.transferToImageBitmap();
    });
    self.postMessage(images,images);
-  };
-  return;
  }
- const rendererUrl=document.currentScript?.src;
  const board=document.getElementById('board'),game=document.getElementById('kdGame');if(!board||!game||!window.kdConnectionModel)return;
  const canvas=document.createElement('canvas');canvas.className='kdPipeFlowCanvas';canvas.id='kdPipeFlowCanvas';canvas.setAttribute('aria-hidden','true');
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');if(!ctx)return;
@@ -281,11 +277,15 @@
  // synchronous renderer remains available on older/offline WebViews.
  let textureWorker=null,workerUnavailable=false,pendingTextures=null;
  function prepareCompletionTextures(event){
-  if(low||staticOnly()||values.length<49||!rendererUrl||workerUnavailable||
+  if(low||staticOnly()||values.length<49||workerUnavailable||
      typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||!OffscreenCanvas.prototype.transferToImageBitmap||pendingTextures)return;
   try{
    if(!textureWorker){
-    textureWorker=new Worker(rendererUrl);
+    // Android loads this page from file:///android_asset. A same-origin
+    // blob avoids a separate file-origin worker fetch and uses no network.
+    const script=new Blob([trace.toString(),'\n',paintLumen.toString(),'\nself.onmessage=',rasterizeBatch.toString()],{type:'text/javascript'});
+    const url=URL.createObjectURL(script);
+    try{textureWorker=new Worker(url);}finally{URL.revokeObjectURL(url);}
     textureWorker.onerror=error=>{error.preventDefault();textureWorker.terminate();textureWorker=null;pendingTextures=null;workerUnavailable=true;};
     textureWorker.onmessage=({data:images})=>{
      const pending=pendingTextures;pendingTextures=null;

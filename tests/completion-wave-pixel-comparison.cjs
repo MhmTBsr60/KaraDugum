@@ -21,7 +21,7 @@ const probe=`
     layers:effects.layers,edges:net.edges.length,completed:!wave};
  };
 `;
-async function sample(browser,base,source,level,low,workerAllowed){
+async function sample(browser,base,source,level,low,workerAllowed,baselineLayout){
  const page=await browser.newPage({viewport:{width:393,height:873}});
  try{
   await page.addInitScript(({low,workerAllowed})=>{
@@ -39,6 +39,7 @@ async function sample(browser,base,source,level,low,workerAllowed){
   },{low,workerAllowed});
   assert.equal(source.split(mount).length,2);
   await page.route('**/pipe-flow.js',r=>r.fulfill({contentType:'text/javascript',body:source.replace(mount,probe+mount)}));
+  if(baselineLayout)await page.route('**/gameplay-ui.js',r=>r.fulfill({contentType:'text/javascript',body:baselineLayout}));
   await H.initialize(page,{base,seed:false,deviceOverride:false});
   await H.select(page,level);
   await page.evaluate(()=>{
@@ -65,9 +66,10 @@ async function sample(browser,base,source,level,low,workerAllowed){
 }
 module.exports=async(browser,base)=>{
  const baseline=execFileSync('git',['show','b133ea4:pipe-flow.js'],{cwd:H.root,encoding:'utf8'});
+ const oldLayout=execFileSync('git',['show','b133ea4:gameplay-ui.js'],{cwd:H.root,encoding:'utf8'});
  const current=fs.readFileSync(path.join(H.root,'pipe-flow.js'),'utf8');
  for(const level of [76,151])for(const low of [false,true]){
-  const old=await sample(browser,base,baseline,level,low,false);
+  const old=await sample(browser,base,baseline,level,low,false,oldLayout);
   for(const workerAllowed of low?[true]:[true,false]){
    const next=await sample(browser,base,current,level,low,workerAllowed);
    assert.deepEqual(next,old,`Level ${level} low=${low} worker=${workerAllowed}: original RGBA and all layers at eight times`);

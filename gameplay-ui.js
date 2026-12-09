@@ -8,10 +8,17 @@
  function layout(){frame=0;if(game.hidden)return;const main=game.querySelector('main'),board=document.getElementById('board'),style=getComputedStyle(main),landscape=innerWidth>innerHeight&&innerHeight<=550;
   const width=main.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),height=main.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
   const gap=parseFloat(style.rowGap)||3,others=[...main.children].filter(e=>e!==board&&getComputedStyle(e).display!=='none'&&!e.hidden);
-  const used=landscape?0:others.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)+gap*Math.max(0,others.length);
   const column=landscape?(width-(parseFloat(style.columnGap)||14))/2:width;
-  const size=Math.max(40,Math.floor(Math.min(column,(column+14)/1.026-6,(height-used-2)/1.045-6)));
-  if(main.style.getPropertyValue('--kd-play-board')!==size+'px')main.style.setProperty('--kd-play-board',size+'px');
+  // An auto-sized instruction row may shrink when the board receives its
+  // final grid track. Settle that small feedback loop in this layout pass so
+  // the energy canvas does not repeatedly rasterize intermediate board sizes.
+  for(let pass=0;pass<4;pass++){
+   const used=landscape?0:others.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)+gap*Math.max(0,others.length);
+   const size=Math.max(40,Math.floor(Math.min(column,(column+14)/1.026-6,(height-used-2)/1.045-6)));
+   if(main.style.getPropertyValue('--kd-play-board')===size+'px')break;
+   main.style.setProperty('--kd-play-board',size+'px');
+   if(landscape)break;
+  }
  }
  function requestLayout(){if(!frame)frame=requestAnimationFrame(layout)}
  let queued=false;const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;sync()})};
