@@ -12,7 +12,9 @@
   // An auto-sized instruction row may shrink when the board receives its
   // final grid track. Settle that small feedback loop in this layout pass so
   // the energy canvas does not repeatedly rasterize intermediate board sizes.
-  for(let pass=0;pass<4;pass++){
+  const tabletGrid=innerWidth>innerHeight&&!landscape&&game.classList.contains('kdCanFocusBoard');
+  const passes=tabletGrid?4:1;
+  for(let pass=0;pass<passes;pass++){
    const used=landscape?0:others.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)+gap*Math.max(0,others.length);
    const size=Math.max(40,Math.floor(Math.min(column,(column+14)/1.026-6,(height-used-2)/1.045-6)));
    if(main.style.getPropertyValue('--kd-play-board')===size+'px')break;

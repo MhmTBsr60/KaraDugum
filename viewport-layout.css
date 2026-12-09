@@ -477,7 +477,12 @@ html body #kdGame {padding-top:0;padding-bottom:0}
   #kdShell .kdApprovedSettingsHeader {grid-area:1/1}
   #kdShell .kdApprovedSettings .kdApprovedSettingsTabs {grid-area:1/2;margin:0}
   html body #kdShell .kdApprovedSettingsPanel:not([hidden]) {grid-area:2/1/3/3}
-  html body #kdShell .kdApprovedSettings .kdModernFoot {grid-area:3/1/4/3;margin:0}
+  /* This footer occupies a 16px grid track. Its portrait artwork has an
+     intrinsic aspect ratio that would otherwise expand the scroll extent. */
+  html body #kdShell .kdApprovedSettings .kdModernFoot,
+  html body #kdShell .kdApprovedSettings:has([data-settings-panel]:not([hidden])) .kdModernFoot {
+    grid-area:3/1/4/3;margin:0;min-height:0;height:100%;aspect-ratio:auto;padding-block:0;
+  }
 }
 @media (orientation:landscape) and (max-height:360px) {
   #kdShell .kdApprovedSettings :is(.kdModernThemeLink,.kdApprovedTutorial) {font-size:15px;line-height:1.1}
