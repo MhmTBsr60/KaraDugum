@@ -1,0 +1,1309 @@
+[
+  {
+    "test": "tests/chapter-rendering-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 24170,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 14166,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/shop-daily-clock-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 35387,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 22335,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/localized-shop-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 111460,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 82361,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/account-help-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 28417,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 15251,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/age-account-settings-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 169743,
+        "hata": "AssertionError [ERR_ASSERTION]: {\"code\":\"tr\",\"viewport\":{\"width\":740,\"height\":360},\"tab\":\"account\",\"geometry\":{\"scroll\":387,\"width\":0}}"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 180985,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/rtl-panel-art-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 13855,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 9295,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/global-release-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 30516,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 24356,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/gold-contrast-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 23527,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 17220,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/edge-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 16687,
+        "hata": "AssertionError [ERR_ASSERTION]: Focus must not shrink the live board: {\"width\":320,\"height\":568,\"insets\":{\"top\":24,\"right\":8,\"bottom\":20,\"left\":34},\"language\":\"en\",\"font\":\"DejaVu Sans\",\"level\":76,\"n\":7,\"theme\":\"shadow\",\"normal\":{\"left\":52,\"right\":294,\"top\":222.734375,\"bottom\":464.734375,\"width\":242,\"height\":242},\"focused\":{\"left\":52.5,\"right\":293.5,\"top\":223.75,\"bottom\":464.75,\"width\":241,\"height\":241},\"normalHeight\":261.156,\"focusedHeight\":260.109}"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 84347,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/browser-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 71340,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 50399,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/wheel-audio-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 12638,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 6840,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/rewards-menu-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 18200,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 16730,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/collections-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 27215,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 17631,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/reference-panels-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 23774,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 17041,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/crystal-shop-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 22116,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 16232,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/expansion-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 88146,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 69984,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/theme-gameplay-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 165148,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 121693,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/home-icons-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 24636,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 19948,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/final-a-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 262162,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 193522,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/reward-performance-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 18476,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/progression-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 8946,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/goals-finale-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 17578,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/achievements-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 10207,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/learning-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 19445,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/daily-challenge-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 56900,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/full-cloud-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 71225,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/installation-restore-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 21129,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/cloud-reconnect-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 10851,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/lesson-quest-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 100639,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/lesson-transition-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 20533,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/weekly-quests-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 62807,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/privacy-settings-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 54013,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/ad-owner-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 21721,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/mechanic-progress-browser-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 45081,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/key-completion-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 16600,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/daily-growth-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 48088,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/onboarding-save-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 11569,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/learning-focus-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 163744,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/workshop-browser-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 43098,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/mechanic-quests-browser-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 12823,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/history-bound-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 12964,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/tablet-landscape-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 315087,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/reward-indicators-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 28890,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/obsidian-integration-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 199467,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/play-review-browser-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 39156,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/remaining-approved-matrix.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 218028,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/remaining-fix-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 396729,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/final-locale-render-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 267705,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/gameplay-result-a-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 188831,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/reward-polish-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 209346,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/stone-stencil-equivalence.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 53222,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-render-regression.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 44695,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/viewport-containment-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 241778,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/approved-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 363312,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 261473,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/cinematic-exit-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 62098,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 33405,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/daily-treasure-animation.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 14013,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 11668,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/daily-treasure-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 256598,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 194613,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-channel-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 70013,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 52256,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-finish-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 69649,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 33625,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-forged-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 74907,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 58190,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-layered-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 68875,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 48254,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-rings-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 75946,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-softglow-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 73380,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-wave-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 76933,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/gameplay-a-energy-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 359059,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/gameplay-a-result-locales.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 21585,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/gameplay-fix-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 95513,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/light-trace-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 15868,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/light-visible-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 50764,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/locale-visual-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 484101,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/pipe-energy-strength.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 105072,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/pipe-flow-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 74381,
+        "hata": "AssertionError [ERR_ASSERTION]: Canvas must track post-heading board position"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 26980,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/pipe-geometry-cache-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 27038,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/poco-energy-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 71666,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/poco-login-recovery.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 17940,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/poco-runtime-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 70418,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/poco-test4-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 217543,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/reward-polish-streak-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 25632,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/ruby-fire-preview-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 91841,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/seven-screen-mobile-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 164085,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/star-celebration-658.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 22295,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/temple-rewards-layout-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 300264,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/theme-purchase-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 159295,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/tutorial-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 450235,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/ux-feedback-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 22044,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/ux-wheel-matrix.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 208251,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/webview-feedback-regression.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 9038,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/wheel-motion-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 17794,
+        "hata": "AssertionError [ERR_ASSERTION]: false/7: 36 ticks"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 11082,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-finish-performance.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 32511,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 30565,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 30758,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/energy-forged-performance.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 15267,
+        "hata": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":41,\"frameIntervalP95Ms\":16.800000000000182,\"canvasPaintP95Ms\":18.5,\"canvasPaintMaxMs\":21,\"edges\":53,\"finiteWaveEnded\":true}"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 31026,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 30608,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/final-a-perf.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 31130,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/mobile-performance-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 382512,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/mobile-wheel-route-profile.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 11468,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/obsidian-performance-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 111002,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/performance-benchmark.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 6711,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/performance-first-session-659.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 11072,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/pipe-flow-performance.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 31677,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 29625,
+        "hata": null
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 30292,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/pipe-soak-profile.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 137791,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/poco-energy-performance.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 1,
+        "süreMs": 15091,
+        "hata": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":35,\"frameIntervalP95Ms\":33.400000000000546,\"canvasPaintP95Ms\":19.899999991059303,\"canvasPaintMaxMs\":152.79999999701977,\"edges\":53,\"finiteWaveEnded\":true}"
+      },
+      {
+        "çıkış": 1,
+        "süreMs": 13955,
+        "hata": "AssertionError [ERR_ASSERTION]: Canvas paint exceeds a frame budget {\"level\":76,\"n\":7,\"cpuThrottle\":4,\"static\":false,\"rendererFrames\":42,\"frameIntervalP95Ms\":16.700000000000728,\"canvasPaintP95Ms\":16.700000002980232,\"canvasPaintMaxMs\":40.5,\"edges\":53,\"finiteWaveEnded\":true}"
+      },
+      {
+        "çıkış": 0,
+        "süreMs": 31316,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/shop-entry-profile.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 90245,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/mobile-layout-matrix.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 775421,
+        "hata": null
+      }
+    ]
+  },
+  {
+    "test": "tests/workshop-performance-audit.cjs",
+    "geçti": true,
+    "koşular": [
+      {
+        "çıkış": 0,
+        "süreMs": 72255,
+        "hata": null
+      }
+    ]
+  }
+]
