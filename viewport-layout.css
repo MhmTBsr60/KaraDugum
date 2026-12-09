@@ -173,3 +173,266 @@ html body :is(.kdExitDialog,.kdThemePurchase)[open] {
   overflow:auto;
   overscroll-behavior:contain;
 }
+
+/* Use the drawable viewport for the full-screen art, reserving space only
+   where the device reports a web safe-area (native Android consumes insets). */
+:root {
+  --kd-available-width: calc(min(100vw, var(--kd-measured-width, 100vw)) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  --kd-available-height: calc(min(100dvh, var(--kd-measured-height, 100dvh)) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  --kd-available-top: calc(var(--kd-measured-top, 0px) + env(safe-area-inset-top, 0px));
+  --kd-available-left: calc(var(--kd-measured-left, 0px) + env(safe-area-inset-left, 0px));
+}
+
+/* Approved strips retain their aspect ratios. Fit the short reward/shop
+   routes to height instead of using a full-width portrait scene in every
+   viewport. The themes catalogue and all-level list still scroll internally. */
+html body #kdShell:has(.kdSevenShop) {
+  width: min(100%, max(245px, calc((var(--kd-available-height) - 12px) * .45)));
+  padding: 0;
+  container-type: inline-size;
+}
+#kdShell .kdSevenShopHeader {margin-bottom:0}
+#kdShell .kdSevenShopHeader .kdTempleTitle {font-size:clamp(16px,5.4cqw,30px)}
+#kdShell .kdSevenShopHeader .kdSevenWallet {font-size:clamp(12px,3.6cqw,22px)}
+#kdShell .kdSevenShop .kdTempleTabs>button {font-size:clamp(11px,3.25cqw,19px)}
+#kdShell .kdSevenShop .kdSevenPack .kdRefQuantity,
+#kdShell .kdSevenShop .kdSevenPack [data-shop-buy] {font-size:clamp(12px,4.2cqw,24px)}
+#kdShell .kdSevenShop .kdSevenOffer>:is(h3,strong) {font-size:clamp(10px,3.15cqw,18px)}
+#kdShell .kdSevenShop .kdSevenOffer .kdSevenAmount {font-size:clamp(11px,3.4cqw,20px)}
+#kdShell .kdSevenShop .kdSevenOffer :is([data-shop-daily],.kdWheelCardAction,.kdSevenAction) {
+  font-size:clamp(10px,2.9cqw,16px);line-height:1.05
+}
+#kdShell .kdSevenShop .kdSevenShopFoot {min-height:32px}
+#kdShell .kdSevenShopFoot p {font-size:clamp(10px,2.7cqw,14px)}
+@media (orientation:portrait) and (max-height:650px) {
+  #kdShell .kdSevenShop .kdTempleHero {aspect-ratio:auto;height:clamp(44px,calc(var(--kd-available-height) * .10),82px)}
+  #kdShell .kdSevenShop .kdTempleHero img {height:100%;width:100%;object-fit:contain}
+}
+html body .kdTempleChest .kdV9Card {
+  width:min(100%,max(235px,calc((var(--kd-available-height) - 6px) * .445)));
+  container-type:inline-size;
+}
+.kdTempleChest #v9Heading {font-size:clamp(15px,5.8cqw,32px)}
+.kdTempleChest .kdTempleChestTitle {font-size:clamp(13px,4.8cqw,29px)}
+.kdTempleChest .kdTempleStreakTitle {font-size:clamp(12px,4.8cqw,25px)}
+.kdTempleChest .kdChestDay .kdTempleDayLabel {font-size:clamp(8px,2.6cqw,14px)}
+.kdTempleChest .kdChestDay .kdTempleDayAmount {font-size:clamp(11px,4cqw,21px)}
+.kdTempleChest .kdChestDay :is(.kdTempleDayHint,.kdTempleDayCheck) {font-size:clamp(7px,2.35cqw,13px)}
+.kdTempleChest .kdV9Row>button {font-size:clamp(10px,3cqw,16px)}
+.kdTempleChest #v9Close {font-size:clamp(12px,4.1cqw,20px)}
+/* Free and ad/reward states have different numbers of controls. */
+html body #kdWheelOverlay .kdTempleWheelCard {
+  width:min(100%,540px,max(220px,calc((var(--kd-available-height) - 12px) * .40)));
+}
+html body #kdWheelOverlay[data-seven-free="true"] .kdTempleWheelCard {
+  width:min(100%,540px,max(220px,calc((var(--kd-available-height) - 12px) * .40)));
+}
+#kdWheelOverlay .kdTempleWheelCard>small {
+  aspect-ratio:auto;
+  min-height:0;
+  padding:5% 8% 9%!important;
+  background-size:100% 100%;
+  font-size:clamp(10px,3.05cqw,17px);
+}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelClose {min-width:44px;min-height:44px}
+
+/* Region cover and shortcuts form one continuous screen. Detail and expanded
+   catalogues intentionally retain vertical scrolling for the 50/300 levels. */
+#kdShell .kdRegionCover {
+  width:min(100%,max(240px,calc((var(--kd-available-height) - 235px) * .58)));
+  min-height:0;
+  margin-inline:auto;
+  justify-content:flex-start;
+  container-type:inline-size;
+}
+#kdShell .kdRegionCards {flex:0 0 auto;align-content:start;gap:3px 1.25%}
+#kdShell .kdRegionOverviewExtras {padding:4px 3% 8px}
+#kdShell .kdRegionAll {margin:0 0 5px}
+#kdShell .kdRegionShortcuts {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+  margin:0;
+}
+#kdShell .kdRegionShortcuts .kdGoalCard {
+  grid-column:1/-1;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,38%);
+  gap:3px 8px;align-items:center;
+  background:linear-gradient(125deg,#12314b,#060f1c);
+  border:1px solid #b28b4a;border-radius:9px;
+  color:#ffe9b5;padding:8px;margin:0;
+  box-shadow:inset 0 0 0 2px #251a0b;
+}
+#kdShell .kdRegionShortcuts .kdGoalCard h3,
+#kdShell .kdRegionShortcuts .kdGoalCard p,
+#kdShell .kdRegionShortcuts .kdGoalCard small {grid-column:1;min-width:0;margin:0;overflow-wrap:anywhere}
+#kdShell .kdRegionShortcuts .kdGoalCard .kdEyebrow {grid-column:1;font-size:10px}
+#kdShell .kdRegionShortcuts .kdGoalCard h3 {font:600 clamp(13px,4vw,19px)/1.15 Georgia,serif}
+#kdShell .kdRegionShortcuts .kdGoalCard p {font-size:11px;line-height:1.15}
+#kdShell .kdRegionShortcuts .kdGoalCard small {font-size:10px;line-height:1.15}
+#kdShell .kdRegionShortcuts .kdGoalTrack {grid-column:1;background:#020a12;border:1px solid #9f7741;height:7px}
+#kdShell .kdRegionShortcuts .kdGoalTrack>i {background:linear-gradient(90deg,#126aca,#62e5fa)}
+#kdShell .kdRegionShortcuts .kdGoalCard button {
+  grid-column:2;grid-row:1/span 5;width:100%;min-height:44px;margin:0;
+  background:#0c263d url('assets/approved/profile-goal-button.webp') center/100% 100% no-repeat;
+  color:#fff1c7;border:0;border-radius:5px;font:600 11px/1.15 Georgia,serif;
+  padding:8px;overflow-wrap:anywhere;
+}
+#kdShell .kdRegionShortcuts .kdDailyLevelLink {
+  width:100%;min-width:0;min-height:52px;margin:0;padding:7px;
+  background:linear-gradient(140deg,#164069,#071525);
+  border:1px solid #ba904e;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #0b1925;color:#ffedc0;text-align:center;
+  overflow-wrap:anywhere;line-height:1.15;
+}
+#kdShell .kdRegionShortcuts .kdDailyLevelLink span {font:600 clamp(12px,3.2vw,16px)/1.15 Georgia,serif}
+#kdShell .kdRegionShortcuts .kdDailyLevelLink small {font-size:10px;color:#d5dce5;margin-top:4px}
+@media (orientation:portrait) and (max-height:690px) {
+  #kdShell .kdRegionCover {width:100%}
+  #kdShell .kdRegionOverviewHero {width:min(100%,calc(var(--kd-available-height) * .50));margin-inline:auto;container-type:inline-size}
+  #kdShell .kdRegionCards {grid-template-columns:repeat(3,minmax(0,1fr));padding:0 2%}
+  #kdShell .kdRegionCard strong {font-size:clamp(9px,2.8cqw,14px)}
+  #kdShell .kdRegionCard bdi {font-size:clamp(9px,2.6cqw,13px)}
+  #kdShell .kdRegionOverviewFoot {max-height:12px;background-size:contain}
+}
+@media (orientation:landscape) and (max-height:550px) {
+  html body #kdShell:has(.kdSevenShop) {width:min(100%,320px)}
+  html body .kdTempleChest .kdV9Card {width:min(100%,300px)}
+  html body #kdWheelOverlay .kdTempleWheelCard,
+  html body #kdWheelOverlay[data-seven-free="true"] .kdTempleWheelCard {
+    width:min(100%,300px);
+  }
+  #kdShell .kdRegionCover {width:100%}
+  #kdShell .kdRegionOverviewHero {width: min(100%,300px);margin-inline:auto}
+  #kdShell .kdRegionCards {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+}
+html body #kdGame {padding-top:0;padding-bottom:0}
+@media (orientation:landscape) and (max-height:550px) {
+  html body #kdShell:has(.kdSevenShop) {
+    width:min(100%,780px);max-width:780px;
+    display:grid;grid-template-columns:minmax(130px,26%) minmax(0,1fr);
+    align-items:start;gap:0 5px;
+  }
+  #kdShell .kdSevenShopHeader {container-type:inline-size}
+  #kdShell .kdSevenShop {container-type:inline-size}
+  #kdShell .kdSevenShop #kdShop-packs:not([hidden]) {
+    display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:start;
+  }
+  #kdShell .kdSevenShop .kdTempleHero {grid-column:1;height:auto}
+  #kdShell .kdSevenShop .kdRefPackGrid {grid-column:1;grid-row:2}
+  #kdShell .kdSevenShop .kdSevenOffers {grid-column:2;grid-row:1/span 2;align-self:center}
+  #kdShell .kdSevenShop .kdSevenShopFoot {aspect-ratio:auto;min-height:34px}
+  #kdShell .kdSevenShop .kdSevenOffer>:is(h3,strong) {font-size:10px}
+  #kdShell .kdSevenShop .kdSevenOffer :is([data-shop-daily],.kdWheelCardAction,.kdSevenAction) {font-size:10px}
+  #kdShell .kdSevenShop .kdSevenPack .kdRefQuantity,#kdShell .kdSevenShop .kdSevenPack [data-shop-buy] {font-size:12px}
+  #kdShell .kdSevenShopHeader .kdTempleTitle {font-size:16px}
+  #kdShell .kdSevenShopHeader .kdSevenWallet {font-size:12px}
+
+  html body #kdWheelOverlay .kdTempleWheelCard,
+  html body #kdWheelOverlay[data-seven-free="true"] .kdTempleWheelCard {
+    --wheel-art-w:min(calc(var(--kd-available-width) * .40),calc((var(--kd-available-height) - 12px) / 1.56));
+    width:min(100%,650px);max-width:650px;
+    display:grid;grid-template-columns:var(--wheel-art-w) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto auto;align-content:center;
+    align-items:center;column-gap:7px!important;overflow:auto;
+  }
+  #kdWheelOverlay .kdTempleWheelCard .kdTempleBrand {grid-column:1;grid-row:1/span 2}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelStage {grid-column:1;grid-row:3/span 3}
+  #kdWheelOverlay .kdTempleWheelCard h2 {
+    top:calc(var(--wheel-art-w) * .504);left:calc(var(--wheel-art-w) * .17);
+    width:calc(var(--wheel-art-w) * .66);height:calc(var(--wheel-art-w) * .094);
+    font-size:clamp(12px,2.5cqw,19px);
+  }
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelClose {
+    top:calc(var(--wheel-art-w) * .426);left:calc(var(--wheel-art-w) * .85);right:auto;width:44px;height:44px;
+  }
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelResult {grid-column:2;grid-row:1}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelSpin {grid-column:2;grid-row:2;max-height:64px;font-size:15px}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelAd {grid-column:2;grid-row:3;max-height:64px;font-size:15px}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelStatus {grid-column:2;grid-row:4;font-size:12px}
+  #kdWheelOverlay .kdTempleWheelCard>small {grid-column:2;grid-row:5;font-size:12px}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelClose {z-index:3}
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelStatus,
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelResult {overflow-wrap:anywhere}
+
+  html body .kdTempleChest .kdV9Card {
+    display:grid!important;width:min(100%,700px,calc(var(--kd-available-height) * 1.45));max-width:700px!important;
+    grid-template-columns:minmax(0,42%) minmax(0,58%);align-content:start;
+    align-items:center;gap:0 6px!important;
+  }
+  .kdTempleChest .kdModernExtraHeader {grid-column:1;grid-row:1}
+  .kdTempleChest .kdModernExtraHero {grid-column:1;grid-row:2}
+  .kdTempleChest .kdPanelSummary {grid-column:2;grid-row:1}
+  .kdTempleChest .kdChestDays {grid-column:2;grid-row:2}
+  .kdTempleChest .kdV9Card .kdTempleChestClaim {grid-column:1;grid-row:3}
+  .kdTempleChest .kdV9Card .kdTempleChestBonus {grid-column:2;grid-row:3}
+  .kdTempleChest #v9Close {grid-column:2;grid-row:4;max-height:62px}
+  html body .kdTempleChest #v9Heading {font-size:clamp(12px,2vw,17px);line-height:1.05;overflow-wrap:anywhere}
+  .kdTempleChest .kdTempleChestTitle,.kdTempleChest .kdTempleStreakTitle {font-size:17px}
+  .kdTempleChest .kdChestDay .kdTempleDayLabel {font-size:9px}
+  .kdTempleChest .kdChestDay .kdTempleDayAmount {font-size:13px}
+  .kdTempleChest .kdChestDay :is(.kdTempleDayHint,.kdTempleDayCheck) {font-size:8px}
+}
+
+@media (orientation:landscape) and (max-height:550px) {
+  html body #kdShell:has(.kdRegionOverviewHero) {width:min(100%,760px);max-width:760px}
+  #kdShell .kdRegionScreen:has(.kdRegionOverviewHero) {
+    display:grid;grid-template-columns:minmax(0,57%) minmax(0,43%);align-items:start;
+  }
+  #kdShell .kdRegionOverviewExtras {padding:5px 6px}
+  #kdShell .kdRegionOverviewHero {width:min(100%,calc(var(--kd-available-height) * .76))}
+  #kdShell .kdRegionCards {padding:0 2%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #kdShell .kdRegionCard strong {font-size:clamp(9px,2.5cqw,13px)}
+  #kdShell .kdRegionCard bdi {font-size:10px}
+  #kdShell .kdRegionOverviewFoot {max-height:16px;background-size:contain}
+  #kdShell .kdRegionShortcuts {grid-template-columns:1fr}
+  #kdShell .kdRegionScreen:has(#kdAllLevels:not([hidden])) {display:block}
+}
+
+/* The ad button already conveys the current count and the footer explains
+   the two-ad condition. Keep unique pending/bonus/exhausted status messages. */
+#kdWheelOverlay[data-spinning="false"]:has(.kdWheelAd:not([hidden])) .kdWheelStatus {
+  display:none;
+}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelStatus:has(.kdWheelAdCount) {
+  font-size:clamp(10px,2.9cqw,15px);line-height:1.15;
+}
+#kdWheelOverlay .kdTempleWheelCard .kdWheelClose:focus-visible {outline-offset:-7px}
+#kdShell .kdSevenOffer .kdReadyTag {pointer-events:none}
+@media (orientation:portrait) and (max-height:650px) {
+  #kdWheelOverlay .kdTempleWheelCard>small {padding:3% 7% 5%!important;font-size:10px;line-height:1.15}
+  html body #kdWheelOverlay .kdTempleWheelCard,
+  html body #kdWheelOverlay[data-seven-free="true"] .kdTempleWheelCard {
+    width:min(100%,540px,max(205px,calc((var(--kd-available-height) - 12px) * .38)));
+  }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  .kdTempleChest .kdV9Row .kdTempleChestAmount {font-size:clamp(14px,2.3vw,18px);line-height:1.12}
+  .kdTempleChest .kdV9Row .kdTempleChestUnit {font-size:clamp(9px,1.2vw,12px)}
+  .kdTempleChest .kdV9Row .kdTempleBonusCopy {font-size:11px}
+  .kdTempleChest .kdV9Row>span small {font-size:10px;line-height:1.08}
+  .kdTempleChest .kdV9Row>button {font-size:10px;padding:0 3px}
+  #kdShell .kdRegionOverviewHero .kdContinueJourney strong {font-size:clamp(10px,3.1cqw,15px)}
+  #kdWheelOverlay .kdTempleWheelCard h2 {color:#ffe4ae;text-shadow:0 1px 3px #000}
+}
+/* Keep absolute title and close hit area anchored to the actual header art,
+   including when the wheel card switches to a two-column grid. */
+#kdWheelOverlay .kdTempleWheelCard .kdWheelClose {
+  top:calc(48.6cqw - 22px);right:calc(7.7cqw - 22px);
+  width:44px;height:44px;min-height:44px;
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #kdWheelOverlay .kdTempleWheelCard h2 {
+    grid-column:1;grid-row:1/span 2;justify-self:start;align-self:start;
+    left:calc(var(--wheel-art-w) * .17);right:auto;width:calc(var(--wheel-art-w) * .66);top:calc(var(--wheel-art-w) * .504);
+    z-index:4;
+  }
+  #kdWheelOverlay .kdTempleWheelCard .kdWheelClose {
+    grid-column:1;grid-row:1/span 2;justify-self:start;align-self:start;
+    left:calc(var(--wheel-art-w) * .923 - 22px);
+    right:auto;top:calc(var(--wheel-art-w) * .486 - 22px);
+  }
+  html body .kdTempleChest .kdModernExtraHeader #v9Heading {
+    font:600 clamp(12px,2vw,17px)/1.05 Georgia,serif!important;
+    margin:0!important;padding:0!important;display:grid;place-items:center;
+    height:35%;top:55%;width:80%;overflow-wrap:anywhere;text-align:center;
+  }
+}

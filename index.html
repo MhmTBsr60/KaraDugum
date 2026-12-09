@@ -452,6 +452,8 @@ function starTargets(target){return {twoMoves:Math.floor(target*1.35),threeMoves
 function starRating(target,count,seconds,hintUses,undoUses){const ratio=count/target;let result=1;if(!hintUses&&!undoUses&&ratio<=1.35)result=2;if(!hintUses&&!undoUses&&ratio<=1.08&&seconds<=Math.max(35,target*3+10))result=3;return result;}
 window.kdStarTargets=starTargets;window.kdStarRating=starRating;
 window.kdGetLearningState=()=>({level,mode:level<=10?-1:mode,name:modeName,rule:window.kdCurrentRule,detail:window.kdCurrentDetail,n,optimal,moves,usedHints,undos,locked,daily:dailyRun,elapsed:Math.max(0,Math.floor(((pausedAt||Date.now())-startTime)/1000)),targets:starTargets(optimal)});
+// The renderer needs only the current connection graph inputs. The teaching preview also simulates a future move.
+window.kdConnectionSnapshot=()=>({n,before:tiles.slice(),flags:{fog:fog.slice()}});
 window.kdLessonPreview=()=>{const before=tiles.slice(),after=tiles.slice(),flags={fixed:fixed.slice(),fog:fog.slice(),keys:keys.slice(),targets:targets.map((v,i)=>v&&!targetDone[i]),ice:ice.slice(),sealed:sealed.slice()},afterFlags=JSON.parse(JSON.stringify(flags));let selected=-1,affected=[];const active=level>10?mode:-1;
 if(active===11)selected=window.kdExtra.blockedIndex;else if(active===1)selected=targets.findIndex((v,i)=>v&&!targetDone[i]);else if(active===8)selected=window.kdExtra.portalPair.find(i=>!fixed[i])??-1;else if(active===10)selected=window.kdExtra.switchOrder.find(i=>keys[i])??-1;else if(active===14)selected=fog.findIndex((v,i)=>v&&!fixed[i]);
 if(selected<0)selected=tiles.findIndex((v,i)=>!fixed[i]&&(active!==4||(window.kdSlidePartner?.[i]??-1)>=0));
@@ -839,7 +841,7 @@ function renderLevels(){
     <div class="kdRegionCount kdRegionStars"><small>Yıldız</small><bdi>${stars} / 150</bdi></div></header>`;
   return `<section class="kdCollection kdLevelCollection kdRegionScreen">${header}${renderLevelFilters()}
    <section class="kdChapterSection" id="kdChapter-${selectedChapter}">${renderChapterGrid(index,completed,next,continueLevel)}</section>
-   <div class="kdRegionExtras">${renderMechanicFilter()}${mastery()}${extras}</div><div class="kdRegionFoot"></div></section>`;
+   <div class="kdRegionExtras">${renderMechanicFilter()}${mastery()}<div class="kdRegionShortcuts">${extras}</div></div><div class="kdRegionFoot"></div></section>`;
  }
  const header=`<header class="kdRegionHero kdRegionOverviewHero">
    <button type="button" class="kdRegionBack" data-go="home" aria-label="Ana menüye dön"></button>
@@ -853,8 +855,8 @@ function renderLevels(){
   return `<section id="kdChapter-${i+1}" class="kdChapterSection"><div class="kdChapterHeading"><span class="kdChapterRoman">${chapterNumerals[i]}</span><div><h3>${name}</h3><p>${desc}</p></div><bdi class="kdChapterRange">${start}–${end}</bdi></div><div class="kdChapterProgress"><span>${finished}/50 tamamlandı</span><span>★ ${stars}/150</span></div>${renderChapterGrid(i,completed,next,continueLevel)}</section>`;
  }).join(''):'';
  return `<section class="kdCollection kdLevelCollection kdRegionScreen"><div class="kdRegionCover">${header}<nav class="kdRegionCards" aria-label="Bölgeler">${cards}</nav><div class="kdRegionFoot kdRegionOverviewFoot"></div></div>
-   <div class="kdRegionExtras"><button type="button" class="kdRegionAll" data-all-levels aria-expanded="${showAllLevels}" aria-controls="kdAllLevels"><span>BÖLÜMLER</span> · <span>Tümü</span> (300)</button>
-   <div id="kdAllLevels" ${showAllLevels?'':'hidden'}>${showAllLevels?mastery()+renderMechanicFilter()+renderLevelFilters()+collection:''}</div>${extras}</div></section>`;
+   <div class="kdRegionExtras kdRegionOverviewExtras"><button type="button" class="kdRegionAll" data-all-levels aria-expanded="${showAllLevels}" aria-controls="kdAllLevels"><span>BÖLÜMLER</span> · <span>Tümü</span> (300)</button>
+   <div id="kdAllLevels" ${showAllLevels?'':'hidden'}>${showAllLevels?mastery()+renderMechanicFilter()+renderLevelFilters()+collection:''}</div><div class="kdRegionShortcuts">${extras}</div></div></section>`;
 }
 function filterLevels(){
  if(page!=='levels')return;let visible=0;mechanicFilter=window.KdMechanicProgress.normalizeMode(mechanicFilter);

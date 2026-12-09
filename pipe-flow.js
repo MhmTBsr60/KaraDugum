@@ -22,7 +22,7 @@
  const showLayer=name=>previewLayer==='all'||previewLayer===name;
  const emptyEffects=()=>({waves:[],rings:[],fronts:[],reflections:[],layers:{settled:0,rings:0,channel:0,wave:0}});
  const channelWidth=()=>theme==='emerald'||theme==='ruby'?20:13;
- let effects=emptyEffects(),bursts=[],burstId=0,lastMoves=0,lastUndos=0;
+ let effects=emptyEffects(),bursts=[],burstId=0,lastMoves=0,lastUndos=0,edgeIds=new Set();
  let stats={frames:0,paintMs:[],updates:0,geometryReads:0};const joined=new Map();
  const enabled=()=>!document.body.classList.contains('kdNoGlow');
  // Capability estimates choose a cheaper animation. Only reduced motion or a genuinely slow display requests still light.
@@ -56,12 +56,13 @@
    let box=boxes[i];
    // A quarter-turn edits paths inside the same fixed viewBox. Scroll, resize,
    // UI layout and theme changes invalidate all boxes; revealing fog replaces the SVG.
-   if(!box||box.cell!==cell||box.svg!==svg){
+   if(!box||box.cell!==cell||Boolean(box.svg)!==Boolean(svg)){
     const r=cell.getBoundingClientRect(),v=svg?.getBoundingClientRect()||r;
     box=boxes[i]={cell,svg,x:v.left-rect.x,y:v.top-rect.y,w:v.width,h:v.height,
      tile:{x:r.left-rect.x,y:r.top-rect.y,w:r.width,h:r.height}};
     stats.geometryReads++;
    }
+   box.svg=svg;
    box.mask=Number(svg?.dataset.pipeMask);
    box.shell=svg?.querySelector('.kdPipeShell')?.getAttribute('d');
   }
@@ -226,9 +227,10 @@
    // No baked textures, gradient allocation or reflection buffers on the lightweight path.
    const [edge,core]=palettes[theme]||palettes.gold;
    ctx.save();ctx.lineCap='butt';
-   stroke(points,edge,width*.96,strength);
-   stroke(points,core,width*.75,strength);
-   stroke(points,whites[theme]||whites.gold,width*(theme==='ruby'?.30:.58),Math.min(1,strength+.22));
+   trace(points);
+   ctx.globalAlpha=strength;ctx.strokeStyle=edge;ctx.lineWidth=width*.96;ctx.stroke();
+   ctx.strokeStyle=core;ctx.lineWidth=width*.75;ctx.stroke();
+   ctx.globalAlpha=Math.min(1,strength+.22);ctx.strokeStyle=whites[theme]||whites.gold;ctx.lineWidth=width*(theme==='ruby'?.30:.58);ctx.stroke();
    ctx.restore();effects.layers.channel++;
    return;
   }
@@ -426,17 +428,22 @@
  function rebuildSettled(color,core){
   const style=[color,core,staticOnly(),pixelScale,canvas.width,canvas.height].join('|');
   if(style===settledStyle&&settledEdges.length===segments.length&&
-     segments.every((s,i)=>s===settledEdges[i]))return;
+     segments.every((s,i)=>s===settledEdges[i]))return false;
   settledStyle=style;settledEdges=segments;steadyReady=false;steadyPainted=false;
+  return true;
  }
  function paintSettled(target){
   const [color,core]=palettes[theme]||palettes.gold,width=channelWidth(),strong=low||staticOnly();
   target.lineJoin='round';target.lineCap='butt';
   for(const s of segments){
-   if(theme==='ruby')stroke(s.points,color,width*1.38*s.width,.23,target);
-   stroke(s.points,color,width*.96*s.width,theme==='ruby'?.92:strong?.62:.36,target);
-   stroke(s.points,core,width*.61*s.width,theme==='ruby'?.88:strong?.74:.36,target);
-   if(strong||theme==='ruby')stroke(s.points,whites[theme]||whites.gold,width*(theme==='ruby'?.23:.34)*s.width,theme==='ruby'?.95:.55,target);
+   trace(s.points,target);
+   const w=width*s.width;
+   // Reuse one path for the overlaid colour bands.
+   const band=(ink,thickness,alpha)=>{target.strokeStyle=ink;target.lineWidth=w*thickness;target.globalAlpha=alpha;target.stroke();};
+   if(theme==='ruby')band(color,1.38,.23);
+   band(color,.96,theme==='ruby'?.92:strong?.62:.36);
+   band(core,.61,theme==='ruby'?.88:strong?.74:.36);
+   if(strong||theme==='ruby')band(whites[theme]||whites.gold,theme==='ruby'?.23:.34,theme==='ruby'?.95:.55);
   }
  }
  function drawSettled(now,color,flat){
@@ -468,7 +475,7 @@
   drawSettled(now,color,flat);
   if(fading.length)moving=true;
   const profiles=new Map(),rings=[];
-  bursts=flat?[]:bursts.filter(b=>now-b.start<NORMAL_MS&&b.seedIds.some(id=>net.edges.some(e=>e.id===id)));
+  bursts=flat?[]:bursts.filter(b=>now-b.start<NORMAL_MS&&b.seedIds.some(id=>edgeIds.has(id)));
   const active=flat?[]:wave?[wave]:bursts;
   for(const event of active){
    const age=now-event.start;
@@ -498,7 +505,7 @@
    seen.add(ring.cell);drawRing(ring,color);
   }
   for(const [id,profile]of profiles){
-   const {s,head,strength,winning,frontDistance}=profile,width=channelWidth()*s.width,tail=portion(s,0,head);
+   const {s,head,strength,winning,frontDistance}=profile,width=channelWidth()*s.width,tail=head===1?s.points:portion(s,0,head);
    drawChannel(s,tail,head,strength);
    effects.waves.push({id,head,tip:dot(s,head),winning,tail,bright:[],channelWidth:width*.88,pipeInnerWidth:width,strength,segment:s,frontDistance});
   }
@@ -514,18 +521,18 @@
  function schedule(){if(frame||blocked()||!enabled())return;const interval=low?68:net.ports.length>=49?50:33;frame=requestAnimationFrame(now=>{if(now-lastFrame<interval){frame=0;schedule();return;}lastFrame=now;render(now);});}
  function update(host,masks,changedCells){if(host!==board)return;
   if(Array.isArray(changedCells)){for(const i of changedCells)dirtyCells.add(i);}else fullGeometry=true;
-  const learning=window.kdLessonPreview?.(),state=window.kdGetLearningState?.();if(!learning||!state)return;const oldValues=values.slice(),oldSegments=segments.slice();values=Array.from(masks||learning.before);const nextKey=[state.level,state.daily?.date||'',window.kdExtra?.layer||0,values.length].join('|'),now=performance.now(),changed=nextKey!==key||state.moves===0&&lastMoves>0&&(state.undos||0)<=lastUndos;lastMoves=state.moves;lastUndos=state.undos||0;
+  const learning=window.kdConnectionSnapshot?.(),state=window.kdGetLearningState?.();if(!learning||!state)return;const oldValues=values.slice(),oldSegments=segments.slice();values=Array.from(masks||learning.before);const nextKey=[state.level,state.daily?.date||'',window.kdExtra?.layer||0,values.length].join('|'),now=performance.now(),changed=nextKey!==key||state.moves===0&&lastMoves>0&&(state.undos||0)<=lastUndos;lastMoves=state.moves;lastUndos=state.undos||0;
   if(changed){fullGeometry=true;key=nextKey;joined.clear();wave=null;lastRun='';fading=[];bursts=[];}
-  const next=kdConnectionModel.graph(values,learning.n,learning.flags.fog);if(!changed&&!staticOnly())for(const old of oldSegments)if(!next.edges.some(e=>e.id===old.id))for(const [cell,bit] of [[old.a,old.bit],[old.b,old.opp]])if(values[cell]===oldValues[cell]&&!learning.flags.fog[cell]&&boxes[cell])fading.push({points:line(cell,arm(values[cell],bit)),width:old.width,start:now});const newIds=changed?[]:next.edges.filter(e=>!joined.has(e.id)).map(e=>e.id);if(newIds.length&&!staticOnly()&&enabled()){bursts.push({id:++burstId,start:null,seedIds:newIds});bursts=bursts.slice(-3);}for(const e of next.edges)if(!joined.has(e.id))joined.set(e.id,changed?-1e9:now);for(const id of joined.keys())if(!next.edges.some(e=>e.id===id))joined.delete(id);net=next;theme=document.documentElement.dataset.kdTheme||'gold';revision++;stats.updates++;
+  const next=kdConnectionModel.graph(values,learning.n,learning.flags.fog);edgeIds=new Set(next.edges.map(e=>e.id));if(!changed&&!staticOnly())for(const old of oldSegments)if(!edgeIds.has(old.id))for(const [cell,bit] of [[old.a,old.bit],[old.b,old.opp]])if(values[cell]===oldValues[cell]&&!learning.flags.fog[cell]&&boxes[cell])fading.push({points:line(cell,arm(values[cell],bit)),width:old.width,start:now});const newIds=changed?[]:next.edges.filter(e=>!joined.has(e.id)).map(e=>e.id);if(newIds.length&&!staticOnly()&&enabled()){bursts.push({id:++burstId,start:null,seedIds:newIds});bursts=bursts.slice(-3);}for(const e of next.edges)if(!joined.has(e.id))joined.set(e.id,changed?-1e9:now);for(const id of joined.keys())if(!edgeIds.has(id))joined.delete(id);net=next;theme=document.documentElement.dataset.kdTheme||'gold';revision++;stats.updates++;
   if(!enabled()||blocked()){stop();return;}
   // Completion is reported by the existing engine/reward flow, not inferred from lit ports.
   if(!state.locked&&lastRun){lastRun='';wave=null;if(document.body.classList.contains('kdFlowCelebrating'))document.body.classList.remove('kdFlowCelebrating');}const run=state.locked&&window.kdLastWin?.id;if(run&&run!==lastRun){lastRun=run;const duration=staticOnly()?0:WIN_MS;wave={start:null,duration};document.body.classList.add('kdFlowCelebrating');}
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;rebuildSettled(...(palettes[theme]||palettes.gold));fullGeometry=false;dirtyCells.clear();
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(time=>{frame=0;if(!enabled()||blocked()){stop();return;}if(!geometry())return;refreshSegments();if(fullGeometry||dirtyCells.size)stoneStencilDirty=true;const networkChanged=rebuildSettled(...(palettes[theme]||palettes.gold));fullGeometry=false;dirtyCells.clear();
    for(const event of wave?[wave]:bursts){
-    event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
+    if(networkChanged||!event.plan)event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();
    }
-   time=Math.max(time,performance.now());if(!canvas.isConnected)document.documentElement.appendChild(canvas);render(time);});
+   time=Math.max(time,performance.now());if(!canvas.isConnected)document.body.appendChild(canvas);render(time);});
  }
  // A broken link never emits new energy. Its unchanged neighbour's real pipe fades for
  // 240 ms; rotated-away arms vanish immediately, so no stale line crosses the stone.
@@ -538,5 +545,8 @@
  };
  try{window.KaraNative?.setTapLightEnabled?.(false);window.KaraNative?.cancelTapLight?.(0);}catch(_){}
  new MutationObserver(sync).observe(game,{attributes:true,attributeFilter:['hidden','class']});new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{update(board);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-kd-theme']});
- new MutationObserver(sync).observe(document.body,{childList:true});reduce.addEventListener('change',sync);slowDisplay.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('resize',sync);window.addEventListener('scroll',sync,{passive:true});const resize=new ResizeObserver(sync);for(const el of [board,game.querySelector('main'),game.querySelector('.instructions'),game.querySelector('.kdTop')])if(el)resize.observe(el);sync();
+ new MutationObserver(records=>{
+  // The canvas itself is now a body child. Its mount/unmount is not a game layout change.
+  if(records.some(record=>[...record.addedNodes,...record.removedNodes].some(node=>node!==canvas)))sync();
+ }).observe(document.body,{childList:true});reduce.addEventListener('change',sync);slowDisplay.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('resize',sync);window.addEventListener('scroll',sync,{passive:true});const resize=new ResizeObserver(sync);for(const el of [board,game.querySelector('main'),game.querySelector('.instructions'),game.querySelector('.kdTop')])if(el)resize.observe(el);sync();
 })();
