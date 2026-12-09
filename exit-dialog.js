@@ -58,8 +58,6 @@
     return true;
   }
 
-  const cancelIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h12a6 6 0 0 1 6 6"/></svg>';
-  const powerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10m-5.7-7a8.5 8.5 0 1 0 11.4 0"/></svg>';
 
   function open() {
     if (current) return true;
@@ -68,14 +66,13 @@
     dialog.setAttribute('aria-labelledby', 'kdExitTitle');
     dialog.setAttribute('aria-describedby', 'kdExitMessage');
     dialog.innerHTML = `<div class="kdExitCard">
-      <div class="kdExitHero" aria-hidden="true"></div>
-      <button type="button" class="kdExitClose" aria-label="Kapat">×</button>
+      <button type="button" class="kdExitClose" aria-label="Kapat"></button>
       <div class="kdExitCopy">
-        <h2 id="kdExitTitle" data-no-translate>KARA DÜĞÜM</h2>
+        <h2 id="kdExitTitle">OYUNDAN ÇIK</h2>
         <p id="kdExitMessage">Oyundan çıkmak istiyor musun?</p>
         <div class="kdExitActions">
-          <button type="button" data-exit-cancel autofocus>${cancelIcon}<span>VAZGEÇ</span></button>
-          <button type="button" data-exit-confirm>${powerIcon}<span>ÇIKIŞ</span></button>
+          <button type="button" data-exit-cancel autofocus><span>VAZGEÇ</span></button>
+          <button type="button" data-exit-confirm><span>ÇIKIŞ</span></button>
         </div>
         <p class="kdExitSaveStatus" role="status" hidden></p>
       </div>

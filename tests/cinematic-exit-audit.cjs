@@ -118,7 +118,7 @@ async function allLocales(browser) {
       return [pick('#kdExitMessage').textContent,pick('[data-exit-cancel]').textContent,
         pick('[data-exit-confirm]').textContent,pick('.kdExitClose').getAttribute('aria-label')];
     }),expect,code);
-    assert.equal(await page.locator('#kdExitTitle').textContent(),'KARA DÜĞÜM');
+    assert.equal(await page.locator('#kdExitTitle').textContent(),await page.evaluate(()=>kdTranslate('OYUNDAN ÇIK')));
     for (const size of sizes) {
       await page.setViewportSize(size);
       const geometry = await dialog(page).evaluate(d=>{
@@ -137,7 +137,7 @@ async function allLocales(browser) {
           usable:rect.left>=0&&rect.right<=innerWidth+1&&rect.top>=0&&rect.bottom<=innerHeight+1&&
             [...d.querySelectorAll('button')].every(b=>{const r=b.getBoundingClientRect();return r.height>=44&&r.bottom<=innerHeight+1;}),
           overflow:d.scrollWidth>d.clientWidth+1||[...d.querySelectorAll('h2,p,button')].filter(x=>!x.hidden).some(x=>x.scrollWidth>x.clientWidth+1),
-          menuArt:getComputedStyle(d.querySelector('.kdExitHero')).backgroundImage.includes('kara-dugum-menu.png'),wholeWords};
+          menuArt:getComputedStyle(d.querySelector('.kdExitCard')).backgroundImage.includes('assets/final-a/exit-frame.webp'),wholeWords};
       });
       assert.deepEqual(geometry,{dir:['ar','fa','ur'].includes(code)?'rtl':'ltr',leftCancel:true,usable:true,
         overflow:false,menuArt:true,wholeWords:true},code+' '+size.width);

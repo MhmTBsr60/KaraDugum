@@ -31,6 +31,7 @@ function profile(shell){
  const wallet=node('div','kdApprovedProfileWallet');
  if(xp){const units=xp.querySelector('small');if(units){const values=Array.from(units.children);for(const [i,klass] of [[1,'crystals'],[2,'coupons']])if(values[i]){const val=node('b','kdApprovedProfileBalance '+klass,values[i].textContent.match(/[0-9]+/)?.[0]||'0');val.setAttribute('aria-label',values[i].textContent);wallet.append(val);}if(values[0]){units.replaceChildren(values[0]);}}}
  header.append(wallet);
+ if(screen.classList.contains('kdAchievementPage')){header.classList.add('kdAchievementHeader');header.querySelector('.kdTitle').textContent='BAŞARIMLAR';}
  if(current&&xp){current.append(xp);const avatar=current.querySelector('.kdAvatar');if(avatar?.textContent.trim()==='◆')avatar.classList.add('kdApprovedAvatar');}
  // Preserve the real age restrictions and existing sign-in/help action.
  if(account){const status=current?.querySelector('div>small')?.textContent||'';const copy=node('div','kdApprovedAccountCopy');copy.append(node('strong','','Google Play Games'));if(status)copy.append(node('small','',status));account.prepend(copy);

@@ -1,7 +1,7 @@
 /* Exercise actual wheel presentation and payouts; no real advertising or player data. */
 'use strict';
 const assert=require('node:assert/strict'),{chromium,serve,init}=require('./ux-harness.cjs');
-(async()=>{const {server,url}=await serve(),b=await chromium.launch({args:['--no-sandbox']});let checked=0;try{
+(async()=>{const {server,url}=await serve(),b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});let checked=0;try{
  for(const limited of [false,true]){const p=await init(b,url,{limited,audioMock:true,motion:'no-preference'}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.evaluate(()=>{kdNavigate('shop');kdFeedback.setHaptics(true)});
   assert.equal(await p.evaluate(()=>document.documentElement.hasAttribute('data-kd-wheel-low-motion')),limited);
   for(let index=0;index<8;index++){

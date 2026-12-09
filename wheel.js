@@ -71,9 +71,13 @@ function render(){
   stage.dataset.multiplier=String(multiplier);
  }
  const spin=overlay.querySelector('.kdWheelSpin'),ad=overlay.querySelector('.kdWheelAd'),status=overlay.querySelector('.kdWheelStatus');
- spin.disabled=!!pending||!(free||bonus);spin.textContent=pending?'ÇARK DÖNÜYOR…':free?'ÜCRETSİZ ÇEVİR':bonus?'2× ÖDÜLLE ÇEVİR':'BUGÜNLÜK HAKLARIN BİTTİ';
+ spin.disabled=!!pending||!(free||bonus);spin.textContent=pending?'ÇARK DÖNÜYOR…':free?'ÜCRETSİZ ÇEVİR':bonus?'2× ÖDÜLLE ÇEVİR':s.bonusUsed?'BUGÜNLÜK HAKLARIN BİTTİ':'REKLAMLA EK ÇEVİRME';
  ad.hidden=free||s.bonusUsed||s.adCount>=2;ad.disabled=!!pending||!!request;ad.textContent=request?'REKLAM BEKLENİYOR…':`REKLAM İZLE · ${s.adCount}/2`;
  const result=overlay.querySelector('.kdWheelResult');const resultLabel=s.lastResult?(validPrize(s.lastResult.prizeIndex)?prizeLabel(prizes[s.lastResult.prizeIndex],s.lastResult.multiplier===2?2:1):String(s.lastResult.label).replace(/jeton/gi,'kristal')):'';result.textContent=pending?'Ödülün belirleniyor…':s.lastResult?(resultLabel==='Boş'?'Boş dilim ödül vermez.':`Kazandın: ${resultLabel}!`):'';
+ if(s.lastResult&&!pending&&validPrize(s.lastResult.prizeIndex)&&resultLabel!=='Boş'){
+  const prize=prizes[s.lastResult.prizeIndex],icon=document.createElement('img'),label=document.createElement('span');
+  icon.src='assets/approved/wheel-'+(prize.hints?'hint':'crystal')+'.webp';icon.alt='';label.textContent=result.textContent;result.replaceChildren(icon,label);
+ }
  status.textContent=pending?'Ödülün belirleniyor…':free?'Günde 1 ücretsiz çevirme.':s.bonusUsed?'Bugün tamamlandı. Yarın tekrar gel.':s.adCount>=2?'Ek çevirmen hazır: 2× ödül.':'2 reklamla ek çevirme: 2× kristal ve ipucu.';
  if(!free&&!pending){const progress=document.createElement('span');progress.className='kdWheelAdCount';progress.textContent=' · '+s.adCount+'/2';status.appendChild(progress);}
  overlay.dataset.sevenFree=String(free);overlay.dataset.spinning=String(!!pending);overlay.dataset.result=pending?'pending':s.lastResult?(resultLabel==='Boş'?'blank':'won'):'none';

@@ -4,8 +4,8 @@ const html=fs.readFileSync('index.html','utf8');
 const workflow=fs.readFileSync('.github/workflows/android-apk.yml','utf8');
 const java=fs.readFileSync('MainActivity.java','utf8');
 const check=(condition,message)=>assert(condition,message);
-check(fs.existsSync('assets/kara-dugum-menu.png'),'Main menu image missing');
-check(html.includes('src="assets/kara-dugum-menu.png"'),'Menu image path mismatch');
+check(fs.existsSync('assets/final-a/home-scene.webp'),'Approved A menu image missing');
+check(html.includes('src="assets/final-a/home-scene.webp"'),'Menu image path mismatch');
 check(workflow.includes('cp assets/kara-dugum-menu.png app/src/main/assets/assets/kara-dugum-menu.png'),'APK does not package menu image');
 for(const route of ['game','levels','profile','settings','shop']){
  check(html.includes('data-go="'+route+'"'),'Missing navigation: '+route);

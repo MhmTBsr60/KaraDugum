@@ -1,0 +1,432 @@
+{
+  "source": "KARA-DUGUM-SON-TASARIM-PAKETI.zip",
+  "originals": {
+    "01-ANA-EKRAN-A.png": {
+      "sha256": "f51ae60e1a4038d0649d194be6f31ad2d258b2ddb33b04687117fb882e765649",
+      "size": [
+        479,
+        938
+      ]
+    },
+    "02-CIKIS-A-SEFFAF.png": {
+      "sha256": "426c2ce5849df92f358e22e9df4a5834c16c0659f30e37711888748b0c8ed65e",
+      "size": [
+        1341,
+        1173
+      ]
+    },
+    "03-BASARIMLAR-ONERI.png": {
+      "sha256": "08de7c55d9834071d40d66d042b0caaec76a38792dbd67c46f73d9b268f22fe4",
+      "size": [
+        841,
+        1870
+      ]
+    },
+    "assets/seven/wheel-footer.webp": {
+      "sha256": "77966163dd3f5fa33a389db7424a1b60f522914e7b3146c0302829cd8345d3c2",
+      "size": [
+        720,
+        329
+      ]
+    }
+  },
+  "assets": {
+    "home-scene": {
+      "source": "01-ANA-EKRAN-A.png",
+      "crop": null,
+      "clean_masks": [
+        [
+          [
+            182,
+            484,
+            300,
+            525
+          ],
+          "light"
+        ],
+        [
+          [
+            121,
+            688,
+            356,
+            719
+          ],
+          "light"
+        ],
+        [
+          [
+            17,
+            854,
+            117,
+            884
+          ],
+          "light"
+        ],
+        [
+          [
+            131,
+            854,
+            235,
+            884
+          ],
+          "light"
+        ],
+        [
+          [
+            249,
+            854,
+            347,
+            884
+          ],
+          "light"
+        ],
+        [
+          [
+            366,
+            854,
+            462,
+            884
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        479,
+        938
+      ],
+      "sha256": "a1e0f4d2a4f8ad0dca853f53f2889ce28db693d39af3f8ef281ea3e6cae8ec63"
+    },
+    "exit-frame": {
+      "source": "02-CIKIS-A-SEFFAF.png",
+      "crop": null,
+      "clean_masks": [
+        [
+          [
+            300,
+            194,
+            1040,
+            298
+          ],
+          "light"
+        ],
+        [
+          [
+            228,
+            347,
+            1127,
+            420
+          ],
+          "light"
+        ],
+        [
+          [
+            276,
+            852,
+            548,
+            934
+          ],
+          "light"
+        ],
+        [
+          [
+            829,
+            850,
+            1030,
+            933
+          ],
+          "dark"
+        ]
+      ],
+      "size": [
+        1341,
+        1173
+      ],
+      "sha256": "bfd9b2eceb71c601d50b32d52257a6c14318f7689cdf17e6a94a1cfb01519df4"
+    },
+    "achievement-header": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        0,
+        0,
+        841,
+        383
+      ],
+      "clean_masks": [
+        [
+          [
+            205,
+            278,
+            649,
+            350
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        841,
+        383
+      ],
+      "sha256": "ee38f1ae3f1a128145712d1258309df5dcf888e40fe8e152a8d601fa073d0b84"
+    },
+    "achievement-card-frame": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        430,
+        508,
+        812,
+        895
+      ],
+      "clean_masks": [],
+      "size": [
+        382,
+        387
+      ],
+      "sha256": "9f0060f7bd5eba40e490a6010daa845a3e65e1bea345245998c26ab051c01628"
+    },
+    "achievement-grain": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        455,
+        535,
+        510,
+        645
+      ],
+      "clean_masks": [],
+      "size": [
+        55,
+        110
+      ],
+      "sha256": "b49c23121512c3bb86cc8c4b119b1e2b6a0c080788928d9be82c9ee5ff7f14d3"
+    },
+    "achievement-claimed": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        108,
+        810,
+        338,
+        861
+      ],
+      "clean_masks": [
+        [
+          [
+            20,
+            8,
+            210,
+            43
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        230,
+        51
+      ],
+      "sha256": "0f9f442b5ec8f1335a0c3bfe46d33949f4546fd9e9130a1c03c0c78047121193"
+    },
+    "achievement-locked": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        507,
+        810,
+        742,
+        861
+      ],
+      "clean_masks": [
+        [
+          [
+            20,
+            8,
+            215,
+            43
+          ],
+          "light"
+        ]
+      ],
+      "size": [
+        235,
+        51
+      ],
+      "sha256": "c61587ed6c5addce6de739b83ce1c90af63980a6ac80ee54bc915fe770f1295f"
+    },
+    "achievement-trophy": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        98,
+        394,
+        199,
+        474
+      ],
+      "clean_masks": [],
+      "size": [
+        101,
+        80
+      ],
+      "sha256": "dfc5c7a5e746b8bfc1e6e4567ab781db2b996381d301926e3423db98b0568e5a"
+    },
+    "achievement-gift": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        556,
+        396,
+        627,
+        476
+      ],
+      "clean_masks": [],
+      "size": [
+        71,
+        80
+      ],
+      "sha256": "6b39211aa61b582e0dfbde7594301c8ff3368b86b3765d15097896d793f70615"
+    },
+    "achievement-crystal": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        118,
+        752,
+        181,
+        808
+      ],
+      "clean_masks": [],
+      "size": [
+        63,
+        56
+      ],
+      "sha256": "40275545984e8b1874b1ebb8919e38e19673e45f4db6ff1d13109eac0f4e8ae4"
+    },
+    "medal-first": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        119,
+        514,
+        329,
+        656
+      ],
+      "clean_masks": [],
+      "size": [
+        210,
+        142
+      ],
+      "sha256": "9647622a1f83942d71d48c4402d58a01541c90e63ee85be8b49aa9449c4cd76d"
+    },
+    "medal-ten": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        521,
+        514,
+        726,
+        656
+      ],
+      "clean_masks": [],
+      "size": [
+        205,
+        142
+      ],
+      "sha256": "5c94f151009297161813d4e4d655adf6dc01033483aacfd029ea106ac0f45d45"
+    },
+    "medal-twentyfive": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        124,
+        909,
+        325,
+        1049
+      ],
+      "clean_masks": [],
+      "size": [
+        201,
+        140
+      ],
+      "sha256": "ec992e91735842f0ed48affc0c0b5d36b9fb0e731fe7c4ca9b3a7e7446899241"
+    },
+    "medal-fifty": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        520,
+        908,
+        726,
+        1051
+      ],
+      "clean_masks": [],
+      "size": [
+        206,
+        143
+      ],
+      "sha256": "40fcc6569053f2354e39d838175b52403afff7fb0c3961b36a41dd093811245a"
+    },
+    "medal-hundred": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        126,
+        1296,
+        325,
+        1434
+      ],
+      "clean_masks": [],
+      "size": [
+        199,
+        138
+      ],
+      "sha256": "8896a550ff521957104bbe9fd9e8dc75022a0172a82dc79bcf8a470da42c7fb1"
+    },
+    "medal-onefifty": {
+      "source": "03-BASARIMLAR-ONERI.png",
+      "crop": [
+        521,
+        1295,
+        724,
+        1434
+      ],
+      "clean_masks": [],
+      "size": [
+        203,
+        139
+      ],
+      "sha256": "611eaf9391b059b16dcc835ab12ac15f37ea21858f263b1e801ab73114853384"
+    },
+    "wheel-footer-top": {
+      "source": "assets/seven/wheel-footer.webp",
+      "crop": [
+        0,
+        0,
+        720,
+        45
+      ],
+      "clean_masks": [],
+      "size": [
+        720,
+        45
+      ],
+      "sha256": "0d06e1db1fead2f0c5d4d45a74456771ebfe83eef95ce95484d4d31f939faed6"
+    },
+    "wheel-footer-texture": {
+      "source": "assets/seven/wheel-footer.webp",
+      "crop": [
+        0,
+        45,
+        720,
+        190
+      ],
+      "clean_masks": [],
+      "size": [
+        720,
+        145
+      ],
+      "sha256": "5b6ae61aefc313597f2cf45bab82c21dd3525c5da9c062fb8dbb2b39495942a3"
+    },
+    "wheel-footer-bottom": {
+      "source": "assets/seven/wheel-footer.webp",
+      "crop": [
+        0,
+        190,
+        720,
+        329
+      ],
+      "clean_masks": [],
+      "size": [
+        720,
+        139
+      ],
+      "sha256": "ec757760d842ae33762d9ac6072e259652cb5148c132a173f117c1bec81b4663"
+    }
+  }
+}
