@@ -259,3 +259,14 @@ html body #kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) {
  display:block;width:100%;max-width:170px;aspect-ratio:1;min-width:0;min-height:0;position:relative;align-self:center;
 }
 #kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdMiniBoard {inset:4px 5%;width:auto;height:auto}
+/* Theme previews are decorative within their own real button. Long translated
+   names may not widen the grid or intercept a neighboring purchase target. */
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme {min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme>button {
+ box-sizing:border-box;grid-template-columns:minmax(0,1fr);overflow:hidden;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme :is(.kdLivePreview,.kdLivePreview *) {pointer-events:none}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdLivePreview {max-width:min(100%,170px)}
+@media (orientation:landscape) and (max-height:400px) {
+ #kdShell .kdApprovedSettings [data-settings-panel] .kdPrivacyLinks>*:not([hidden])::before {width:26px;height:26px}
+}
