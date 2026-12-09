@@ -161,7 +161,9 @@
  }
  function trace(points,target=ctx){
   target.beginPath();
-  points.forEach(([x,y],i)=>i?target.lineTo(x,y):target.moveTo(x,y));
+  if(!points.length)return;
+  target.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)target.lineTo(points[i][0],points[i][1]);
  }
  function buildRibbon(points,radius){
   const ribbon=new Path2D();
@@ -518,7 +520,9 @@
   stats.frames++;stats.paintMs.push(performance.now()-start);if(stats.paintMs.length>240)stats.paintMs.shift();if(moving)schedule();
  }
 
- function schedule(){if(frame||blocked()||!enabled())return;const interval=low?68:net.ports.length>=49?50:33;frame=requestAnimationFrame(now=>{if(now-lastFrame<interval){frame=0;schedule();return;}lastFrame=now;render(now);});}
+ // render() checks blocking once on a drawing tick. Polling modal DOM on
+ // every intermediate RAF while waiting for the profile interval is redundant.
+ function schedule(){if(frame||!enabled())return;const interval=low?68:net.ports.length>=49?50:33;frame=requestAnimationFrame(now=>{if(now-lastFrame<interval){frame=0;schedule();return;}lastFrame=now;render(now);});}
  function update(host,masks,changedCells){if(host!==board)return;
   if(Array.isArray(changedCells)){for(const i of changedCells)dirtyCells.add(i);}else fullGeometry=true;
   const learning=window.kdConnectionSnapshot?.(),state=window.kdGetLearningState?.();if(!learning||!state)return;const oldValues=values.slice(),oldSegments=segments.slice();values=Array.from(masks||learning.before);const nextKey=[state.level,state.daily?.date||'',window.kdExtra?.layer||0,values.length].join('|'),now=performance.now(),changed=nextKey!==key||state.moves===0&&lastMoves>0&&(state.undos||0)<=lastUndos;lastMoves=state.moves;lastUndos=state.undos||0;
@@ -532,7 +536,10 @@
     if(networkChanged||!event.plan)event.plan=event===wave?planEnergy([],true):planEnergy(event.seedIds);
     if(event.start===null)event.start=performance.now();
    }
-   time=Math.max(time,performance.now());if(!canvas.isConnected)document.body.appendChild(canvas);render(time);});
+   time=Math.max(time,performance.now());
+   if(!canvas.isConnected)document.body.appendChild(canvas);
+   else if(!networkChanged&&!wave&&!bursts.length&&!fading.length&&steadyPainted)return;
+   render(time);});
  }
  // A broken link never emits new energy. Its unchanged neighbour's real pipe fades for
  // 240 ms; rotated-away arms vanish immediately, so no stale line crosses the stone.
