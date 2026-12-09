@@ -1,0 +1,431 @@
+[
+  {
+    "test": "tests/chapter-rendering-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5829,
+    "passed": true
+  },
+  {
+    "test": "tests/shop-daily-clock-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 7344,
+    "passed": true
+  },
+  {
+    "test": "tests/localized-shop-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 25345,
+    "passed": true
+  },
+  {
+    "test": "tests/account-help-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5976,
+    "passed": true
+  },
+  {
+    "test": "tests/age-account-settings-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 58390,
+    "passed": true
+  },
+  {
+    "test": "tests/rtl-panel-art-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 6087,
+    "passed": true
+  },
+  {
+    "test": "tests/global-release-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 15389,
+    "passed": true
+  },
+  {
+    "test": "tests/gold-contrast-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 10752,
+    "passed": true
+  },
+  {
+    "test": "tests/edge-layout-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 41178,
+    "passed": true
+  },
+  {
+    "test": "tests/browser-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 36571,
+    "passed": true
+  },
+  {
+    "test": "tests/wheel-audio-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5010,
+    "passed": true
+  },
+  {
+    "test": "tests/rewards-menu-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 9666,
+    "passed": true
+  },
+  {
+    "test": "tests/collections-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 11415,
+    "passed": true
+  },
+  {
+    "test": "tests/reference-panels-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 10137,
+    "passed": true
+  },
+  {
+    "test": "tests/crystal-shop-audit.cjs",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 4961,
+    "passed": false,
+    "finding": "Yatay ekranda mağaza başlığını tüm ekran merkezine göre bekleyen eski kontrol: güncel iki sütunlu başlık için 'Brand is not centered'."
+  },
+  {
+    "test": "tests/expansion-audit.cjs",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 32880,
+    "passed": false,
+    "finding": "Yakut Ateşi canlı boru gradyanı URL'si ile önizlemenin düz RGB rengi eşit değil; soluk eski palet beklentisi. Sonraki çark ödül kontrollerine ulaşılamadı."
+  },
+  {
+    "test": "tests/theme-gameplay-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 64144,
+    "passed": true
+  },
+  {
+    "test": "tests/home-icons-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 13315,
+    "passed": true
+  },
+  {
+    "test": "tests/final-a-layout-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 104988,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-performance-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 6226,
+    "passed": true
+  },
+  {
+    "test": "tests/progression-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 3327,
+    "passed": true
+  },
+  {
+    "test": "tests/goals-finale-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 7893,
+    "passed": true
+  },
+  {
+    "test": "tests/achievements-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 4056,
+    "passed": true
+  },
+  {
+    "test": "tests/learning-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 12091,
+    "passed": true
+  },
+  {
+    "test": "tests/daily-challenge-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 23812,
+    "passed": true
+  },
+  {
+    "test": "tests/full-cloud-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 28692,
+    "passed": true
+  },
+  {
+    "test": "tests/installation-restore-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5866,
+    "passed": true
+  },
+  {
+    "test": "tests/cloud-reconnect-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 3164,
+    "passed": true
+  },
+  {
+    "test": "tests/lesson-quest-layout-audit.cjs",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 10495,
+    "passed": false,
+    "finding": "Yakut Ateşi eğitim önizlemesi düz RGB/önceki taş gradyanı, gerçek oyun yeni metal gradyanı kullanıyor; karşılaştırma eşit değil."
+  },
+  {
+    "test": "tests/lesson-transition-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5189,
+    "passed": true
+  },
+  {
+    "test": "tests/weekly-quests-audit.cjs",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 4402,
+    "passed": false,
+    "finding": "Görev ödül rozeti seçicisi iki öğe buluyor (ana menü ve başka görev girişi); Playwright strict mode hatası. Sonraki iddialar çalışmadı."
+  },
+  {
+    "test": "tests/privacy-settings-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 22865,
+    "passed": true
+  },
+  {
+    "test": "tests/ad-owner-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 6209,
+    "passed": true
+  },
+  {
+    "test": "tests/mechanic-progress-browser-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 13931,
+    "passed": true
+  },
+  {
+    "test": "tests/key-completion-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 9445,
+    "passed": true
+  },
+  {
+    "test": "tests/daily-growth-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 13280,
+    "passed": true
+  },
+  {
+    "test": "tests/onboarding-save-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 2809,
+    "passed": true
+  },
+  {
+    "test": "tests/learning-focus-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 85993,
+    "passed": true
+  },
+  {
+    "test": "tests/workshop-browser-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 18555,
+    "passed": true
+  },
+  {
+    "test": "tests/mechanic-quests-browser-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5889,
+    "passed": true
+  },
+  {
+    "test": "tests/history-bound-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 5074,
+    "passed": true
+  },
+  {
+    "test": "tests/tablet-landscape-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 92150,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-indicators-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 8681,
+    "passed": true
+  },
+  {
+    "test": "tests/obsidian-integration-audit.cjs",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 312,
+    "passed": false,
+    "finding": "Eski UX çekirdek SHA-256 sabiti onaylanmış sonraki kaynaklarla uyuşmuyor; tarayıcı aşamasına ulaşılamadı."
+  },
+  {
+    "test": "tests/play-review-browser-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 12495,
+    "passed": true
+  },
+  {
+    "test": "tests/remaining-approved-matrix.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 83372,
+    "passed": true
+  },
+  {
+    "test": "tests/remaining-fix-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 142037,
+    "passed": true
+  },
+  {
+    "test": "tests/final-locale-render-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 103321,
+    "passed": true
+  },
+  {
+    "test": "tests/gameplay-result-a-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 63050,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-polish-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 72526,
+    "passed": true
+  },
+  {
+    "test": "tests/stone-stencil-equivalence.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 13765,
+    "passed": true
+  },
+  {
+    "test": "tests/energy-render-regression.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 10829,
+    "passed": true
+  },
+  {
+    "test": "tests/viewport-containment-audit.cjs",
+    "exitCode": 0,
+    "signal": null,
+    "error": null,
+    "elapsedMs": 83125,
+    "passed": true
+  }
+]

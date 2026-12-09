@@ -1,0 +1,378 @@
+[
+  {
+    "test": "tests/chapter-rendering-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 9802,
+    "passed": true
+  },
+  {
+    "test": "tests/shop-daily-clock-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 13758,
+    "passed": true
+  },
+  {
+    "test": "tests/localized-shop-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 40099,
+    "passed": true
+  },
+  {
+    "test": "tests/account-help-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10907,
+    "passed": true
+  },
+  {
+    "test": "tests/age-account-settings-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 93585,
+    "passed": true
+  },
+  {
+    "test": "tests/rtl-panel-art-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 4286,
+    "passed": true
+  },
+  {
+    "test": "tests/global-release-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 11163,
+    "passed": true
+  },
+  {
+    "test": "tests/gold-contrast-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 8869,
+    "passed": true
+  },
+  {
+    "test": "tests/edge-layout-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 39418,
+    "passed": true
+  },
+  {
+    "test": "tests/browser-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 36151,
+    "passed": true
+  },
+  {
+    "test": "tests/wheel-audio-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 4661,
+    "passed": true
+  },
+  {
+    "test": "tests/rewards-menu-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 8641,
+    "passed": true
+  },
+  {
+    "test": "tests/collections-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 11569,
+    "passed": true
+  },
+  {
+    "test": "tests/reference-panels-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10294,
+    "passed": true
+  },
+  {
+    "test": "tests/crystal-shop-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 5255,
+    "passed": false,
+    "finding": "Yatay ekranda mağaza başlığını tüm ekran merkezine göre bekleyen eski kontrol: güncel iki sütunlu başlık için 'Brand is not centered'."
+  },
+  {
+    "test": "tests/expansion-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 32295,
+    "passed": false,
+    "finding": "Yakut Ateşi canlı boru gradyanı URL'si ile önizlemenin düz RGB rengi eşit değil; soluk eski palet beklentisi. Sonraki çark ödül kontrollerine ulaşılamadı."
+  },
+  {
+    "test": "tests/theme-gameplay-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 61696,
+    "passed": true
+  },
+  {
+    "test": "tests/home-icons-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 13004,
+    "passed": true
+  },
+  {
+    "test": "tests/final-a-layout-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 103720,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-performance-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6822,
+    "passed": true
+  },
+  {
+    "test": "tests/progression-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 3342,
+    "passed": true
+  },
+  {
+    "test": "tests/goals-finale-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 7976,
+    "passed": true
+  },
+  {
+    "test": "tests/achievements-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 3820,
+    "passed": true
+  },
+  {
+    "test": "tests/learning-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10862,
+    "passed": true
+  },
+  {
+    "test": "tests/daily-challenge-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 24198,
+    "passed": true
+  },
+  {
+    "test": "tests/full-cloud-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 27285,
+    "passed": true
+  },
+  {
+    "test": "tests/installation-restore-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6433,
+    "passed": true
+  },
+  {
+    "test": "tests/cloud-reconnect-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 5102,
+    "passed": true
+  },
+  {
+    "test": "tests/lesson-quest-layout-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 11669,
+    "passed": false,
+    "finding": "Yakut Ateşi eğitim önizlemesi düz RGB/önceki taş gradyanı, gerçek oyun yeni metal gradyanı kullanıyor; karşılaştırma eşit değil."
+  },
+  {
+    "test": "tests/lesson-transition-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 5765,
+    "passed": true
+  },
+  {
+    "test": "tests/weekly-quests-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 4186,
+    "passed": false,
+    "finding": "Görev ödül rozeti seçicisi iki öğe buluyor (ana menü ve başka görev girişi); Playwright strict mode hatası. Sonraki iddialar çalışmadı."
+  },
+  {
+    "test": "tests/privacy-settings-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 19676,
+    "passed": true
+  },
+  {
+    "test": "tests/ad-owner-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6038,
+    "passed": true
+  },
+  {
+    "test": "tests/mechanic-progress-browser-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 13185,
+    "passed": true
+  },
+  {
+    "test": "tests/key-completion-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 9161,
+    "passed": true
+  },
+  {
+    "test": "tests/daily-growth-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 11224,
+    "passed": true
+  },
+  {
+    "test": "tests/onboarding-save-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 3169,
+    "passed": true
+  },
+  {
+    "test": "tests/learning-focus-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 90794,
+    "passed": true
+  },
+  {
+    "test": "tests/workshop-browser-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 17084,
+    "passed": true
+  },
+  {
+    "test": "tests/mechanic-quests-browser-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6199,
+    "passed": true
+  },
+  {
+    "test": "tests/history-bound-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6139,
+    "passed": true
+  },
+  {
+    "test": "tests/tablet-landscape-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 111303,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-indicators-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 11133,
+    "passed": true
+  },
+  {
+    "test": "tests/obsidian-integration-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 422,
+    "passed": false,
+    "finding": "Eski UX çekirdek SHA-256 sabiti onaylanmış sonraki kaynaklarla uyuşmuyor; tarayıcı aşamasına ulaşılamadı."
+  },
+  {
+    "test": "tests/play-review-browser-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 18442,
+    "passed": true
+  },
+  {
+    "test": "tests/remaining-approved-matrix.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 91757,
+    "passed": true
+  },
+  {
+    "test": "tests/remaining-fix-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 139155,
+    "passed": true
+  },
+  {
+    "test": "tests/final-locale-render-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 92227,
+    "passed": true
+  },
+  {
+    "test": "tests/gameplay-result-a-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 50589,
+    "passed": true
+  },
+  {
+    "test": "tests/reward-polish-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 76588,
+    "passed": true
+  },
+  {
+    "test": "tests/stone-stencil-equivalence.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 15563,
+    "passed": true
+  },
+  {
+    "test": "tests/energy-render-regression.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 13708,
+    "passed": true
+  },
+  {
+    "test": "tests/viewport-containment-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 112569,
+    "passed": true
+  }
+]

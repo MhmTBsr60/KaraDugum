@@ -1,0 +1,269 @@
+[
+  {
+    "test": "tests/approved-layout-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 161974,
+    "passed": true
+  },
+  {
+    "test": "tests/cinematic-exit-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 21598,
+    "passed": true
+  },
+  {
+    "test": "tests/daily-treasure-animation.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 1560,
+    "passed": false,
+    "finding": "Yerel Playwright kayıt FFmpeg bileşeni (ffmpeg-1011) bulunamadı; video testi tamamlanamadı."
+  },
+  {
+    "test": "tests/daily-treasure-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 85503,
+    "passed": false,
+    "finding": "Gerçek TL (Filipince) 3. gün 320×568 görünümünde uzun günlük giriş başlığı 197 px kutuda 387 px metin genişliği; kartta 159 px yatay taşma ölçüldü. Ödül miktarları değiştirilmedi; diğer ileri kontroller çalışmadı."
+  },
+  {
+    "test": "tests/energy-channel-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 368,
+    "passed": false,
+    "finding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-finish-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 369,
+    "passed": false,
+    "finding": "Arşiv commit'i a723070 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-forged-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 417,
+    "passed": false,
+    "finding": "Arşiv commit'i dd29df6 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-layered-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 483,
+    "passed": false,
+    "finding": "Arşiv commit'i a87fde9 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-rings-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 419,
+    "passed": false,
+    "finding": "Arşiv commit'i d6c83b3 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-softglow-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 322,
+    "passed": false,
+    "finding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/energy-wave-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 370,
+    "passed": false,
+    "finding": "Arşiv commit'i 2917234 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/gameplay-a-energy-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 9208,
+    "passed": false,
+    "finding": "Eski baseline pipe-flow.js dosyasının bayt bayt eşitliğini şart koşuyor; 13fba99'daki onaylı enerji optimizasyonu nedeniyle eşleşmiyor."
+  },
+  {
+    "test": "tests/gameplay-a-result-locales.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 8954,
+    "passed": true
+  },
+  {
+    "test": "tests/gameplay-fix-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 26650,
+    "passed": true
+  },
+  {
+    "test": "tests/light-trace-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 473,
+    "passed": false,
+    "finding": "Arşiv commit'i e9d33bd yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/light-visible-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 2198,
+    "passed": false,
+    "finding": "Kaldırılmış dokunma parlaması kdLightFeedback API'sini arıyor; güncel boru içi enerjiyle uyumsuz."
+  },
+  {
+    "test": "tests/locale-visual-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 1846,
+    "passed": false,
+    "finding": "Eski günlük ödül dekorunun daily-treasure-chest.webp dosyasını bekliyor; güncel V6 görseli farklı."
+  },
+  {
+    "test": "tests/pipe-energy-strength.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 319,
+    "passed": false,
+    "finding": "f18a62f arşiv worktree oluşturulamadı."
+  },
+  {
+    "test": "tests/pipe-flow-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 369,
+    "passed": false,
+    "finding": "Eski UX çekirdeğinin kaynak özeti eşleşmiyor; tarayıcı aşamasına ulaşmadı."
+  },
+  {
+    "test": "tests/pipe-geometry-cache-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10749,
+    "passed": true
+  },
+  {
+    "test": "tests/poco-energy-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 837,
+    "passed": false,
+    "finding": "Arşiv commit'i 6a22ee9 yerel sığ git ağacında yok."
+  },
+  {
+    "test": "tests/poco-login-recovery.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 1395,
+    "passed": false,
+    "finding": "Kurumsal Chromium file:// gezinmesini engelliyor (ERR_BLOCKED_BY_ADMINISTRATOR)."
+  },
+  {
+    "test": "tests/poco-runtime-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 2152,
+    "passed": false,
+    "finding": "Eski kdLightFeedback API'si yok; boru içi enerji sistemiyle uyumsuz."
+  },
+  {
+    "test": "tests/poco-test4-layout-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 10734,
+    "passed": false,
+    "finding": "Bölge listesi/seri kartlarının #kdShell konteynerinde 4 px dikey taşma; yeni viewport denetiminde tüm erişilebilir kontroller geçti."
+  },
+  {
+    "test": "tests/reward-polish-streak-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 9264,
+    "passed": true
+  },
+  {
+    "test": "tests/ruby-fire-preview-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 36106,
+    "passed": true
+  },
+  {
+    "test": "tests/seven-screen-mobile-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 4712,
+    "passed": false,
+    "finding": "Türkçe 320 px çark görünümünde eski test belge taşmasını 4 px ölçtü; yeni viewport denetimi geçti."
+  },
+  {
+    "test": "tests/star-celebration-658.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 7034,
+    "passed": true
+  },
+  {
+    "test": "tests/temple-rewards-layout-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 113944,
+    "passed": false,
+    "finding": "275 alt kontrol hatası: eski mağaza/tema seçicisi null (200), sandıkta 33×44 px geri düğmesi (50), çark kontrolleri (25). Gerçek geometrik bulgular ayrıca incelenmeli."
+  },
+  {
+    "test": "tests/theme-purchase-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 48715,
+    "passed": true
+  },
+  {
+    "test": "tests/tutorial-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 150939,
+    "passed": true
+  },
+  {
+    "test": "tests/ux-feedback-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10257,
+    "passed": true
+  },
+  {
+    "test": "tests/ux-wheel-matrix.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 3193,
+    "passed": false,
+    "finding": "Türkçe 844×390 yatay ekranında çark kontrolünün altı 428,9 px; ekrandan taşma. Yeni test iç kaydırma ile erişimi doğrulasa da başlangıçta görünür değil."
+  },
+  {
+    "test": "tests/webview-feedback-regression.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 4651,
+    "passed": true
+  },
+  {
+    "test": "tests/wheel-motion-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 16804,
+    "passed": true
+  }
+]

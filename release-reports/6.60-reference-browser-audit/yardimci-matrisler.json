@@ -1,0 +1,43 @@
+{
+  "final-a-perf": {
+    "firstExitCode": 1,
+    "retryExitCode": 0,
+    "reason": "required URL/output arguments supplied; both profiles complete"
+  },
+  "workshop-performance-audit": {
+    "exitCode": 1,
+    "scenes": 12,
+    "errors": 6,
+    "reason": "hidden Ruby theme tab targets in legacy harness"
+  },
+  "mobile-layout-matrix": {
+    "exitCode": 1,
+    "summary": {
+      "plannedRows": 108,
+      "completedRows": 108,
+      "checks": 1854,
+      "passed": 1530,
+      "failed": 324,
+      "pageErrors": 0,
+      "blockedExternalRequests": 0
+    },
+    "issueCounts": {
+      "privacy_preference_scenario_not_visible": 108,
+      "quest_hero_text_clipped": 216,
+      "settings_control_overflow": 24,
+      "settings_hit_intercepted": 24
+    },
+    "sourceChangedDuringRun": false
+  },
+  "notRunRequiresAndroidOrApk": [
+    "tests/apk-tutorial-delivery-audit.cjs",
+    "tests/energy-channel-webview.cjs",
+    "tests/energy-layered-webview.cjs",
+    "tests/energy-rings-webview-performance.cjs",
+    "tests/energy-rings-webview.cjs",
+    "tests/energy-softglow-webview.cjs",
+    "tests/energy-wave-webview.cjs",
+    "tests/locale-visual-webview.cjs",
+    "tests/poco-energy-webview.cjs"
+  ]
+}

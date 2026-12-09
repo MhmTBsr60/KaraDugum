@@ -1,0 +1,98 @@
+[
+  {
+    "test": "tests/energy-finish-performance.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 1074,
+    "passed": false,
+    "finding": "Eski file:// girişini Chromium yönetici politikası engelledi."
+  },
+  {
+    "test": "tests/energy-forged-performance.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 818,
+    "passed": false,
+    "finding": "Eski file:// girişini Chromium yönetici politikası engelledi."
+  },
+  {
+    "test": "tests/final-a-perf.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 771,
+    "passed": false,
+    "finding": "İlk çağrıda zorunlu staged URL/çıktı argümanları eksikti; gerçek localhost kaynağı ve çıktı yolu verilerek tekrar çalıştırıldı: PASS, normal ve düşük donanım profilleri, 200’er hamle."
+  },
+  {
+    "test": "tests/mobile-performance-audit.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 377001,
+    "passed": true,
+    "finding": "145 sahne, 3 sentetik cihaz profili, 2.000 hamle ve yeniden yükleme, sıfır hata; kaynaklar çalışma boyunca aynı."
+  },
+  {
+    "test": "tests/mobile-wheel-route-profile.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 10106,
+    "passed": true,
+    "finding": "Gerçek zamanlı geçiş/çark kontrolleri tamamlandı."
+  },
+  {
+    "test": "tests/obsidian-performance-audit.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 315,
+    "passed": false,
+    "finding": "Arşiv 40b165e kaynağında beklenen index.html yok."
+  },
+  {
+    "test": "tests/performance-benchmark.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 6000,
+    "passed": true,
+    "finding": "Yerel ölçüm tamamlandı."
+  },
+  {
+    "test": "tests/performance-first-session-659.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 8908,
+    "passed": true,
+    "finding": "İlk oturum, dört öğretici adımı ve yeniden yükleme tamamlandı."
+  },
+  {
+    "test": "tests/pipe-flow-performance.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 818,
+    "passed": false,
+    "finding": "Eski file:// girişini Chromium yönetici politikası engelledi."
+  },
+  {
+    "test": "tests/pipe-soak-profile.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 121774,
+    "passed": true,
+    "finding": "2.000 gerçek tıklama, önceki giriş ve son tahta SHA-256 ile aynı, kayıt yeniden açılışta korundu."
+  },
+  {
+    "test": "tests/poco-energy-performance.cjs",
+    "exitCode": 1,
+    "error": null,
+    "elapsedMs": 768,
+    "passed": false,
+    "finding": "Eski file:// girişini Chromium yönetici politikası engelledi."
+  },
+  {
+    "test": "tests/shop-entry-profile.cjs",
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 76234,
+    "passed": true,
+    "finding": "Normal/düşük donanım mağaza ölçüm örnekleri tamamlandı."
+  }
+]
