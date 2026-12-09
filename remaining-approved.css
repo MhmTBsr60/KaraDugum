@@ -155,3 +155,107 @@ html body #kdShell:has(.kdApprovedSettings) {max-width:100vw!important;max-heigh
  #kdShell .kdApprovedSettings [data-settings-panel] .kdPrivacyLinks>*:not([hidden]) {min-height:44px;padding-block:5px!important}
  #kdShell .kdApprovedSettings [data-settings-panel] .kdPrivacyLinks {gap:4px}
 }
+
+/* Extend the approved hub's real artwork into live workshop play.
+   The pipe board and its actual controls remain the renderer's DOM nodes. */
+#kdShell:has(.kdWorkshop){background:#081725 var(--kd-remaining-paper) center/auto 300px}
+#kdShell:has(.kdWorkshop)>.kdTop {
+ position:relative;display:block;width:100%;height:auto;aspect-ratio:267/88;padding:0;margin:0;
+ background:url('assets/remaining-approved/hub-header.webp') center/100% 100% no-repeat;border:0;box-shadow:none;
+}
+#kdShell:has(.kdWorkshop)>.kdTop .kdTitle {
+ position:absolute;inset:53% 15% 5%;display:grid;place-items:center;color:#ffe4ac;
+ font:700 clamp(13px,4.4vw,21px)/1.1 Georgia,serif;text-align:center;overflow-wrap:anywhere;
+ letter-spacing:0;padding:2px;white-space:normal;
+}
+#kdShell:has(.kdWorkshop)>.kdTop .kdBack {
+ position:absolute;left:2.5%;top:9%;width:44px;height:44px;min-height:44px;min-width:44px;
+ background:transparent;border:0;box-shadow:none;color:transparent;z-index:1;
+}
+#kdShell .kdWorkshop[data-active-workshop] {max-width:540px;padding:5px 10px 12px}
+#kdShell .kdWorkshop[data-active-workshop] :is(.kdWorkshopPlayHeading,.kdWorkshopStatus) {
+ border:7px solid transparent;border-image:url('assets/approved/settings-frame.webp') 16 / 7px stretch;
+ background:#081c2d var(--kd-remaining-paper) center/auto 180px;border-radius:0;box-shadow:none;
+ padding:7px;margin:7px 0;
+}
+#kdShell .kdWorkshopPlayHeading h2 {font:700 clamp(18px,5vw,25px)/1.2 Georgia,serif;color:#f8d891;text-align:center}
+#kdShell .kdWorkshopPlayHeading :is(span,strong) {color:#e6d5b6}
+#kdShell .kdWorkshopRule,#kdShell .kdWorkshopInstruction {font:13px/1.45 system-ui;color:#e1d6c0;margin:7px 0}
+#kdShell .kdWorkshopLegend {margin:7px 0 12px;justify-content:center;gap:5px 12px}
+#kdShell .kdWorkshopBoard {width:min(100%,calc(var(--kd-available-height,100dvh) * .47),410px);max-width:100%;margin:12px auto;box-sizing:border-box;border:0;box-shadow:none;overflow:visible;direction:ltr;isolation:isolate}
+#kdShell .kdWorkshopBoard>.kdBoardOrnament {inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none}
+#kdShell .kdWorkshopReturn,#kdShell .kdWorkshopActions button,#kdShell .kdWorkshopSave {
+ background:#0b2135 url('assets/gameplay-a/game-blue-button.webp') center/100% 100% no-repeat;
+ color:#ffe8ba;border:0;border-radius:0;min-height:44px;white-space:normal;font:700 13px/1.2 Georgia,serif;padding:7px 12px;
+}
+#kdShell .kdWorkshopReturn {width:100%}
+#kdShell .kdWorkshopActions button:first-child {background-image:url('assets/gameplay-a/game-gold-button.webp');color:#241707}
+#kdShell .kdWorkshopStatus.isSolved {color:#ebdfa0;border-image:url('assets/approved/settings-frame.webp') 16 / 7px stretch}
+#kdShell .kdWorkshopSafe {font-size:11px;line-height:1.4;margin:9px 0}
+@media (orientation:landscape) and (max-height:450px){
+ #kdShell .kdWorkshopBoard {width:min(94%,320px)}
+}
+
+/* Theme catalogue is not a strip-based reward panel. Its cards have their own
+   content-sized rows, a live action label and a continuous navy background. */
+html body #kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) {
+ width:min(100%,540px);min-height:0!important;
+ background:#081725 var(--kd-remaining-paper) center/auto 260px;
+ display:flex;flex-direction:column;overflow-y:auto;
+}
+#kdShell:has(.kdSevenShop #kdShop-themes:not([hidden]))>.kdSevenShopHeader {flex:0 0 auto}
+#kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) .kdSevenShop {flex:1 0 auto;min-height:0}
+#kdShell .kdSevenShop #kdShop-themes:not([hidden]) {display:flex;flex:1 0 auto;flex-direction:column;padding:10px 10px 5px}
+#kdShell .kdSevenShop #kdShop-themes .kdRefThemeGrid {flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme {
+ content-visibility:visible;contain-intrinsic-size:none;
+ height:auto!important;min-height:0;overflow:visible;aspect-ratio:auto;
+ border:7px solid transparent;border-image:url('assets/approved/settings-frame.webp') 16 / 7px stretch;
+ background:#0a1b2a var(--kd-remaining-paper) center/auto 180px;
+ border-radius:0;box-shadow:none;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme>button {
+ display:grid;grid-template-rows:auto 1fr auto minmax(28px,auto);align-items:center;justify-items:center;
+ width:100%;height:100%;min-height:44px;min-width:0;padding:4px;gap:5px;
+ white-space:normal;overflow:visible;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme strong {
+ font:700 clamp(11px,2.9vw,15px)/1.2 Georgia,serif;white-space:normal;overflow-wrap:anywhere;
+ margin:0;min-height:2.4em;display:grid;place-items:center;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdMiniBoard {max-width:100%;min-width:0}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdRefSwatches {margin:3px 0;gap:6px}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme button>small {
+ display:grid;place-items:center;position:static;min-height:28px;width:100%;padding:4px 3px;
+ background:#071822;border:1px solid #9f7a3d;border-radius:6px;color:#ffe8ad;
+ font:700 clamp(10px,2.8vw,14px)/1.2 system-ui;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme.kdThemeCurrent {filter:none}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme.kdThemeCurrent button>small {background:#153b47;border-color:#c7be67;color:#f4eaa0}
+#kdShell:has(.kdSevenShop #kdShop-themes:not([hidden])) .kdSevenShopFoot {margin-top:auto;min-height:44px}
+@media (max-width:350px) {
+ #kdShell .kdSevenShop #kdShop-themes .kdRefThemeGrid {gap:5px}
+ #kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme {border-width:5px}
+ #kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme>button {padding:2px;gap:3px}
+}
+@media (orientation:landscape) and (max-height:450px) {
+ #kdShell .kdSevenShop #kdShop-themes .kdRefThemeGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.kdPauseDialog[open] {
+ position:fixed;inset:auto;left:calc(var(--kd-available-left,0px) + var(--kd-available-width,100vw)/2);
+ top:calc(var(--kd-available-top,0px) + var(--kd-available-height,100dvh)/2);
+ transform:translate(-50%,-50%);margin:0;width:min(90vw,375px);max-height:90dvh;box-sizing:border-box;
+ border:13px solid transparent;border-image:var(--kd-remaining-frame) 30 / 12px stretch;
+ background:#081521 var(--kd-remaining-paper) center/auto 260px;color:#ffe7b2;padding:16px;overflow:auto;
+}
+.kdPauseDialog::backdrop {background:#000b}
+.kdPauseCard h2 {font:700 clamp(20px,6vw,27px)/1.2 Georgia,serif;text-align:center;margin:9px 0 18px;overflow-wrap:anywhere}
+.kdPauseActions {display:grid;gap:9px}
+.kdPauseActions button {min-height:48px;background:#0b2135 url('assets/gameplay-a/game-blue-button.webp') center/100% 100% no-repeat;color:#ffe8ba;border:0;padding:10px 16px;font:700 15px/1.25 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+.kdPauseActions [data-pause-resume] {background-image:url('assets/gameplay-a/game-gold-button.webp');color:#241707}
+/* The preview contains absolutely positioned live tiles, so it has no
+   intrinsic width inside a grid. Reserve its square explicitly. */
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdLivePreview {
+ display:block;width:100%;max-width:170px;aspect-ratio:1;min-width:0;min-height:0;position:relative;align-self:center;
+}
+#kdShell :is(.kdSevenShop,.kdProfileThemeGrid) .kdRefTheme .kdMiniBoard {inset:4px 5%;width:auto;height:auto}
