@@ -21,10 +21,10 @@ const probe=`
     layers:effects.layers,edges:net.edges.length,completed:!wave};
  };
 `;
-async function sample(browser,base,source,level,low,workerAllowed,baselineLayout){
+async function sample(browser,base,source,level,theme,low,workerAllowed,baselineLayout){
  const page=await browser.newPage({viewport:{width:393,height:873}});
  try{
-  await page.addInitScript(({low,workerAllowed})=>{
+  await page.addInitScript(({low,workerAllowed,theme})=>{
    Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>low?2:8});
    Object.defineProperty(navigator,'deviceMemory',{get:()=>low?2:8});
    if(!workerAllowed)window.Worker=undefined;
@@ -34,14 +34,17 @@ async function sample(browser,base,source,level,low,workerAllowed,baselineLayout
      constructor(...args){super(...args);this.addEventListener('message',ev=>{if(Array.isArray(ev.data)&&ev.data[0] instanceof ImageBitmap)window.seenTextureBatch=true;});}
     };
    }
+   localStorage.setItem('kd64_shopTheme_'+theme,'true');
    localStorage.setItem('kd64_level','300');localStorage.setItem('kd64_hintCoupons','3000');
    localStorage.setItem('kd3_sound','0');localStorage.setItem('kd6_lang','tr');
-  },{low,workerAllowed});
+  },{low,workerAllowed,theme});
   assert.equal(source.split(mount).length,2);
   await page.route('**/pipe-flow.js',r=>r.fulfill({contentType:'text/javascript',body:source.replace(mount,probe+mount)}));
   if(baselineLayout)await page.route('**/gameplay-ui.js',r=>r.fulfill({contentType:'text/javascript',body:baselineLayout}));
   await H.initialize(page,{base,seed:false,deviceOverride:false});
   await H.select(page,level);
+  await H.theme(page,theme);
+  assert.equal((await H.state(page)).theme,theme);
   await page.evaluate(()=>{
    for(let i=0;i<800&&!kdGetLearningState().locked;i++)document.getElementById('hint').click();
    if(!kdGetLearningState().locked)throw Error('Actual engine did not complete level');
@@ -68,12 +71,12 @@ module.exports=async(browser,base)=>{
  const baseline=execFileSync('git',['show','b133ea4:pipe-flow.js'],{cwd:H.root,encoding:'utf8'});
  const oldLayout=execFileSync('git',['show','b133ea4:gameplay-ui.js'],{cwd:H.root,encoding:'utf8'});
  const current=fs.readFileSync(path.join(H.root,'pipe-flow.js'),'utf8');
- for(const level of [76,151])for(const low of [false,true]){
-  const old=await sample(browser,base,baseline,level,low,false,oldLayout);
+ for(const theme of ['gold','ice','fire','shadow','emerald','ruby'])for(const level of [76,151])for(const low of [false,true]){
+  const old=await sample(browser,base,baseline,level,theme,low,false,oldLayout);
   for(const workerAllowed of low?[true]:[true,false]){
-   const next=await sample(browser,base,current,level,low,workerAllowed);
-   assert.deepEqual(next,old,`Level ${level} low=${low} worker=${workerAllowed}: original RGBA and all layers at eight times`);
-   console.log('PASS eight identical completion frames',level,low?'lightweight':workerAllowed?'worker':'synchronous fallback');
+   const next=await sample(browser,base,current,level,theme,low,workerAllowed);
+   assert.deepEqual(next,old,`${theme} level ${level} low=${low} worker=${workerAllowed}: original RGBA and all layers at eight times`);
+   console.log('PASS eight identical completion frames',theme,level,low?'lightweight':workerAllowed?'worker':'synchronous fallback');
   }
  }
 };
